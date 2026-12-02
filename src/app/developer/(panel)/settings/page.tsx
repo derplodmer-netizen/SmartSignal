@@ -60,7 +60,7 @@ export default function DevSettings() {
         tokensPerTrade: Math.round(Number(f.tokensPerTrade) || 0),
         tradingAccessActivated: trading,
         autoSignals: auto,
-        demoFeed: { ...feed, winRate: Math.min(0.8, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
+        demoFeed: { ...feed, winRate: Math.min(0.80, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
       },
     });
     setBusy(false);
@@ -164,7 +164,7 @@ export default function DevSettings() {
             <div className="flex items-center justify-between"><span className="text-sm">{s("feedEnabled")}</span><Switch checked={feed.enabled} onChange={(v) => setFeed({ ...feed, enabled: v })} /></div>
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label={s("feedInterval")}><Input type="number" min={3} max={120} value={feed.intervalSec} onChange={(e) => setFeed({ ...feed, intervalSec: Number(e.target.value) })} /></Field>
-              <Field label={s("feedWinRate")}><Input type="number" min={35} max={60} value={Math.round(feed.winRate * 100)} onChange={(e) => setFeed({ ...feed, winRate: Number(e.target.value) / 100 })} /></Field>
+              <Field label={s("feedWinRate")}><Input type="number" min={35} max={80} value={Math.round(feed.winRate * 100)} onChange={(e) => setFeed({ ...feed, winRate: Number(e.target.value) / 100 })} /></Field>
               <Field label={s("feedPayout")}><Input type="number" min={50} max={92} value={feed.payoutPct} onChange={(e) => setFeed({ ...feed, payoutPct: Number(e.target.value) })} /></Field>
             </div>
             <Field label={s("feedPairs")}><Input value={feed.pairs.join(", ")} onChange={(e) => setFeed({ ...feed, pairs: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} /></Field>
