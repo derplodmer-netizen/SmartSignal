@@ -190,17 +190,17 @@
     "developer": "Panneau développeur"
   },
   "feed": {
-    "title": "DEMO TRADES FEED",
-    "subtitle": "Flux de démonstration : à quoi ressemble le trading sur Smart Signal.",
-    "banner": "Flux de démonstration. Les positions sont générées automatiquement et ne sont pas de vraies positions d'utilisateurs Smart Signal. Les résultats ne garantissent pas de profit futur.",
+    "title": "TRADES FEED",
+    "subtitle": "Vídeo de demonstração: como funciona a negociação no Smart Signal.",
+    "banner": "Registo de transações do utilizador. As transações são geradas automaticamente e não correspondem a transações reais dos utilizadores do Smart Signal. Os resultados não garantem lucros futuros.",
     "riskLink": "Avertissement sur les risques",
     "win": "Gain",
     "loss": "Perte",
-    "disabled": "Le flux de démonstration est temporairement désactivé.",
+    "disabled": "O feed está temporariamente desativado.",
     "ago": "il y a {n} s",
-    "railTitle": "Positions démo",
-    "collapse": "Masquer le flux",
-    "expand": "Afficher les positions démo"
+    "railTitle": "Registo de transações",
+    "collapse": "Ocultar o feed",
+    "expand": "Mostrar o registo de transações"
   },
   "login": {
     "title": "Connexion à Smart Signal",
