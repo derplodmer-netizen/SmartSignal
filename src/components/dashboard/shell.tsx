@@ -13,7 +13,6 @@ import {
   Radio,
   Settings,
   ShieldAlert,
-  ShieldCheck,
   Trophy,
   Wallet,
   X,
@@ -88,7 +87,7 @@ export function DashboardShell({ user, children }: { user: ShellUser; children: 
 
   const nav = (
     <nav className="flex flex-col gap-0.5 p-3">
-      {[...MENU, ...(user.isBlogger ? [{ href: "/developer", key: "admin", icon: ShieldCheck }] : [])].map(({ href, key, icon: Icon }) => {
+      {MENU.map(({ href, key, icon: Icon }) => {
         const active = href === "/dashboard" ? path === href : path.startsWith(href);
         return (
           <Link

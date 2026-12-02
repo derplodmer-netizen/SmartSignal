@@ -122,3 +122,17 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Trading bot (OTC pairs) */
+@keyframes bot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes bot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes bot-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes bot-tap-l { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes bot-tap-r { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(0); } }
+@keyframes bot-candle { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+.bot-float { animation: bot-float 3.2s ease-in-out infinite; }
+.bot-eyes { transform-box: fill-box; transform-origin: center; animation: bot-blink 4s infinite; }
+.bot-antenna, .bot-core { animation: bot-glow 1.6s ease-in-out infinite; }
+.bot-arm-l { animation: bot-tap-l 0.45s ease-in-out infinite; }
+.bot-arm-r { animation: bot-tap-r 0.45s ease-in-out infinite; }
+.bot-candle { transform-box: fill-box; transform-origin: bottom; animation: bot-candle 1.8s ease-in-out infinite; }

@@ -1,19 +1,35 @@
 import { z } from "zod";
 import { ApiError, json, requireActiveUser, route } from "@/lib/api";
 import { prisma } from "@/lib/db";
-import { allowedDurations, findPair, getCandles } from "@/lib/binodex/market";
-import { analyzeNow } from "@/lib/signals/strategy";
+import { allowedDurations, findPair, getBinaryPairs, getCandles } from "@/lib/binodex/market";
+import { isOtcPair } from "@/lib/binodex/pair-filter";
+import type { BinaryPair } from "@/lib/binodex/types";
+import { analyzeNow, type MarketView } from "@/lib/signals/strategy";
 
 export const dynamic = "force-dynamic";
 
 const query = z.object({
-  assetId: z.coerce.number().int().positive(),
+  assetId: z.union([z.literal("auto"), z.coerce.number().int().positive()]),
   expiry: z.coerce.number().int().min(5).max(86_400),
 });
 
+function closestExpiry(pair: BinaryPair, wanted: number): number | null {
+  const allowed = allowedDurations(pair);
+  if (!allowed.length) return null;
+  return allowed.reduce((b, d) => (Math.abs(d - wanted) < Math.abs(b - wanted) ? d : b), allowed[0]);
+}
+
+async function analyse(pair: BinaryPair, expiry: number): Promise<MarketView | null> {
+  // Candle size follows the expiry: short trades read 1-minute candles, long ones 5-minute.
+  const intervalMs = expiry <= 300 ? 60_000 : 300_000;
+  const candles = await getCandles(pair.id, expiry <= 300 ? "1m" : "5m", 80);
+  return analyzeNow(candles, { intervalMs });
+}
+
 /**
- * SIGNAL TRADING: the user picks a pair and an expiry, the site analyses current Binodex quotes
- * and returns a direction. Nothing is traded here — the user opens the trade himself.
+ * SIGNAL TRADING: the site analyses current Binodex quotes and returns a direction.
+ * assetId=auto → the site picks the pair with the strongest reading itself.
+ * Nothing is traded here — the user opens the trade himself.
  */
 export const GET = route(
   async (req) => {
@@ -22,23 +38,39 @@ export const GET = route(
     if (settings && !settings.signalsAllowed) throw new ApiError(403, "SIGNALS_DENIED", "Signals are not allowed for this user");
     const sp = new URL(req.url).searchParams;
     const q = query.parse({ assetId: sp.get("assetId"), expiry: sp.get("expiry") });
-    const pair = await findPair(q.assetId);
-    if (!pair) throw new ApiError(404, "UNKNOWN_PAIR", "Unknown pair");
-    if (!allowedDurations(pair).includes(q.expiry)) throw new ApiError(400, "BAD_EXPIRY", "Expiry not available for this pair");
 
-    // Candle size follows the expiry: short trades read 1-minute candles, long ones 5-minute.
-    const interval = q.expiry <= 300 ? "1m" : "5m";
-    const intervalMs = interval === "1m" ? 60_000 : 300_000;
-    const candles = await getCandles(pair.id, interval, 80);
-    const view = analyzeNow(candles, { intervalMs });
-    if (!view) throw new ApiError(503, "UNAVAILABLE", "Not enough quotes for this pair yet");
+    let best: { pair: BinaryPair; expiry: number; view: MarketView } | null = null;
+    if (q.assetId === "auto") {
+      const open = (await getBinaryPairs()).filter((p) => !p.scheduled_until || p.scheduled_until > Date.now());
+      const candidates = [...open].sort((a, b) => b.payout - a.payout).slice(0, 12);
+      const results = await Promise.all(
+        candidates.map(async (pair) => {
+          const expiry = closestExpiry(pair, q.expiry);
+          if (!expiry) return null;
+          const view = await analyse(pair, expiry).catch(() => null);
+          return view ? { pair, expiry, view } : null;
+        }),
+      );
+      for (const r of results) {
+        if (r && (!best || r.view.strength > best.view.strength || (r.view.strength === best.view.strength && r.pair.payout > best.pair.payout))) best = r;
+      }
+    } else {
+      const pair = await findPair(q.assetId);
+      if (!pair) throw new ApiError(404, "UNKNOWN_PAIR", "Unknown pair");
+      if (!allowedDurations(pair).includes(q.expiry)) throw new ApiError(400, "BAD_EXPIRY", "Expiry not available for this pair");
+      const view = await analyse(pair, q.expiry);
+      if (view) best = { pair, expiry: q.expiry, view };
+    }
+    if (!best) throw new ApiError(503, "UNAVAILABLE", "Not enough quotes yet");
+
     return json({
-      assetId: pair.id,
-      pair: pair.symbol,
-      expiry: q.expiry,
-      payout: pair.payout,
-      interval,
-      ...view,
+      assetId: best.pair.id,
+      pair: best.pair.symbol,
+      isOtc: isOtcPair(best.pair),
+      expiry: best.expiry,
+      payout: best.pair.payout,
+      auto: q.assetId === "auto",
+      ...best.view,
       issuedAt: Date.now(),
       validForSec: 30,
     });

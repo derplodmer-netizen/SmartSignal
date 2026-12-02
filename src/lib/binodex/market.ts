@@ -1,16 +1,22 @@
 import { brokerFetch } from "./http";
+import { isOfferedPair } from "./pair-filter";
 import type { BinaryPair, BrokerClosedTrade, BrokerOpenTrade, BrokerUser, Candle } from "./types";
 
 /** Market data and account reads — routes confirmed by github.com/binodex/broker-web. */
 
 let pairsCache: { at: number; data: BinaryPair[] } | null = null;
 
-/** GET /v1/broker/pairs/binary (public). Cached for 60 s per instance. */
-export async function getBinaryPairs(): Promise<BinaryPair[]> {
+/** GET /v1/broker/pairs/binary (public), unfiltered. Cached for 60 s per instance. */
+export async function getAllBinaryPairs(): Promise<BinaryPair[]> {
   if (pairsCache && Date.now() - pairsCache.at < 60_000) return pairsCache.data;
   const data = await brokerFetch<BinaryPair[]>("/broker/pairs/binary");
   pairsCache = { at: Date.now(), data: Array.isArray(data) ? data : [] };
   return pairsCache.data;
+}
+
+/** Pairs offered on the platform: currency pairs (OTC + official) with payout ≥ 80 %. */
+export async function getBinaryPairs(): Promise<BinaryPair[]> {
+  return (await getAllBinaryPairs()).filter(isOfferedPair);
 }
 
 export async function findPair(assetId: number): Promise<BinaryPair | undefined> {

@@ -8,7 +8,7 @@ const csp = [
   "img-src 'self' data: https:",
   "font-src 'self' data: https://binodex.app https://binrus.org",
   "connect-src 'self' https://api.binodex.app https://api.binrus.org https://broker-ws.binodex.app wss://broker-ws.binodex.app",
-  "frame-src https://binodex.app https://binrus.org https://bdclick.app https://*.onramper.com https://www.youtube-nocookie.com https://www.youtube.com",
+  "frame-src https://binodex.app https://binrus.org https://bdclick.app https://*.onramper.com https://www.youtube-nocookie.com https://www.youtube.com https://s.tradingview.com https://www.tradingview.com https://*.tradingview-widget.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://binodex.app",

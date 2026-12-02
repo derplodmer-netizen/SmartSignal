@@ -339,7 +339,12 @@
         "refreshSignal": "Actualizar señal",
         "strength": "Fuerza {value}%",
         "signalValid": "Señal válida {sec} s más",
-        "signalExpired": "Señal caducada — obtén una nueva"
+        "signalExpired": "Señal caducada — obtén una nueva",
+        "autoPair": "Par automático",
+        "autoHint": "Pulsa “Obtener señal” — el bot elige el par más fuerte. O elige un par manualmente.",
+        "botPicked": "El bot eligió {pair}",
+        "botThinking": "El bot está analizando el mercado…",
+        "official": "Oficiales"
       },
       "positions": "Posiciones abiertas en Binodex",
       "noPositions": "No hay posiciones abiertas",

@@ -25,7 +25,6 @@ export async function SiteFooter() {
             <li><Link className="hover:text-white" href="/academy">{t("nav.academy")}</Link></li>
             <li><Link className="hover:text-white" href="/risks">{t("nav.risks")}</Link></li>
             <li><Link className="hover:text-white" href="/how-to-use">{t("nav.instructions")}</Link></li>
-            <li><Link className="hover:text-white" href="/developer/login">{t("footer.developer")}</Link></li>
           </ul>
         </div>
       </div>

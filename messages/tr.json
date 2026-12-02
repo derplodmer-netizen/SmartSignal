@@ -339,7 +339,12 @@
         "refreshSignal": "Sinyali yenile",
         "strength": "Güç %{value}",
         "signalValid": "Sinyal {sec} sn daha geçerli",
-        "signalExpired": "Sinyal eskidi — yenisini alın"
+        "signalExpired": "Sinyal eskidi — yenisini alın",
+        "autoPair": "Otomatik parite",
+        "autoHint": "“Sinyal al”a basın — bot en güçlü pariteyi kendisi seçer. Veya pariteyi elle seçin.",
+        "botPicked": "Bot {pair} seçti",
+        "botThinking": "Bot piyasayı analiz ediyor…",
+        "official": "Resmi"
       },
       "positions": "Açık Binodex pozisyonları",
       "noPositions": "Açık pozisyon yok",

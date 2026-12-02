@@ -339,7 +339,12 @@
         "refreshSignal": "Refresh signal",
         "strength": "Strength {value}%",
         "signalValid": "Signal valid for {sec} s",
-        "signalExpired": "Signal is outdated — get a new one"
+        "signalExpired": "Signal is outdated — get a new one",
+        "autoPair": "Auto pair",
+        "autoHint": "Press “Get signal” — the bot picks the strongest pair itself. Or choose a pair manually.",
+        "botPicked": "The bot picked {pair}",
+        "botThinking": "The bot is analysing the market…",
+        "official": "Official"
       },
       "positions": "Open Binodex positions",
       "noPositions": "No open positions",
