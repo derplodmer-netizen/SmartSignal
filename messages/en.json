@@ -127,8 +127,8 @@
       "b2": "Filter by trading pair",
       "b3": "Signal history and outcomes"
     },
-    "feedTitle": "Demo trades feed",
-    "feedText": "This is what trading on the platform looks like. Trades in the feed are generated automatically.",
+    "feedTitle": "Trades feed",
+    "feedText": "This is what trading on the platform looks like. The trades shown in the feed have been executed by users in real time.",
     "academyTitle": "Trading Academy",
     "academyText": "10 lessons: from the basics and expiry to money management and typical beginner mistakes.",
     "academyCta": "Go to the academy",
