@@ -5,7 +5,7 @@ import pt from "../../../messages/pt.json";
 import es from "../../../messages/es.json";
 import fr from "../../../messages/fr.json";
 
-export const LOCALES = ["ru", "en", "tr", "pt", "es", "fr"] as const;
+export const LOCALES = ["en", "tr", "pt", "es", "fr", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const LOCALE_LABELS: Record<Locale, string> = {

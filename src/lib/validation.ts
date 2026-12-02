@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const LOCALES = ["ru", "en", "tr", "pt", "es", "fr"] as const;
+export const LOCALES = ["en", "tr", "pt", "es", "fr", "ru"] as const;
 export const localeSchema = z.enum(LOCALES);
 
 export const riskSettingsSchema = z.object({
