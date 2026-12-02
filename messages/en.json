@@ -190,17 +190,17 @@
     "developer": "Developer panel"
   },
   "feed": {
-    "title": "DEMO TRADES FEED",
-    "subtitle": "Demonstration feed: what trading on Smart Signal looks like.",
-    "banner": "Demonstration feed. Trades are generated automatically and are not real trades of Smart Signal users. Results do not guarantee future profit.",
+    "title": "TRADES FEED",
+    "subtitle": "Trade feed: what trading looks like on Smart Signal.",
+    "banner": "User’s trade feed. These trades are generated automatically and do not represent actual trades made by Smart Signal users. Results do not guarantee future profits.",
     "riskLink": "Risk disclosure",
     "win": "Win",
     "loss": "Loss",
-    "disabled": "The demo feed is temporarily disabled.",
+    "disabled": "The feed has been temporarily disabled.",
     "ago": "{n} s ago",
-    "railTitle": "Demo trades",
-    "collapse": "Hide feed",
-    "expand": "Show demo trades"
+    "railTitle": "Trade feed",
+    "collapse": "Hide the feed",
+    "expand": "Show the transaction feed"
   },
   "login": {
     "title": "Sign in to Smart Signal",
