@@ -369,7 +369,8 @@
         "WIN": "Profit",
         "LOSS": "Loss",
         "DRAW": "Refund"
-      }
+      },
+      "sourceAuto": "Auto"
     },
     "history": {
       "title": "Trade history",
@@ -636,7 +637,17 @@
       "youtube": "YouTube link",
       "addVideo": "Add video",
       "configured": "configured",
-      "missing": "missing"
+      "missing": "missing",
+      "autoSignals": "Auto signals",
+      "autoSignalsHint": "The site analyses Binodex quotes (EMA 9/21 + RSI) and publishes signals itself. AUTO TRADING opens trades on them, SIGNAL TRADING shows them in the feed. Each signal's result is recorded from real quotes. Profit is not guaranteed.",
+      "autoEnabled": "Generate signals automatically",
+      "autoExpiry": "Expiry",
+      "autoCooldown": "Pause per pair, min",
+      "autoMaxPerHour": "Max signals per hour",
+      "autoMaxPairs": "Pairs (if list is empty)",
+      "autoAudience": "Recipients",
+      "autoPairs": "Pairs",
+      "autoPairsHint": "Empty — the highest-payout open pairs"
     },
     "logs": {
       "audit": "Audit",

@@ -11,6 +11,31 @@ export interface DemoFeedSettings {
   pairs: string[];
 }
 
+/** Built-in automatic signal generator. */
+export interface AutoSignalSettings {
+  enabled: boolean;
+  pairs: string[]; // Binodex symbols; empty = the most liquid open pairs (top by payout)
+  maxPairs: number; // used when pairs is empty
+  expirySec: number; // 60…900, whole minutes (results are measured on 1-minute candles)
+  cooldownMin: number; // minimum minutes between two auto signals on the same pair
+  maxPerHour: number; // platform-wide cap
+  audience: "ALL" | "ACTIVE_ONLY";
+}
+
+export function clampAutoSignals(input: Partial<AutoSignalSettings> | undefined): AutoSignalSettings {
+  const n = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : d);
+  const expiry = Math.round(Math.min(900, Math.max(60, n(input?.expirySec, 180))) / 60) * 60;
+  return {
+    enabled: input?.enabled === true,
+    pairs: Array.isArray(input?.pairs) ? input!.pairs.filter((p) => typeof p === "string" && p.length <= 32).slice(0, 30) : [],
+    maxPairs: Math.round(Math.min(20, Math.max(1, n(input?.maxPairs, 6)))),
+    expirySec: expiry,
+    cooldownMin: Math.round(Math.min(240, Math.max(1, n(input?.cooldownMin, 15)))),
+    maxPerHour: Math.round(Math.min(60, Math.max(1, n(input?.maxPerHour, 6)))),
+    audience: input?.audience === "ALL" ? "ALL" : "ACTIVE_ONLY",
+  };
+}
+
 export interface PlatformSettings {
   tokensPerUsd: number | null;
   minDepositUsd: number | null;
@@ -18,6 +43,7 @@ export interface PlatformSettings {
   tokensPerTrade: number;
   tradingAccessActivated: boolean;
   demoFeed: DemoFeedSettings;
+  autoSignals: AutoSignalSettings;
 }
 
 export const DEMO_WIN_RATE_MIN = 0.35;
@@ -69,6 +95,7 @@ export async function getPlatformSettings(force = false): Promise<PlatformSettin
         ? (map.get("tradingAccessActivated") as boolean)
         : env.broker.tradingEnabledByEnv,
     demoFeed: clampDemoFeed(map.get("demoFeed") as Partial<DemoFeedSettings> | undefined),
+    autoSignals: clampAutoSignals(map.get("autoSignals") as Partial<AutoSignalSettings> | undefined),
   };
   cached = { at: Date.now(), value };
   return value;

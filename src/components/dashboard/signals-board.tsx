@@ -20,6 +20,7 @@ interface SignalItem {
   startAt: string | null;
   publishedAt: string | null;
   tradeLink: string;
+  source: "MANUAL" | "AUTO";
 }
 
 export function SignalsBoard({ canTrade }: { canTrade: boolean }) {
@@ -78,7 +79,10 @@ export function SignalsBoard({ canTrade }: { canTrade: boolean }) {
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted"><Radio className="h-3.5 w-3.5" />{t("dash.signals.pair")}</div>
                     <div className="mt-1 text-lg font-bold text-white">{s.pair}</div>
                   </div>
-                  <Badge tone={statusTone}>{t(`dash.signals.statuses.${s.status}`)}</Badge>
+                  <div className="flex items-center gap-1.5">
+                    {s.source === "AUTO" && <Badge tone="blue">{t("dash.signals.sourceAuto")}</Badge>}
+                    <Badge tone={statusTone}>{t(`dash.signals.statuses.${s.status}`)}</Badge>
+                  </div>
                 </div>
                 <div className={cn("mt-4 flex items-center justify-between rounded-xl px-3 py-2.5", up ? "bg-profit/10 text-profit" : "bg-loss/10 text-loss")}>
                   <span className="flex items-center gap-1.5 text-base font-bold">{up ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownRight className="h-5 w-5" />}{up ? t("common.up") : t("common.down")}</span>

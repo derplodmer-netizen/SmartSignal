@@ -13,6 +13,7 @@ interface SettingsRes {
   settings: {
     tokensPerUsd: number | null; minDepositUsd: number | null; minTokenBalanceForTrade: number; tokensPerTrade: number; tradingAccessActivated: boolean;
     demoFeed: { enabled: boolean; intervalSec: number; winRate: number; payoutPct: number; pairs: string[] };
+    autoSignals: { enabled: boolean; pairs: string[]; maxPairs: number; expirySec: number; cooldownMin: number; maxPerHour: number; audience: "ALL" | "ACTIVE_ONLY" };
   };
   integration: { brokerConfigured: boolean; partnerApiConfigured: boolean; refCodeConfigured: boolean; demoMode: boolean; wsUrl: string; apiUrl: string };
 }
@@ -24,6 +25,7 @@ export default function DevSettings() {
   const videos = useFetch<{ videos: Array<{ id: string; lessonKey: string; title: string; youtubeUrl: string }> }>("/api/developer/academy");
   const [f, setF] = useState<Record<string, string>>({});
   const [feed, setFeed] = useState<SettingsRes["settings"]["demoFeed"] | null>(null);
+  const [auto, setAuto] = useState<SettingsRes["settings"]["autoSignals"] | null>(null);
   const [trading, setTrading] = useState(false);
   const [video, setVideo] = useState({ lessonKey: LESSON_KEYS[0] as string, title: "", youtubeUrl: "" });
   const [busy, setBusy] = useState(false);
@@ -38,15 +40,16 @@ export default function DevSettings() {
       tokensPerTrade: String(s.tokensPerTrade),
     });
     setFeed(s.demoFeed);
+    setAuto(s.autoSignals);
     setTrading(s.tradingAccessActivated);
   }, [res.data]);
 
-  if (!res.data || !feed) return <Skeleton className="h-96" />;
+  if (!res.data || !feed || !auto) return <Skeleton className="h-96" />;
   const s = (k: string) => t(`dev.settings.${k}`);
   const numOrNull = (v: string) => (v.trim() === "" ? null : Number(v));
 
   async function save() {
-    if (!feed) return;
+    if (!feed || !auto) return;
     setBusy(true);
     const r = await apiFetch("/api/developer/settings", {
       method: "PUT",
@@ -56,6 +59,7 @@ export default function DevSettings() {
         minTokenBalanceForTrade: Math.round(Number(f.minTokenBalanceForTrade) || 0),
         tokensPerTrade: Math.round(Number(f.tokensPerTrade) || 0),
         tradingAccessActivated: trading,
+        autoSignals: auto,
         demoFeed: { ...feed, winRate: Math.min(0.6, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
       },
     });
@@ -111,6 +115,34 @@ export default function DevSettings() {
               <div className="flex justify-between gap-4"><dt className="text-muted">API</dt><dd className="truncate font-mono text-xs">{integ.apiUrl}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-muted">WebSocket</dt><dd className="truncate font-mono text-xs">{integ.wsUrl}</dd></div>
             </dl>
+          </div>
+        </Card>
+        <Card className="lg:col-span-2">
+          <CardHeader title={s("autoSignals")} subtitle={s("autoSignalsHint")} />
+          <div className="space-y-4 p-5">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-sm">{s("autoEnabled")}</span>
+              <Switch checked={auto.enabled} onChange={(v) => setAuto({ ...auto, enabled: v })} label={s("autoEnabled")} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <Field label={s("autoExpiry")}>
+                <Select value={auto.expirySec} onChange={(e) => setAuto({ ...auto, expirySec: Number(e.target.value) })}>
+                  {[60, 120, 180, 300, 600, 900].map((v) => <option key={v} value={v}>{v / 60} min</option>)}
+                </Select>
+              </Field>
+              <Field label={s("autoCooldown")}><Input type="number" min={1} max={240} value={auto.cooldownMin} onChange={(e) => setAuto({ ...auto, cooldownMin: Number(e.target.value) })} /></Field>
+              <Field label={s("autoMaxPerHour")}><Input type="number" min={1} max={60} value={auto.maxPerHour} onChange={(e) => setAuto({ ...auto, maxPerHour: Number(e.target.value) })} /></Field>
+              <Field label={s("autoMaxPairs")}><Input type="number" min={1} max={20} value={auto.maxPairs} onChange={(e) => setAuto({ ...auto, maxPairs: Number(e.target.value) })} /></Field>
+              <Field label={s("autoAudience")}>
+                <Select value={auto.audience} onChange={(e) => setAuto({ ...auto, audience: e.target.value as "ALL" | "ACTIVE_ONLY" })}>
+                  <option value="ACTIVE_ONLY">{t("dev.signals.audiences.ACTIVE_ONLY")}</option>
+                  <option value="ALL">{t("dev.signals.audiences.ALL")}</option>
+                </Select>
+              </Field>
+            </div>
+            <Field label={s("autoPairs")} hint={s("autoPairsHint")}>
+              <Input value={auto.pairs.join(", ")} onChange={(e) => setAuto({ ...auto, pairs: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} placeholder="EUR/USD-OTC, BTC-OTC" />
+            </Field>
           </div>
         </Card>
         <Card>

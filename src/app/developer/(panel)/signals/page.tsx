@@ -10,7 +10,7 @@ import { apiFetch, fmtExpiry } from "@/lib/utils";
 
 interface Sig {
   id: string; assetId: number | null; pair: string; direction: "UP" | "DOWN"; expiry: number; comment: string | null;
-  status: string; result: string | null; audience: string; groupId: string | null; startAt: string | null; publishedAt: string | null; createdAt: string;
+  status: string; result: string | null; audience: string; source: "MANUAL" | "AUTO"; entryPrice: string | null; exitPrice: string | null; groupId: string | null; startAt: string | null; publishedAt: string | null; createdAt: string;
   group: { name: string } | null; _count: { trades: number };
 }
 interface Group { id: string; name: string; _count: { members: number } }
@@ -97,7 +97,13 @@ export default function DevSignals() {
         >
           {(list.data?.signals ?? []).map((s) => (
             <tr key={s.id}>
-              <Td className="font-medium">{s.pair}</Td>
+              <Td className="font-medium">
+                <span className="flex items-center gap-1.5">
+                  {s.pair}
+                  {s.source === "AUTO" && <Badge tone="blue">{t("dash.signals.sourceAuto")}</Badge>}
+                </span>
+                {s.entryPrice && <span className="block font-mono text-[10px] text-muted">{s.entryPrice}{s.exitPrice ? ` → ${s.exitPrice}` : ""}</span>}
+              </Td>
               <Td><span className={s.direction === "UP" ? "text-signal" : "text-loss"}>{s.direction === "UP" ? t("common.up") : t("common.down")}</span></Td>
               <Td>{fmtExpiry(s.expiry, t)}</Td>
               <Td><Badge tone={tone(s.status)}>{t(`dash.signals.statuses.${s.status}`)}</Badge>{s.result && <Badge className="ml-1" tone={s.result === "WIN" ? "green" : s.result === "LOSS" ? "red" : "gray"}>{t(`dash.signals.results.${s.result}`)}</Badge>}</Td>

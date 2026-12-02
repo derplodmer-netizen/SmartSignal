@@ -26,7 +26,7 @@ export const GET = route(async (req) => {
     take: scope === "live" ? 50 : 100,
     select: {
       id: true, assetId: true, pair: true, direction: true, expiry: true, comment: true,
-      status: true, result: true, startAt: true, publishedAt: true, closedAt: true,
+      status: true, result: true, startAt: true, publishedAt: true, closedAt: true, source: true,
     },
   });
   const account = user.settings?.accountType === "REAL" ? "real" : "demo";

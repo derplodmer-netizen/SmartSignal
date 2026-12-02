@@ -369,7 +369,8 @@
         "WIN": "Beneficio",
         "LOSS": "Pérdida",
         "DRAW": "Reembolso"
-      }
+      },
+      "sourceAuto": "Auto"
     },
     "history": {
       "title": "Historial de operaciones",
@@ -636,7 +637,17 @@
       "youtube": "Enlace de YouTube",
       "addVideo": "Añadir vídeo",
       "configured": "configurado",
-      "missing": "no definido"
+      "missing": "no definido",
+      "autoSignals": "Señales automáticas",
+      "autoSignalsHint": "El sitio analiza las cotizaciones de Binodex (EMA 9/21 + RSI) y publica señales por sí mismo. AUTO TRADING abre operaciones con ellas, SIGNAL TRADING las muestra en el feed. El resultado de cada señal se registra con cotizaciones reales. No se garantizan beneficios.",
+      "autoEnabled": "Generar señales automáticamente",
+      "autoExpiry": "Vencimiento",
+      "autoCooldown": "Pausa por par, min",
+      "autoMaxPerHour": "Máx. señales por hora",
+      "autoMaxPairs": "Pares (si la lista está vacía)",
+      "autoAudience": "Destinatarios",
+      "autoPairs": "Pares",
+      "autoPairsHint": "Vacío — pares abiertos con mayor pago"
     },
     "logs": {
       "audit": "Auditoría",

@@ -78,6 +78,12 @@ enum SignalResult {
   DRAW
 }
 
+/// MANUAL — created in the Admin Panel; AUTO — published by the built-in signal generator.
+enum SignalSource {
+  MANUAL
+  AUTO
+}
+
 enum SignalAudience {
   ALL
   ACTIVE_ONLY
@@ -239,6 +245,9 @@ model Signal {
   direction   TradeDirection
   expiry      Int // seconds
   comment     String?
+  source      SignalSource   @default(MANUAL)
+  entryPrice  Decimal?       @db.Decimal(24, 8)
+  exitPrice   Decimal?       @db.Decimal(24, 8)
   status      SignalStatus   @default(DRAFT)
   result      SignalResult?
   audience    SignalAudience @default(ACTIVE_ONLY)
@@ -253,6 +262,7 @@ model Signal {
   trades Trade[]
 
   @@index([status, publishedAt])
+  @@index([source, pair, createdAt])
 }
 
 model UserGroup {

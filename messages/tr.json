@@ -369,7 +369,8 @@
         "WIN": "Kâr",
         "LOSS": "Zarar",
         "DRAW": "İade"
-      }
+      },
+      "sourceAuto": "Otomatik"
     },
     "history": {
       "title": "İşlem geçmişi",
@@ -636,7 +637,17 @@
       "youtube": "YouTube bağlantısı",
       "addVideo": "Video ekle",
       "configured": "ayarlandı",
-      "missing": "ayarlanmadı"
+      "missing": "ayarlanmadı",
+      "autoSignals": "Otomatik sinyaller",
+      "autoSignalsHint": "Site Binodex fiyatlarını (EMA 9/21 + RSI) analiz eder ve sinyalleri kendisi yayınlar. AUTO TRADING bunlarla işlem açar, SIGNAL TRADING akışta gösterir. Her sinyalin sonucu gerçek fiyatlarla kaydedilir. Kâr garanti edilmez.",
+      "autoEnabled": "Sinyalleri otomatik üret",
+      "autoExpiry": "Vade",
+      "autoCooldown": "Parite başına bekleme, dk",
+      "autoMaxPerHour": "Saatte maks. sinyal",
+      "autoMaxPairs": "Parite (liste boşsa)",
+      "autoAudience": "Alıcılar",
+      "autoPairs": "Pariteler",
+      "autoPairsHint": "Boş — en yüksek ödemeli açık pariteler"
     },
     "logs": {
       "audit": "Denetim",

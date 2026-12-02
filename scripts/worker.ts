@@ -1,6 +1,7 @@
 /**
  * Smart Signal background worker (separate Railway service: `npm run worker`).
- *  - activates / completes signals on schedule
+ *  - generates AUTO signals from Binodex quotes (EMA cross + RSI) when enabled in the Admin Panel
+ *  - activates / completes signals on schedule and records AUTO signal results from real quotes
  *  - AUTO TRADING: opens trades for users who explicitly enabled it (idempotent per signal × user)
  *  - listens to the Binodex WebSocket (server-side) and settles trades as soon as they close
  *  - settles open trades from Binodex closed-trade history (fallback polling every 10 s)
@@ -18,6 +19,7 @@ import { executeTrade, settleUserTrades } from "../src/lib/services/trading";
 import { parseRisk } from "../src/lib/validation";
 import { activity } from "../src/lib/services/journal";
 import { BrokerSocketPool } from "../src/lib/binodex/realtime";
+import { generateAutoSignals, settleAutoSignals } from "../src/lib/services/signal-generator";
 
 const TICK_MS = 3000;
 const FRESH_SIGNAL_MS = 60_000; // auto trades only on signals that started less than 60 s ago
@@ -26,6 +28,8 @@ let lastSettle = 0;
 let lastRefresh = 0;
 let lastCleanup = 0;
 let lastWsSync = 0;
+let lastGenerate = 0;
+let lastSignalSettle = 0;
 const settleSoon = new Set<string>();
 
 // Binodex WebSocket: instant settlement when Binodex reports a closed trade.
@@ -165,8 +169,22 @@ async function loop() {
   while (!stopping) {
     const started = Date.now();
     try {
+      // Built-in signal generator: publishes AUTO signals that the next step trades for AUTO users.
+      if (Date.now() - lastGenerate > 20_000) {
+        lastGenerate = Date.now();
+        const rep = await generateAutoSignals().catch((e) => {
+          log("generator:", e instanceof Error ? e.message : e);
+          return null;
+        });
+        for (const p of rep?.published ?? []) log(`auto signal ${p.pair} ${p.direction}: ${p.reason}`);
+      }
       await advanceSignalStatuses();
       await autoTradeTick();
+      if (Date.now() - lastSignalSettle > 30_000) {
+        lastSignalSettle = Date.now();
+        const n = await settleAutoSignals().catch(() => 0);
+        if (n) log(`auto signal results recorded: ${n}`);
+      }
       if (settleSoon.size) {
         const ids = Array.from(settleSoon);
         settleSoon.clear();

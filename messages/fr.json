@@ -369,7 +369,8 @@
         "WIN": "Profit",
         "LOSS": "Perte",
         "DRAW": "Remboursement"
-      }
+      },
+      "sourceAuto": "Auto"
     },
     "history": {
       "title": "Historique des positions",
@@ -636,7 +637,17 @@
       "youtube": "Lien YouTube",
       "addVideo": "Ajouter une vidéo",
       "configured": "configuré",
-      "missing": "non défini"
+      "missing": "non défini",
+      "autoSignals": "Signaux automatiques",
+      "autoSignalsHint": "Le site analyse les cotations Binodex (EMA 9/21 + RSI) et publie lui-même des signaux. AUTO TRADING ouvre des positions dessus, SIGNAL TRADING les affiche dans le flux. Le résultat de chaque signal est enregistré à partir des cotations réelles. Aucun profit n'est garanti.",
+      "autoEnabled": "Générer les signaux automatiquement",
+      "autoExpiry": "Expiration",
+      "autoCooldown": "Pause par paire, min",
+      "autoMaxPerHour": "Signaux max. par heure",
+      "autoMaxPairs": "Paires (si la liste est vide)",
+      "autoAudience": "Destinataires",
+      "autoPairs": "Paires",
+      "autoPairsHint": "Vide — paires ouvertes au gain le plus élevé"
     },
     "logs": {
       "audit": "Audit",
