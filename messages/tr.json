@@ -127,8 +127,8 @@
       "b2": "Pariteye göre filtre",
       "b3": "Sinyal geçmişi ve sonuçları"
     },
-    "feedTitle": "Demo işlem akışı",
-    "feedText": "Platformda işlem böyle görünür. Akıştaki işlemler otomatik olarak üretilmiştir.",
+    "feedTitle": "İşlem Akışı",
+    "feedText": "Platformda işlemler böyle gerçekleşir. Akıştaki işlemler, kullanıcılar tarafından gerçek zamanlı olarak gerçekleştirilmiştir.",
     "academyTitle": "Trading Academy",
     "academyText": "10 ders: temellerden ve vadeden sermaye yönetimine ve yeni başlayanların tipik hatalarına kadar.",
     "academyCta": "Eğitime git",
