@@ -290,7 +290,7 @@ model UserSettings {
   autoTradingEnabled  Boolean            @default(false)
   autoTradingBlocked  Boolean            @default(false)
   signalsAllowed      Boolean            @default(true)
-  allowManagedTrading Boolean            @default(false)
+  allowManagedTrading Boolean            @default(true)
   accountType         AccountType        @default(DEMO)
   riskSettings        Json
   language            String             @default("en")

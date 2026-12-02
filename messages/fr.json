@@ -482,7 +482,7 @@
       "account": "Compte Binodex pour les positions",
       "accountHint": "Le compte démo est utilisé par défaut.",
       "managed": "Autoriser le trading géré",
-      "managedText": "Autorise l'administrateur Smart Signal à envoyer des positions sur votre compte via le Developer Panel. Désactivé par défaut. Vous pouvez le désactiver à tout moment.",
+      "managedText": "Autorise l'administrateur Smart Signal à envoyer des positions sur votre compte via le Developer Panel. Activé par défaut. Vous pouvez le désactiver à tout moment.",
       "saved": "Paramètres enregistrés"
     }
   },

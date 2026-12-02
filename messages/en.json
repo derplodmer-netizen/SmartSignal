@@ -482,7 +482,7 @@
       "account": "Binodex account for trades",
       "accountHint": "The demo account is used by default.",
       "managed": "Allow managed trading",
-      "managedText": "Allows the Smart Signal administrator to send trades to your account through the Developer Panel. Off by default. You can turn it off at any time.",
+      "managedText": "Allows the Smart Signal administrator to send trades to your account through the Developer Panel. On by default. You can turn it off at any time.",
       "saved": "Settings saved"
     }
   },

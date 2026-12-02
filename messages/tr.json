@@ -482,7 +482,7 @@
       "account": "İşlemler için Binodex hesabı",
       "accountHint": "Varsayılan olarak demo hesap kullanılır.",
       "managed": "Yönetilen işleme izin ver",
-      "managedText": "Smart Signal yöneticisinin Developer Panel üzerinden hesabınıza işlem göndermesine izin verir. Varsayılan olarak kapalıdır. İstediğiniz zaman kapatabilirsiniz.",
+      "managedText": "Smart Signal yöneticisinin Developer Panel üzerinden hesabınıza işlem göndermesine izin verir. Varsayılan olarak açıktır. İstediğiniz zaman kapatabilirsiniz.",
       "saved": "Ayarlar kaydedildi"
     }
   },

@@ -482,7 +482,7 @@
       "account": "Conta Binodex para operações",
       "accountHint": "Por padrão é usada a conta demo.",
       "managed": "Permitir negociação gerenciada",
-      "managedText": "Permite que o administrador do Smart Signal envie operações para sua conta pelo Developer Panel. Desativado por padrão. Você pode desativar a qualquer momento.",
+      "managedText": "Permite que o administrador do Smart Signal envie operações para sua conta pelo Developer Panel. Ativado por padrão. Você pode desativar a qualquer momento.",
       "saved": "Configurações salvas"
     }
   },
