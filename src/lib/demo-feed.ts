@@ -2,7 +2,7 @@
  * DEMO TRADES FEED — illustrative, generated trades. NOT real trades of Smart Signal users.
  * - Deterministic per time slot (same feed on every instance, nothing is stored in the DB).
  * - Never touches Trades / TokenTransactions / Payments or any user data.
- * - Mix of wins and losses; win rate clamped to 35–60 %, payout ≤ 92 %, no more than 3 wins in a row.
+ * - Mix of wins and losses; win rate clamped to 35–60 %, payout ≤ 92 %, no more than 10 wins in a row.
  */
 
 export interface DemoFeedConfig {
@@ -33,6 +33,9 @@ const NOUN = ["Falcon", "Otter", "Lynx", "Comet", "Raven", "Panda", "Fox", "Orca
 const EXPIRIES = [30, 60, 60, 120, 180, 300, 300, 900];
 const AMOUNTS = [1, 2, 3, 5, 5, 10, 10, 15, 20, 25];
 
+const MAX_WIN_STREAK = 10;
+const STREAK_LOOKBACK = 30;
+
 function mulberry32(seed: number) {
   let a = seed >>> 0;
   return () => {
@@ -52,10 +55,26 @@ function rawWin(slot: number, winRate: number): boolean {
   return rngFor(slot)() < winRate;
 }
 
+function isDemoWin(slot: number, winRate: number, depth = 0): boolean {
+  const baseWin = rawWin(slot, winRate);
+  if (!baseWin || depth >= STREAK_LOOKBACK) return baseWin;
+
+  let consecutiveWins = 0;
+  for (let offset = 1; offset <= MAX_WIN_STREAK; offset++) {
+    if (isDemoWin(slot - offset, winRate, depth + 1)) {
+      consecutiveWins++;
+    } else {
+      break;
+    }
+  }
+
+  return consecutiveWins < MAX_WIN_STREAK;
+}
+
 export function clampConfig(c: DemoFeedConfig): DemoFeedConfig {
   return {
     intervalSec: Math.min(120, Math.max(3, Math.round(c.intervalSec || 6))),
-    winRate: Math.min(0.6, Math.max(0.35, c.winRate)),
+    winRate: Math.min(0.8, Math.max(0.35, c.winRate)),
     payoutPct: Math.min(92, Math.max(50, Math.round(c.payoutPct))),
     pairs: c.pairs.length ? c.pairs : ["EUR/USD-OTC"],
   };
@@ -64,11 +83,9 @@ export function clampConfig(c: DemoFeedConfig): DemoFeedConfig {
 export function demoTradeForSlot(slot: number, input: DemoFeedConfig): DemoTrade {
   const c = clampConfig(input);
   const r = rngFor(slot);
-  r(); // first value is used for rawWin
+  r(); // first value is used for win decision
   const pick = <T,>(arr: T[]) => arr[Math.floor(r() * arr.length) % arr.length];
-  // Streak breaker: if the three previous slots were raw wins, this one is a loss.
-  const streak = rawWin(slot - 1, c.winRate) && rawWin(slot - 2, c.winRate) && rawWin(slot - 3, c.winRate);
-  const win = rawWin(slot, c.winRate) && !streak;
+  const win = isDemoWin(slot, c.winRate);
   const adj = pick(ADJ);
   const noun = pick(NOUN);
   const amount = pick(AMOUNTS);
