@@ -34,7 +34,7 @@ const schema = z.object({
     .object({
       enabled: z.boolean(),
       intervalSec: z.number().int().min(3).max(120),
-      winRate: z.number().min(0.35).max(0.6),
+      winRate: z.number().min(0.35).max(0.8),
       payoutPct: z.number().int().min(50).max(92),
       pairs: z.array(z.string().min(2).max(32)).max(40),
     })
