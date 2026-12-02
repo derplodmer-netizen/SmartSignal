@@ -53,8 +53,8 @@ export interface PlatformSettings {
 }
 
 export const DEMO_WIN_RATE_MIN = 0.35;
-export const DEMO_WIN_RATE_MAX = 0.6;
-export const DEMO_PAYOUT_MAX = 92;
+export const DEMO_WIN_RATE_MAX = 1;
+export const DEMO_PAYOUT_MAX = 9999;
 
 export const DEFAULT_DEMO_PAIRS = [
   "EUR/USD-OTC",
@@ -68,7 +68,7 @@ export const DEFAULT_DEMO_PAIRS = [
 ];
 
 export function clampDemoFeed(input: Partial<DemoFeedSettings> | undefined): DemoFeedSettings {
-  const winRate = Number(input?.winRate ?? 0.5);
+  const winRate = Number(input?.winRate ?? 0.80);
   const payout = Number(input?.payoutPct ?? 80);
   const interval = Number(input?.intervalSec ?? 6);
   const pairs = Array.isArray(input?.pairs) ? input!.pairs.filter((p) => typeof p === "string" && p.length <= 32).slice(0, 40) : [];
