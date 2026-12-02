@@ -60,7 +60,7 @@ export default function DevSettings() {
         tokensPerTrade: Math.round(Number(f.tokensPerTrade) || 0),
         tradingAccessActivated: trading,
         autoSignals: auto,
-        demoFeed: { ...feed, winRate: Math.min(0.6, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
+        demoFeed: { ...feed, winRate: Math.min(0.8, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
       },
     });
     setBusy(false);
