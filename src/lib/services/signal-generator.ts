@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { allowedDurations, getBinaryPairs, getCandles } from "@/lib/binodex/market";
 import type { BinaryPair } from "@/lib/binodex/types";
-import { DEFAULT_STRATEGY, evaluate, signalOutcome } from "@/lib/signals/strategy";
+import { DEFAULT_STRATEGY, analyzeNow, evaluate, signalOutcome, type MarketView } from "@/lib/signals/strategy";
 import { getPlatformSettings, type AutoSignalSettings } from "./settings";
 import { parseRisk } from "@/lib/validation";
 
@@ -25,15 +25,22 @@ function pickExpiry(pair: BinaryPair, wanted: number): number | null {
   return allowed.reduce((best, d) => (Math.abs(d - wanted) < Math.abs(best - wanted) ? d : best), allowed[0]);
 }
 
-/** Pairs chosen by users who run AUTO TRADING (their own pair selection is honoured). */
-async function autoUsersPairs(): Promise<Set<string>> {
+/** Pair selections of users who run AUTO TRADING (each non-empty selection, deduplicated). */
+async function autoUsersPairSets(): Promise<string[][]> {
   const rows = await prisma.userSettings.findMany({
     where: { autoTradingEnabled: true, autoTradingBlocked: false, tradingMode: "AUTO", user: { accessStatus: "ACTIVE" } },
     select: { riskSettings: true },
   });
-  const out = new Set<string>();
-  for (const r of rows) for (const p of parseRisk(r.riskSettings).pairs) out.add(p);
-  return out;
+  const seen = new Map<string, string[]>();
+  for (const r of rows) {
+    const pairs = parseRisk(r.riskSettings).pairs;
+    if (pairs.length) seen.set([...pairs].sort().join("|"), pairs);
+  }
+  return Array.from(seen.values());
+}
+
+async function autoUsersPairs(): Promise<Set<string>> {
+  return new Set((await autoUsersPairSets()).flat());
 }
 
 async function selectPairs(cfg: AutoSignalSettings): Promise<BinaryPair[]> {
@@ -51,9 +58,80 @@ export interface GeneratorReport {
 }
 
 export async function generateAutoSignals(now = Date.now()): Promise<GeneratorReport> {
-  const report: GeneratorReport = { checked: 0, published: [], skipped: [] };
   const cfg = (await getPlatformSettings(true)).autoSignals;
-  if (!cfg.enabled) return report;
+  if (!cfg.enabled) return { checked: 0, published: [], skipped: [] };
+  return cfg.mode === "EVERY_MINUTE" ? generateEveryMinute(cfg, now) : generateOnCross(cfg, now);
+}
+
+/**
+ * EVERY_MINUTE: right after each 1-minute candle closes, analyse the candidate pairs and
+ * publish ONE signal — the pair with the strongest reading. If some AUTO users trade only
+ * pairs that were not chosen, the best of their pairs is published too, so every auto trader
+ * gets one trade per minute.
+ */
+async function generateEveryMinute(cfg: AutoSignalSettings, now: number): Promise<GeneratorReport> {
+  const report: GeneratorReport = { checked: 0, published: [], skipped: [] };
+  const minuteStart = Math.floor(now / MINUTE) * MINUTE;
+  const sec = (now - minuteStart) / 1000;
+  if (sec < 2 || sec > 45) return report; // wait for the fresh candle; don't publish late in the minute
+  const already = await prisma.signal.count({ where: { source: "AUTO", createdAt: { gte: new Date(minuteStart) } } });
+  if (already > 0) return report; // this minute's signal is out (also safe across worker restarts)
+
+  const pairs = await selectPairs(cfg);
+  const views = new Map<string, { pair: BinaryPair; view: MarketView; expiry: number }>();
+  await Promise.all(
+    pairs.map(async (pair) => {
+      const expiry = pickExpiry(pair, cfg.expirySec);
+      if (!expiry) return report.skipped.push(`${pair.symbol}: no minute expiry`);
+      try {
+        const view = analyzeNow(await getCandles(pair.id, "1m", 60), { now, intervalMs: MINUTE });
+        report.checked++;
+        // the analysed candle must be the one that has just closed
+        if (view && view.candleTime >= minuteStart - 2 * MINUTE && view.strength >= cfg.minStrength) views.set(pair.symbol, { pair, view, expiry });
+      } catch (e) {
+        report.skipped.push(`${pair.symbol}: quotes unavailable (${e instanceof Error ? e.message : "error"})`);
+      }
+    }),
+  );
+  if (!views.size) return report;
+
+  const best = (symbols: string[]) =>
+    symbols.map((s) => views.get(s)).filter(Boolean).sort((a, b) => b!.view.strength - a!.view.strength || b!.pair.payout - a!.pair.payout)[0];
+
+  const chosen = new Map<string, NonNullable<ReturnType<typeof best>>>();
+  const top = best(Array.from(views.keys()));
+  if (top) chosen.set(top.pair.symbol, top);
+  for (const set of await autoUsersPairSets()) {
+    if (chosen.size >= 6) break;
+    if (set.some((s) => chosen.has(s))) continue;
+    const b = best(set);
+    if (b) chosen.set(b.pair.symbol, b);
+  }
+
+  for (const { pair, view, expiry } of chosen.values()) {
+    await prisma.signal.create({
+      data: {
+        assetId: pair.id,
+        pair: pair.symbol,
+        direction: view.direction,
+        expiry,
+        comment: `${view.reason} · strength ${view.strength}%`,
+        source: "AUTO",
+        entryPrice: new Prisma.Decimal(view.price),
+        status: "ACTIVE",
+        audience: cfg.audience,
+        startAt: new Date(now),
+        publishedAt: new Date(now),
+      },
+    });
+    report.published.push({ pair: pair.symbol, direction: view.direction, reason: view.reason });
+  }
+  return report;
+}
+
+/** CROSS: publish only on a fresh EMA cross confirmed by RSI (rarer signals). */
+async function generateOnCross(cfg: AutoSignalSettings, now: number): Promise<GeneratorReport> {
+  const report: GeneratorReport = { checked: 0, published: [], skipped: [] };
 
   const lastHour = await prisma.signal.count({ where: { source: "AUTO", createdAt: { gte: new Date(now - 60 * MINUTE) } } });
   let budget = cfg.maxPerHour - lastHour;

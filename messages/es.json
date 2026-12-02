@@ -652,7 +652,12 @@
       "autoMaxPairs": "Pares (si la lista está vacía)",
       "autoAudience": "Destinatarios",
       "autoPairs": "Pares",
-      "autoPairsHint": "Vacío — pares abiertos con mayor pago"
+      "autoPairsHint": "Vacío — pares abiertos con mayor pago",
+      "autoMode": "Modo",
+      "autoModeEveryMinute": "1 señal cada minuto",
+      "autoModeCross": "Solo en cruces de EMA (menos frecuente)",
+      "autoMinStrength": "Fuerza mín. de la señal, %",
+      "autoMinStrengthHint": "50 — una señal cada minuto; más alto — solo las fuertes (algunos minutos pueden omitirse)"
     },
     "logs": {
       "audit": "Auditoría",

@@ -652,7 +652,12 @@
       "autoMaxPairs": "Parite (liste boşsa)",
       "autoAudience": "Alıcılar",
       "autoPairs": "Pariteler",
-      "autoPairsHint": "Boş — en yüksek ödemeli açık pariteler"
+      "autoPairsHint": "Boş — en yüksek ödemeli açık pariteler",
+      "autoMode": "Mod",
+      "autoModeEveryMinute": "Her dakika 1 sinyal",
+      "autoModeCross": "Yalnızca EMA kesişiminde (daha seyrek)",
+      "autoMinStrength": "Min. sinyal gücü, %",
+      "autoMinStrengthHint": "50 — her dakika sinyal; daha yüksek — yalnızca güçlü olanlar (bazı dakikalar atlanabilir)"
     },
     "logs": {
       "audit": "Denetim",

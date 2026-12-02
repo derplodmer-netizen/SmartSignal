@@ -14,6 +14,10 @@ export interface DemoFeedSettings {
 /** Built-in automatic signal generator. */
 export interface AutoSignalSettings {
   enabled: boolean;
+  /** EVERY_MINUTE: one signal every minute (best pair by analysis); CROSS: only on EMA crosses. */
+  mode: "EVERY_MINUTE" | "CROSS";
+  /** EVERY_MINUTE: minimum analysis strength (50 = always publish). */
+  minStrength: number;
   pairs: string[]; // Binodex symbols; empty = the most liquid open pairs (top by payout)
   maxPairs: number; // used when pairs is empty
   expirySec: number; // 60…900, whole minutes (results are measured on 1-minute candles)
@@ -24,9 +28,11 @@ export interface AutoSignalSettings {
 
 export function clampAutoSignals(input: Partial<AutoSignalSettings> | undefined): AutoSignalSettings {
   const n = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : d);
-  const expiry = Math.round(Math.min(900, Math.max(60, n(input?.expirySec, 180))) / 60) * 60;
+  const expiry = Math.round(Math.min(900, Math.max(60, n(input?.expirySec, 60))) / 60) * 60;
   return {
-    enabled: input?.enabled === true,
+    enabled: input?.enabled !== false,
+    mode: input?.mode === "CROSS" ? "CROSS" : "EVERY_MINUTE",
+    minStrength: Math.round(Math.min(95, Math.max(50, n(input?.minStrength, 50)))),
     pairs: Array.isArray(input?.pairs) ? input!.pairs.filter((p) => typeof p === "string" && p.length <= 32).slice(0, 30) : [],
     maxPairs: Math.round(Math.min(20, Math.max(1, n(input?.maxPairs, 6)))),
     expirySec: expiry,

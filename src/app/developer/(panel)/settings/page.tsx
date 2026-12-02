@@ -13,7 +13,7 @@ interface SettingsRes {
   settings: {
     tokensPerUsd: number | null; minDepositUsd: number | null; minTokenBalanceForTrade: number; tokensPerTrade: number; tradingAccessActivated: boolean;
     demoFeed: { enabled: boolean; intervalSec: number; winRate: number; payoutPct: number; pairs: string[] };
-    autoSignals: { enabled: boolean; pairs: string[]; maxPairs: number; expirySec: number; cooldownMin: number; maxPerHour: number; audience: "ALL" | "ACTIVE_ONLY" };
+    autoSignals: { enabled: boolean; mode: "EVERY_MINUTE" | "CROSS"; minStrength: number; pairs: string[]; maxPairs: number; expirySec: number; cooldownMin: number; maxPerHour: number; audience: "ALL" | "ACTIVE_ONLY" };
   };
   integration: { brokerConfigured: boolean; partnerApiConfigured: boolean; refCodeConfigured: boolean; demoMode: boolean; wsUrl: string; apiUrl: string };
 }
@@ -123,6 +123,19 @@ export default function DevSettings() {
             <div className="flex items-center justify-between gap-4">
               <span className="text-sm">{s("autoEnabled")}</span>
               <Switch checked={auto.enabled} onChange={(v) => setAuto({ ...auto, enabled: v })} label={s("autoEnabled")} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label={s("autoMode")}>
+                <Select value={auto.mode} onChange={(e) => setAuto({ ...auto, mode: e.target.value as "EVERY_MINUTE" | "CROSS" })}>
+                  <option value="EVERY_MINUTE">{s("autoModeEveryMinute")}</option>
+                  <option value="CROSS">{s("autoModeCross")}</option>
+                </Select>
+              </Field>
+              {auto.mode === "EVERY_MINUTE" && (
+                <Field label={s("autoMinStrength")} hint={s("autoMinStrengthHint")}>
+                  <Input type="number" min={50} max={95} value={auto.minStrength} onChange={(e) => setAuto({ ...auto, minStrength: Number(e.target.value) })} />
+                </Field>
+              )}
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <Field label={s("autoExpiry")}>

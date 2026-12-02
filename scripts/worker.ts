@@ -69,7 +69,8 @@ async function resolveAssetId(signal: { assetId: number | null; pair: string }):
 
 async function autoTradeTick() {
   const now = Date.now();
-  const signals = await prisma.signal.findMany({ where: { status: "ACTIVE", startAt: { gte: new Date(now - FRESH_SIGNAL_MS) } } });
+  const signals = await prisma.signal.findMany({ where: { status: "ACTIVE", startAt: { gte: new Date(now - FRESH_SIGNAL_MS) } }, orderBy: { createdAt: "asc" } });
+  const minuteStart = new Date(Math.floor(now / 60_000) * 60_000);
   for (const signal of signals) {
     const assetId = await resolveAssetId(signal);
     if (!assetId) {
@@ -104,6 +105,14 @@ async function autoTradeTick() {
       const fresh = await prisma.userSettings.findUnique({ where: { userId: c.userId }, select: { autoTradingEnabled: true } });
       if (!fresh?.autoTradingEnabled) continue;
       const risk = parseRisk(c.riskSettings);
+      if (signal.source === "AUTO") {
+        // Generated signals: only the user's own pairs, and at most one auto trade per minute.
+        if (risk.pairs.length && !risk.pairs.includes(signal.pair)) continue;
+        const thisMinute = await prisma.tradingCommand.count({
+          where: { userId: c.userId, source: "AUTO", createdAt: { gte: minuteStart }, status: { in: ["PENDING", "EXECUTING", "SUCCEEDED"] } },
+        });
+        if (thisMinute > 0) continue;
+      }
       // Generated signals follow the user's own expiry choice (closest of the selected ones).
       const expiry =
         signal.source === "AUTO" && risk.expiries.length && !risk.expiries.includes(signal.expiry)
@@ -175,7 +184,7 @@ async function loop() {
     const started = Date.now();
     try {
       // Built-in signal generator: publishes AUTO signals that the next step trades for AUTO users.
-      if (Date.now() - lastGenerate > 20_000) {
+      if (Date.now() - lastGenerate > 5_000) {
         lastGenerate = Date.now();
         const rep = await generateAutoSignals().catch((e) => {
           log("generator:", e instanceof Error ? e.message : e);

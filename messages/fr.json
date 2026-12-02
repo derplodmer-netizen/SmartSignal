@@ -652,7 +652,12 @@
       "autoMaxPairs": "Paires (si la liste est vide)",
       "autoAudience": "Destinataires",
       "autoPairs": "Paires",
-      "autoPairsHint": "Vide — paires ouvertes au gain le plus élevé"
+      "autoPairsHint": "Vide — paires ouvertes au gain le plus élevé",
+      "autoMode": "Mode",
+      "autoModeEveryMinute": "1 signal par minute",
+      "autoModeCross": "Seulement aux croisements EMA (plus rare)",
+      "autoMinStrength": "Force min. du signal, %",
+      "autoMinStrengthHint": "50 — un signal chaque minute ; plus haut — seulement les forts (certaines minutes peuvent être sautées)"
     },
     "logs": {
       "audit": "Audit",

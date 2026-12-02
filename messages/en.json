@@ -652,7 +652,12 @@
       "autoMaxPairs": "Pairs (if list is empty)",
       "autoAudience": "Recipients",
       "autoPairs": "Pairs",
-      "autoPairsHint": "Empty — the highest-payout open pairs"
+      "autoPairsHint": "Empty — the highest-payout open pairs",
+      "autoMode": "Mode",
+      "autoModeEveryMinute": "1 signal every minute",
+      "autoModeCross": "Only on EMA crosses (rarer)",
+      "autoMinStrength": "Min. signal strength, %",
+      "autoMinStrengthHint": "50 — a signal every minute; higher — only strong ones (some minutes may be skipped)"
     },
     "logs": {
       "audit": "Audit",

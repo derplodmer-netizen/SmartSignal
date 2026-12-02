@@ -652,7 +652,12 @@
       "autoMaxPairs": "Пар (если список пуст)",
       "autoAudience": "Получатели",
       "autoPairs": "Пары",
-      "autoPairsHint": "Пусто — самые доходные открытые пары"
+      "autoPairsHint": "Пусто — самые доходные открытые пары",
+      "autoMode": "Режим",
+      "autoModeEveryMinute": "1 сигнал каждую минуту",
+      "autoModeCross": "Только на пересечении EMA (реже)",
+      "autoMinStrength": "Мин. сила сигнала, %",
+      "autoMinStrengthHint": "50 — сигнал каждую минуту; выше — только сильные (минуты могут пропускаться)"
     },
     "logs": {
       "audit": "Аудит",
