@@ -320,7 +320,7 @@
       },
       "signal": {
         "title": "SIGNAL TRADING",
-        "desc": "You receive ready-made signals, analyse them and open trades yourself.",
+        "desc": "Pick a pair and expiry, press “Get signal” — the site analyses the quotes and suggests a direction. You open the trade yourself with UP or DOWN.",
         "go": "Open signal feed"
       },
       "terminal": {
@@ -334,7 +334,12 @@
         "duplicate": "This command has already been processed",
         "chart": "Price chart",
         "noChart": "Quotes unavailable",
-        "closedMarket": "Market closed"
+        "closedMarket": "Market closed",
+        "getSignal": "Get signal",
+        "refreshSignal": "Refresh signal",
+        "strength": "Strength {value}%",
+        "signalValid": "Signal valid for {sec} s",
+        "signalExpired": "Signal is outdated — get a new one"
       },
       "positions": "Open Binodex positions",
       "noPositions": "No open positions"

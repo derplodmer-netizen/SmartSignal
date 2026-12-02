@@ -320,7 +320,7 @@
       },
       "signal": {
         "title": "SIGNAL TRADING",
-        "desc": "Recibes señales listas, las analizas y abres las operaciones tú mismo.",
+        "desc": "Elige el par y el vencimiento, pulsa “Obtener señal” — el sitio analiza las cotizaciones y sugiere la dirección. Tú abres la operación con ARRIBA o ABAJO.",
         "go": "Abrir feed de señales"
       },
       "terminal": {
@@ -334,7 +334,12 @@
         "duplicate": "Este comando ya fue procesado",
         "chart": "Gráfico de cotizaciones",
         "noChart": "Cotizaciones no disponibles",
-        "closedMarket": "Mercado cerrado"
+        "closedMarket": "Mercado cerrado",
+        "getSignal": "Obtener señal",
+        "refreshSignal": "Actualizar señal",
+        "strength": "Fuerza {value}%",
+        "signalValid": "Señal válida {sec} s más",
+        "signalExpired": "Señal caducada — obtén una nueva"
       },
       "positions": "Posiciones abiertas en Binodex",
       "noPositions": "No hay posiciones abiertas"

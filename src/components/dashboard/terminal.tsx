@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Lock, Radar } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 import { Button, Card, CardHeader, Field, Input, Modal, Select, Skeleton, useToast } from "@/components/ui";
@@ -17,6 +17,17 @@ export interface PairInfo {
   digits: number;
   durations: number[];
   open: boolean;
+}
+
+interface MarketView {
+  pair: string;
+  expiry: number;
+  direction: "UP" | "DOWN";
+  strength: number;
+  price: number;
+  reason: string;
+  issuedAt: number;
+  validForSec: number;
 }
 
 type Outcome = { status: string; code?: string; message?: string; binodexTradeId?: string };
@@ -44,6 +55,9 @@ export function ManualTerminal({
   const [amount, setAmount] = useState(String(defaultAmount));
   const [confirm, setConfirm] = useState<{ direction: "UP" | "DOWN"; commandId: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<MarketView | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     if (preset?.assetId) setAssetId(preset.assetId);
@@ -68,6 +82,25 @@ export function ManualTerminal({
   }, [assetId, chart.reload]);
   const series = useMemo(() => (chart.data?.candles ?? []).map((c) => ({ t: c[0], v: c[4] })), [chart.data]);
   const last = series.at(-1)?.v;
+
+  // A signal belongs to one pair + expiry; changing either clears it.
+  useEffect(() => setView(null), [assetId, expiry]);
+  useEffect(() => {
+    if (!view) return;
+    const id = setInterval(() => setTick((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [view]);
+  const secondsLeft = view ? Math.max(0, view.validForSec - Math.floor((Date.now() - view.issuedAt) / 1000)) : 0;
+  void tick;
+
+  async function analyze() {
+    if (!pair) return;
+    setAnalyzing(true);
+    const res = await apiFetch<MarketView>(`/api/signals/analyze?assetId=${pair.id}&expiry=${expiry}`);
+    setAnalyzing(false);
+    if (res.ok) setView({ ...res.data, issuedAt: Date.now() });
+    else toast("error", errorText(t, res.code, res.message));
+  }
 
   const amountNum = Number(amount);
   const amountValid = Number.isFinite(amountNum) && amountNum > 0 && amountNum <= 100000;
@@ -149,11 +182,29 @@ export function ManualTerminal({
           <Field label={t("dash.trading.terminal.amount")} error={amount && !amountValid ? t("errors.VALIDATION") : null}>
             <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value.replace(",", "."))} aria-invalid={!amountValid} />
           </Field>
+          <Button variant="outline" className="h-11 w-full" loading={analyzing} disabled={!pair || !pair.open} onClick={analyze}>
+            <Radar className="h-4 w-4" /> {view ? t("dash.trading.terminal.refreshSignal") : t("dash.trading.terminal.getSignal")}
+          </Button>
+          {view && (
+            <div className={cn("rounded-2xl border p-3", secondsLeft === 0 ? "border-white/10 opacity-60" : view.direction === "UP" ? "border-profit/40 bg-profit/10" : "border-loss/40 bg-loss/10")} aria-live="polite">
+              <div className="flex items-center justify-between gap-2">
+                <span className={cn("flex items-center gap-1.5 text-lg font-bold", view.direction === "UP" ? "text-profit" : "text-loss")}>
+                  {view.direction === "UP" ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownRight className="h-5 w-5" />}
+                  {view.direction === "UP" ? t("common.up") : t("common.down")}
+                </span>
+                <span className="text-xs text-muted">{view.pair} · {fmtExpiry(view.expiry, t)}</span>
+              </div>
+              <div className="mt-1 text-xs text-white/80">{t("dash.trading.terminal.strength", { value: view.strength })} · {view.reason}</div>
+              <div className="mt-1 text-[11px] text-muted">
+                {secondsLeft > 0 ? t("dash.trading.terminal.signalValid", { sec: secondsLeft }) : t("dash.trading.terminal.signalExpired")}
+              </div>
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <Button variant="ghost" className="h-12 bg-profit font-bold text-ink-950 hover:bg-profit/90 hover:text-ink-950" disabled={disabled} onClick={() => setConfirm({ direction: "UP", commandId: newId() })}>
+            <Button variant="ghost" className={cn("h-12 bg-profit font-bold text-ink-950 hover:bg-profit/90 hover:text-ink-950", view && secondsLeft > 0 && view.direction === "UP" && "ring-2 ring-profit ring-offset-2 ring-offset-ink-950")} disabled={disabled} onClick={() => setConfirm({ direction: "UP", commandId: newId() })}>
               {canTrade ? <ArrowUpRight className="h-5 w-5" /> : <Lock className="h-4 w-4" />}{t("common.up")}
             </Button>
-            <Button variant="danger" className="h-12" disabled={disabled} onClick={() => setConfirm({ direction: "DOWN", commandId: newId() })}>
+            <Button variant="danger" className={cn("h-12", view && secondsLeft > 0 && view.direction === "DOWN" && "ring-2 ring-loss ring-offset-2 ring-offset-ink-950")} disabled={disabled} onClick={() => setConfirm({ direction: "DOWN", commandId: newId() })}>
               {canTrade ? <ArrowDownRight className="h-5 w-5" /> : <Lock className="h-4 w-4" />}{t("common.down")}
             </Button>
           </div>

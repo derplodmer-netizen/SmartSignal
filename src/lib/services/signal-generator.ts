@@ -4,6 +4,7 @@ import { allowedDurations, getBinaryPairs, getCandles } from "@/lib/binodex/mark
 import type { BinaryPair } from "@/lib/binodex/types";
 import { DEFAULT_STRATEGY, evaluate, signalOutcome } from "@/lib/signals/strategy";
 import { getPlatformSettings, type AutoSignalSettings } from "./settings";
+import { parseRisk } from "@/lib/validation";
 
 /**
  * Built-in automatic signal generator (runs in the worker).
@@ -24,10 +25,23 @@ function pickExpiry(pair: BinaryPair, wanted: number): number | null {
   return allowed.reduce((best, d) => (Math.abs(d - wanted) < Math.abs(best - wanted) ? d : best), allowed[0]);
 }
 
+/** Pairs chosen by users who run AUTO TRADING (their own pair selection is honoured). */
+async function autoUsersPairs(): Promise<Set<string>> {
+  const rows = await prisma.userSettings.findMany({
+    where: { autoTradingEnabled: true, autoTradingBlocked: false, tradingMode: "AUTO", user: { accessStatus: "ACTIVE" } },
+    select: { riskSettings: true },
+  });
+  const out = new Set<string>();
+  for (const r of rows) for (const p of parseRisk(r.riskSettings).pairs) out.add(p);
+  return out;
+}
+
 async function selectPairs(cfg: AutoSignalSettings): Promise<BinaryPair[]> {
   const all = (await getBinaryPairs()).filter((p) => !p.scheduled_until || p.scheduled_until > Date.now());
-  if (cfg.pairs.length) return all.filter((p) => cfg.pairs.includes(p.symbol));
-  return [...all].sort((a, b) => b.payout - a.payout).slice(0, cfg.maxPairs);
+  const base = cfg.pairs.length ? all.filter((p) => cfg.pairs.includes(p.symbol)) : [...all].sort((a, b) => b.payout - a.payout).slice(0, cfg.maxPairs);
+  const wanted = await autoUsersPairs();
+  const extra = all.filter((p) => wanted.has(p.symbol) && !base.some((b) => b.id === p.id)).slice(0, 30);
+  return [...base, ...extra];
 }
 
 export interface GeneratorReport {

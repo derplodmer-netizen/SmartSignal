@@ -320,7 +320,7 @@
       },
       "signal": {
         "title": "SIGNAL TRADING",
-        "desc": "Hazır sinyaller alır, analiz eder ve işlemleri kendiniz açarsınız.",
+        "desc": "Bir parite ve vade seçin, “Sinyal al”a basın — site fiyatları analiz edip yön önerir. İşlemi YUKARI veya AŞAĞI ile kendiniz açarsınız.",
         "go": "Sinyal akışını aç"
       },
       "terminal": {
@@ -334,7 +334,12 @@
         "duplicate": "Bu komut zaten işlendi",
         "chart": "Fiyat grafiği",
         "noChart": "Fiyatlar kullanılamıyor",
-        "closedMarket": "Piyasa kapalı"
+        "closedMarket": "Piyasa kapalı",
+        "getSignal": "Sinyal al",
+        "refreshSignal": "Sinyali yenile",
+        "strength": "Güç %{value}",
+        "signalValid": "Sinyal {sec} sn daha geçerli",
+        "signalExpired": "Sinyal eskidi — yenisini alın"
       },
       "positions": "Açık Binodex pozisyonları",
       "noPositions": "Açık pozisyon yok"

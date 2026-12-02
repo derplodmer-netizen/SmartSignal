@@ -125,3 +125,53 @@ export function signalOutcome(direction: "UP" | "DOWN", entry: number, exit: num
   if (exit === entry) return "DRAW";
   return (direction === "UP") === exit > entry ? "WIN" : "LOSS";
 }
+
+export interface MarketView {
+  direction: "UP" | "DOWN";
+  /** 50–95: how many indicators agree (not a probability of profit). */
+  strength: number;
+  price: number;
+  candleTime: number;
+  reason: string;
+  indicators: { emaFast: number; emaSlow: number; rsi: number; momentum: number };
+}
+
+/**
+ * On-demand analysis for a pair the user picked (SIGNAL TRADING):
+ * always returns a direction from the current trend (EMA 9/21), RSI and the last
+ * 3 candles' momentum, plus a strength score. Null only when there is not enough history.
+ */
+export function analyzeNow(candles: Candle[], opts: { now?: number; intervalMs?: number } = {}, params: StrategyParams = DEFAULT_STRATEGY): MarketView | null {
+  const intervalMs = opts.intervalMs ?? 60_000;
+  const now = opts.now ?? Date.now();
+  const closed = candles
+    .map((c) => [c[0] < 1e12 ? c[0] * 1000 : c[0], c[4]] as [number, number])
+    .filter((c) => Number.isFinite(c[1]) && c[1] > 0 && c[0] + intervalMs <= now)
+    .sort((a, b) => a[0] - b[0]);
+  if (closed.length < params.slow + 3) return null;
+  const closes = closed.map((c) => c[1]);
+  const i = closes.length - 1;
+  const f = ema(closes, params.fast)[i];
+  const s = ema(closes, params.slow)[i];
+  const r = rsi(closes, params.rsiPeriod)[i];
+  const price = closes[i];
+  const momentum = price - closes[i - 3];
+
+  // Score: trend ±2, price vs slow EMA ±1, RSI side ±1, momentum ±1. Overbought/oversold RSI pulls back.
+  let score = 0;
+  score += f > s ? 2 : f < s ? -2 : 0;
+  score += price > s ? 1 : price < s ? -1 : 0;
+  score += r > 55 ? 1 : r < 45 ? -1 : 0;
+  score += momentum > 0 ? 1 : momentum < 0 ? -1 : 0;
+  if (r >= 75) score -= 2;
+  if (r <= 25) score += 2;
+  const direction: "UP" | "DOWN" = score > 0 ? "UP" : score < 0 ? "DOWN" : momentum >= 0 ? "UP" : "DOWN";
+  const strength = Math.min(95, 50 + Math.round((Math.abs(score) / 5) * 45));
+  const rr = Math.round(r * 10) / 10;
+  const parts = [
+    f > s ? `EMA${params.fast} above EMA${params.slow}` : `EMA${params.fast} below EMA${params.slow}`,
+    `RSI ${rr}`,
+    momentum > 0 ? "rising last 3 candles" : momentum < 0 ? "falling last 3 candles" : "flat last 3 candles",
+  ];
+  return { direction, strength, price, candleTime: closed[i][0], reason: parts.join(", "), indicators: { emaFast: f, emaSlow: s, rsi: rr, momentum } };
+}

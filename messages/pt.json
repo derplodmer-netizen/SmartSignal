@@ -320,7 +320,7 @@
       },
       "signal": {
         "title": "SIGNAL TRADING",
-        "desc": "Você recebe sinais prontos, analisa e abre as operações por conta própria.",
+        "desc": "Escolha o par e a expiração, clique em “Obter sinal” — o site analisa as cotações e sugere a direção. Você abre a operação com ACIMA ou ABAIXO.",
         "go": "Abrir feed de sinais"
       },
       "terminal": {
@@ -334,7 +334,12 @@
         "duplicate": "Este comando já foi processado",
         "chart": "Gráfico de cotações",
         "noChart": "Cotações indisponíveis",
-        "closedMarket": "Mercado fechado"
+        "closedMarket": "Mercado fechado",
+        "getSignal": "Obter sinal",
+        "refreshSignal": "Atualizar sinal",
+        "strength": "Força {value}%",
+        "signalValid": "Sinal válido por {sec} s",
+        "signalExpired": "Sinal desatualizado — obtenha um novo"
       },
       "positions": "Posições abertas na Binodex",
       "noPositions": "Sem posições abertas"

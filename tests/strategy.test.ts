@@ -53,3 +53,16 @@ describe("Auto signal strategy (EMA cross + RSI)", () => {
     expect(signalOutcome("DOWN", 1, 1)).toBe("DRAW");
   });
 });
+
+describe("On-demand analysis (SIGNAL TRADING)", () => {
+  it("follows the trend and reports strength", async () => {
+    const { analyzeNow } = await import("@/lib/signals/strategy");
+    const up = candles(Array.from({ length: 50 }, (_, i) => 1 + i * 0.001 + (i % 3) * 0.0002));
+    const v = analyzeNow(up, { now: nowAfter(up) });
+    expect(v?.direction).toBe("UP");
+    expect(v!.strength).toBeGreaterThanOrEqual(50);
+    const down = candles(Array.from({ length: 50 }, (_, i) => 2 - i * 0.001));
+    expect(analyzeNow(down, { now: nowAfter(down) })?.direction).toBe("DOWN");
+    expect(analyzeNow(candles([1, 2, 3]), {})).toBeNull();
+  });
+});

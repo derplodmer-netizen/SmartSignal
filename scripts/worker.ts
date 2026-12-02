@@ -104,6 +104,11 @@ async function autoTradeTick() {
       const fresh = await prisma.userSettings.findUnique({ where: { userId: c.userId }, select: { autoTradingEnabled: true } });
       if (!fresh?.autoTradingEnabled) continue;
       const risk = parseRisk(c.riskSettings);
+      // Generated signals follow the user's own expiry choice (closest of the selected ones).
+      const expiry =
+        signal.source === "AUTO" && risk.expiries.length && !risk.expiries.includes(signal.expiry)
+          ? risk.expiries.reduce((b, e) => (Math.abs(e - signal.expiry) < Math.abs(b - signal.expiry) ? e : b), risk.expiries[0])
+          : signal.expiry;
       const outcome = await executeTrade({
         commandId,
         userId: c.userId,
@@ -112,7 +117,7 @@ async function autoTradeTick() {
         assetId,
         pair: signal.pair,
         direction: signal.direction,
-        expiry: signal.expiry,
+        expiry,
         amount: risk.amount,
       });
       log(`auto ${commandId}: ${outcome.status}${"code" in outcome ? ` ${outcome.code}` : ""}`);
