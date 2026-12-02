@@ -25,7 +25,8 @@ export function DeveloperLoginForm() {
     else {
       const key = `dev.login.${res.code}`;
       const txt = t(key);
-      setError(txt === key ? t("errors.generic") : txt);
+      // Unknown codes: show the code so the problem can be diagnosed.
+      setError(txt === key ? `${t("errors.generic")} (${res.code}${res.status ? ` · ${res.status}` : ""})` : txt);
       setPassword("");
     }
   }

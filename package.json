@@ -9,8 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "start": "next start -p ${PORT:-3000}",
-    "start:migrate": "prisma migrate deploy && next start -p ${PORT:-3000}",
+    "start": "prisma migrate deploy && next start -p ${PORT:-3000}",
     "worker": "tsx scripts/worker.ts",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
@@ -18,7 +17,8 @@
     "check:secrets": "node scripts/check-client-secrets.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "start:web": "next start -p ${PORT:-3000}"
   },
   "dependencies": {
     "@binopartner/pay-sdk": "^0.3.4",
