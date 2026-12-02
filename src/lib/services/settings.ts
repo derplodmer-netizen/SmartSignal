@@ -53,7 +53,7 @@ export interface PlatformSettings {
 }
 
 export const DEMO_WIN_RATE_MIN = 0.35;
-export const DEMO_WIN_RATE_MAX = 1;
+export const DEMO_WIN_RATE_MAX = 0.80;
 export const DEMO_PAYOUT_MAX = 9999;
 
 export const DEFAULT_DEMO_PAIRS = [
