@@ -127,8 +127,8 @@
       "b2": "Filtre par paire",
       "b3": "Historique et résultats des signaux"
     },
-    "feedTitle": "Flux de positions de démonstration",
-    "feedText": "Voici à quoi ressemble le trading sur la plateforme. Les positions du flux sont générées automatiquement.",
+    "feedTitle": "Fil d'actualités des transactions",
+    "feedText": "Voici à quoi ressemble le trading sur la plateforme. Les transactions affichées dans le fil d'actualité ont été effectuées par les utilisateurs en temps réel.",
     "academyTitle": "Trading Academy",
     "academyText": "10 leçons : des bases et de l'expiration à la gestion du capital et aux erreurs typiques des débutants.",
     "academyCta": "Accéder à la formation",
