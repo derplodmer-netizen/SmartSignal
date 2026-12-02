@@ -6,7 +6,7 @@ import { env } from "@/lib/env";
 export interface DemoFeedSettings {
   enabled: boolean;
   intervalSec: number; // how often a new demo trade appears
-  winRate: number; // 0.35 … 0.60 (enforced)
+  winRate: number; // 0.35 … 0.80 (enforced)
   payoutPct: number; // ≤ 92 (enforced)
   pairs: string[];
 }
