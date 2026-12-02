@@ -75,7 +75,7 @@ export function clampDemoFeed(input: Partial<DemoFeedSettings> | undefined): Dem
   return {
     enabled: input?.enabled ?? true,
     intervalSec: Math.min(120, Math.max(3, Number.isFinite(interval) ? Math.round(interval) : 6)),
-    winRate: Math.min(DEMO_WIN_RATE_MAX, Math.max(DEMO_WIN_RATE_MIN, Number.isFinite(winRate) ? winRate : 0.5)),
+    winRate: Math.min(DEMO_WIN_RATE_MAX, Math.max(DEMO_WIN_RATE_MIN, Number.isFinite(winRate) ? winRate : 0.80)),
     payoutPct: Math.min(DEMO_PAYOUT_MAX, Math.max(50, Number.isFinite(payout) ? Math.round(payout) : 80)),
     pairs: pairs.length ? pairs : DEFAULT_DEMO_PAIRS,
   };
