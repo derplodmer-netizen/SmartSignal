@@ -31,6 +31,24 @@ let lastWsSync = 0;
 let lastGenerate = 0;
 let lastSignalSettle = 0;
 const settleSoon = new Set<string>();
+const WORKER_ID = `${process.env.RAILWAY_REPLICA_ID ?? process.env.HOSTNAME ?? "local"}:${process.pid}:${Date.now()}`;
+const LEASE_MS = 30_000;
+let leader = false;
+
+/**
+ * Single active worker: a lease row in PlatformSetting ("workerLease").
+ * Doubles as a heartbeat the website shows in AUTO TRADING diagnostics.
+ */
+async function holdLease(): Promise<boolean> {
+  const now = Date.now();
+  const value = JSON.stringify({ owner: WORKER_ID, until: now + LEASE_MS, at: now, demoMode: env.demoMode });
+  const rows = await prisma.$queryRaw<Array<{ key: string }>>`
+    INSERT INTO "PlatformSetting" ("key", "value", "updatedAt") VALUES ('workerLease', ${value}::jsonb, NOW())
+    ON CONFLICT ("key") DO UPDATE SET "value" = EXCLUDED."value", "updatedAt" = NOW()
+    WHERE ("PlatformSetting"."value"->>'until')::bigint < ${now}::bigint OR "PlatformSetting"."value"->>'owner' = ${WORKER_ID}
+    RETURNING "key"`;
+  return rows.length > 0;
+}
 
 // Binodex WebSocket: instant settlement when Binodex reports a closed trade.
 const pool = new BrokerSocketPool({
@@ -183,6 +201,13 @@ async function loop() {
   while (!stopping) {
     const started = Date.now();
     try {
+      const isLeader = await holdLease();
+      if (isLeader !== leader) log(isLeader ? "lease acquired — this worker is active" : "another worker is active — standing by");
+      leader = isLeader;
+      if (!leader) {
+        await new Promise((r) => setTimeout(r, 10_000));
+        continue;
+      }
       // Built-in signal generator: publishes AUTO signals that the next step trades for AUTO users.
       if (Date.now() - lastGenerate > 5_000) {
         lastGenerate = Date.now();

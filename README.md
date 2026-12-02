@@ -57,6 +57,8 @@ Next.js 15 · React 19 · TypeScript · Tailwind · Framer Motion · Recharts ·
 
 ## Автоматические сигналы
 
+> **Воркер запускается вместе с сайтом.** `npm run start` (scripts/start.sh) применяет миграции, запускает торгового бота в фоне и сайт. Отдельный сервис worker на Railway больше не обязателен; если он есть, работает только один бот (блокировка `workerLease` в БД). Отключить встроенного бота: `RUN_WORKER_IN_WEB=false`. Состояние бота видно на странице AUTO TRADING в блоке «Проверка автоторговли».
+
 Сайт сам выдаёт сигналы, если включить генератор: **Admin panel → Platform settings → Auto signals → «Generate signals automatically»**.
 
 * Воркер каждые ~20 секунд берёт котировки Binodex (1-минутные свечи, `GET /v1/broker/chart`) по выбранным парам (или по самым доходным открытым парам, если список пуст).

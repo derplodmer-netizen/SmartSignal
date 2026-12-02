@@ -342,7 +342,27 @@
         "signalExpired": "Сигнал устарел — получите новый"
       },
       "positions": "Открытые позиции Binodex",
-      "noPositions": "Открытых позиций нет"
+      "noPositions": "Открытых позиций нет",
+      "diag": {
+        "title": "Проверка автоторговли",
+        "running": "Автоторговля запущена",
+        "runningHint": "Отметьте согласие с рисками и нажмите «Запустить».",
+        "worker": "Торговый бот на сервере работает",
+        "workerHint": "Бот не отвечает. Обновите деплой на Railway (Redeploy) — бот запускается вместе с сайтом.",
+        "generator": "Генератор сигналов включён",
+        "generatorHint": "Админка → Platform settings → Auto signals → включите генератор.",
+        "tradingAccess": "Торговый доступ Binodex включён",
+        "tradingAccessHint": "Включите торговый доступ в админке или BINODEX_TRADING_ENABLED=true.",
+        "demoMode": "Реальные сделки (не тестовый режим)",
+        "demoModeHint": "DEMO_MODE=true: сделки только имитируются. Поставьте DEMO_MODE=false в Railway.",
+        "account": "Аккаунт активен и Binodex подключён",
+        "accountHint": "Нет доступа к платформе или Binodex отключён — войдите через Binodex заново.",
+        "tokens": "Токены: {have} из нужных {need}",
+        "tokensHint": "Пополните токены — без них сделки не открываются.",
+        "lastSignal": "Последний сигнал: {pair} {dir}, {at}",
+        "noSignals": "Сигналов ещё не было.",
+        "lastTrade": "Последняя автосделка: {status}, {at}"
+      }
     },
     "signals": {
       "title": "Мои сигналы",

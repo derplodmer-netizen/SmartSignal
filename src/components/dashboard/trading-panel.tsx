@@ -121,7 +121,7 @@ function AutoTrading({ settings, pairs, canTrade, onSave, reload }: { settings: 
   const [risk, setRisk] = useState(settings.riskSettings);
   const [accept, setAccept] = useState(false);
   const [busy, setBusy] = useState(false);
-  const journal = useFetch<{ log: Array<{ id: string; type: string; message: string; createdAt: string }> }>("/api/auto-trading");
+  const journal = useFetch<{ log: Array<{ id: string; type: string; message: string; createdAt: string }>; diagnostics?: Diagnostics }>("/api/auto-trading");
   useEffect(() => setRisk(settings.riskSettings), [settings.riskSettings]);
   useEffect(() => {
     const id = setInterval(() => journal.reload(), 10_000);
@@ -208,6 +208,8 @@ function AutoTrading({ settings, pairs, canTrade, onSave, reload }: { settings: 
         </div>
       </Card>
 
+      <div className="space-y-6">
+      {journal.data?.diagnostics && <AutoDiagnostics d={journal.data.diagnostics} running={settings.autoTradingEnabled} />}
       <Card>
         <CardHeader title={t("dash.trading.auto.journal")} />
         <div className="max-h-[560px] overflow-y-auto">
@@ -230,7 +232,58 @@ function AutoTrading({ settings, pairs, canTrade, onSave, reload }: { settings: 
           )}
         </div>
       </Card>
+      </div>
     </div>
+  );
+}
+
+interface Diagnostics {
+  workerOnline: boolean;
+  workerSeenAt: number | null;
+  generatorEnabled: boolean;
+  generatorMode: string;
+  tradingAccess: boolean;
+  demoMode: boolean;
+  accessActive: boolean;
+  binodexConnected: boolean;
+  tokens: number;
+  tokensNeeded: number;
+  lastSignal: { pair: string; direction: "UP" | "DOWN"; createdAt: string; source: string } | null;
+  lastCommand: { status: string; error: string | null; at: string } | null;
+}
+
+/** Checklist that explains why auto trades are or aren't being opened. */
+function AutoDiagnostics({ d, running }: { d: Diagnostics; running: boolean }) {
+  const { t, fmtDate } = useI18n();
+  const k = (key: string, vars?: Record<string, string | number>) => t(`dash.trading.diag.${key}`, vars);
+  const rows: Array<{ ok: boolean; warn?: boolean; label: string; hint?: string }> = [
+    { ok: running, label: k("running"), hint: running ? undefined : k("runningHint") },
+    { ok: d.workerOnline, label: k("worker"), hint: d.workerOnline ? undefined : k("workerHint") },
+    { ok: d.generatorEnabled, label: k("generator"), hint: d.generatorEnabled ? undefined : k("generatorHint") },
+    { ok: d.tradingAccess, label: k("tradingAccess"), hint: d.tradingAccess ? undefined : k("tradingAccessHint") },
+    { ok: !d.demoMode, warn: d.demoMode, label: k("demoMode"), hint: d.demoMode ? k("demoModeHint") : undefined },
+    { ok: d.accessActive && d.binodexConnected, label: k("account"), hint: d.accessActive && d.binodexConnected ? undefined : k("accountHint") },
+    { ok: d.tokens >= d.tokensNeeded, label: k("tokens", { have: d.tokens, need: d.tokensNeeded }), hint: d.tokens >= d.tokensNeeded ? undefined : k("tokensHint") },
+  ];
+  return (
+    <Card>
+      <CardHeader title={k("title")} />
+      <ul className="divide-y divide-white/[0.04]">
+        {rows.map((r) => (
+          <li key={r.label} className="flex items-start gap-3 px-5 py-2.5 text-sm">
+            <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", r.ok ? "bg-profit" : r.warn ? "bg-amber-400" : "bg-loss")} />
+            <div>
+              <div className="text-white/90">{r.label}</div>
+              {r.hint && <div className="text-xs text-muted">{r.hint}</div>}
+            </div>
+          </li>
+        ))}
+        <li className="px-5 py-2.5 text-xs text-muted">
+          {d.lastSignal ? k("lastSignal", { pair: d.lastSignal.pair, dir: d.lastSignal.direction === "UP" ? t("common.up") : t("common.down"), at: fmtDate(d.lastSignal.createdAt) }) : k("noSignals")}
+          {d.lastCommand && <div className="mt-1">{k("lastTrade", { status: d.lastCommand.status, at: fmtDate(d.lastCommand.at) })}{d.lastCommand.error ? ` — ${d.lastCommand.error}` : ""}</div>}
+        </li>
+      </ul>
+    </Card>
   );
 }
 

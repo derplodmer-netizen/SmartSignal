@@ -342,7 +342,27 @@
         "signalExpired": "Señal caducada — obtén una nueva"
       },
       "positions": "Posiciones abiertas en Binodex",
-      "noPositions": "No hay posiciones abiertas"
+      "noPositions": "No hay posiciones abiertas",
+      "diag": {
+        "title": "Comprobación del auto trading",
+        "running": "Auto trading en marcha",
+        "runningHint": "Acepta el aviso de riesgo y pulsa Iniciar.",
+        "worker": "El bot de trading del servidor funciona",
+        "workerHint": "El bot no responde. Haz Redeploy en Railway — el bot arranca junto con el sitio.",
+        "generator": "Generador de señales activado",
+        "generatorHint": "Admin → Platform settings → Auto signals → activa el generador.",
+        "tradingAccess": "Acceso de trading Binodex activado",
+        "tradingAccessHint": "Activa el acceso de trading en el panel o pon BINODEX_TRADING_ENABLED=true.",
+        "demoMode": "Operaciones reales (no modo de prueba)",
+        "demoModeHint": "DEMO_MODE=true: las operaciones solo se simulan. Pon DEMO_MODE=false en Railway.",
+        "account": "Cuenta activa y Binodex conectado",
+        "accountHint": "Sin acceso a la plataforma o Binodex desconectado — vuelve a entrar con Binodex.",
+        "tokens": "Tokens: {have} de {need} necesarios",
+        "tokensHint": "Recarga tokens — sin ellos no se abren operaciones.",
+        "lastSignal": "Última señal: {pair} {dir}, {at}",
+        "noSignals": "Aún no hay señales.",
+        "lastTrade": "Última operación automática: {status}, {at}"
+      }
     },
     "signals": {
       "title": "Mis señales",

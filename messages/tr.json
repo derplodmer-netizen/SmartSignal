@@ -342,7 +342,27 @@
         "signalExpired": "Sinyal eskidi — yenisini alın"
       },
       "positions": "Açık Binodex pozisyonları",
-      "noPositions": "Açık pozisyon yok"
+      "noPositions": "Açık pozisyon yok",
+      "diag": {
+        "title": "Otomatik işlem kontrolü",
+        "running": "Otomatik işlem çalışıyor",
+        "runningHint": "Risk bildirimini kabul edin ve Başlat'a basın.",
+        "worker": "Sunucudaki işlem botu çalışıyor",
+        "workerHint": "Bot yanıt vermiyor. Railway'de yeniden dağıtın (Redeploy) — bot siteyle birlikte başlar.",
+        "generator": "Sinyal üreticisi açık",
+        "generatorHint": "Yönetim → Platform settings → Auto signals → üreticiyi açın.",
+        "tradingAccess": "Binodex işlem erişimi açık",
+        "tradingAccessHint": "Yönetim panelinde işlem erişimini açın veya BINODEX_TRADING_ENABLED=true ayarlayın.",
+        "demoMode": "Gerçek işlemler (test modu değil)",
+        "demoModeHint": "DEMO_MODE=true: işlemler yalnızca simüle edilir. Railway'de DEMO_MODE=false yapın.",
+        "account": "Hesap aktif ve Binodex bağlı",
+        "accountHint": "Platform erişimi yok veya Binodex bağlı değil — Binodex ile yeniden giriş yapın.",
+        "tokens": "Token: {have} / gereken {need}",
+        "tokensHint": "Token yükleyin — token olmadan işlem açılmaz.",
+        "lastSignal": "Son sinyal: {pair} {dir}, {at}",
+        "noSignals": "Henüz sinyal yok.",
+        "lastTrade": "Son otomatik işlem: {status}, {at}"
+      }
     },
     "signals": {
       "title": "Sinyallerim",

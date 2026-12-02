@@ -4,6 +4,7 @@ import { autoTradingSchema } from "@/lib/validation";
 import { getPlatformSettings } from "@/lib/services/settings";
 import { preflight } from "@/lib/services/trading";
 import { activity } from "@/lib/services/journal";
+import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -19,11 +20,35 @@ export const GET = route(async () => {
       select: { commandId: true, status: true, error: true, payload: true, createdAt: true, executedAt: true },
     }),
   ]);
+  // Diagnostics: why trades are (not) being opened.
+  const settings = await getPlatformSettings();
+  const [lease, lastSignal] = await Promise.all([
+    prisma.platformSetting.findUnique({ where: { key: "workerLease" } }),
+    prisma.signal.findFirst({ where: { status: { not: "CANCELLED" } }, orderBy: { createdAt: "desc" }, select: { pair: true, direction: true, createdAt: true, source: true } }),
+  ]);
+  const leaseAt = Number((lease?.value as { at?: number } | null)?.at ?? 0);
+  const needed = Math.max(settings.minTokenBalanceForTrade, settings.tokensPerTrade);
+  const lastCmd = commands[0];
+  const diagnostics = {
+    workerOnline: leaseAt > 0 && Date.now() - leaseAt < 60_000,
+    workerSeenAt: leaseAt || null,
+    generatorEnabled: settings.autoSignals.enabled,
+    generatorMode: settings.autoSignals.mode,
+    tradingAccess: settings.tradingAccessActivated,
+    demoMode: env.demoMode,
+    accessActive: user.accessStatus === "ACTIVE",
+    binodexConnected: user.binodexAccount?.connectionStatus === "CONNECTED",
+    tokens: user.tokenBalance?.balance ?? 0,
+    tokensNeeded: needed,
+    lastSignal,
+    lastCommand: lastCmd ? { status: lastCmd.status, error: lastCmd.error, at: lastCmd.createdAt } : null,
+  };
   return json({
     enabled: user.settings?.autoTradingEnabled ?? false,
     blocked: user.settings?.autoTradingBlocked ?? false,
     log,
     commands,
+    diagnostics,
   });
 });
 
