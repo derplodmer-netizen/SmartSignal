@@ -127,8 +127,8 @@
       "b2": "Filtro por par",
       "b3": "Historial y resultados de las señales"
     },
-    "feedTitle": "Feed de operaciones de demostración",
-    "feedText": "Así se ve el trading en la plataforma. Las operaciones del feed se generan automáticamente.",
+    "feedTitle": "Cronología de operaciones",
+    "feedText": "Así es como se desarrolla la negociación en la plataforma. Las operaciones que aparecen en el feed las realizan los usuarios en tiempo real.",
     "academyTitle": "Trading Academy",
     "academyText": "10 lecciones: desde lo básico y el vencimiento hasta la gestión del capital y los errores típicos de principiantes.",
     "academyCta": "Ir a la formación",
