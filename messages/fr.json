@@ -1,0 +1,823 @@
+{
+  "common": {
+    "appName": "Smart Signal",
+    "loginWithBinodex": "Se connecter avec Binodex",
+    "logout": "Déconnexion",
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "back": "Retour",
+    "retry": "Réessayer",
+    "refresh": "Actualiser",
+    "search": "Rechercher",
+    "all": "Tous",
+    "empty": "Rien pour l'instant",
+    "details": "Détails",
+    "demo": "DÉMO",
+    "yes": "Oui",
+    "no": "Non",
+    "up": "HAUSSE",
+    "down": "BAISSE",
+    "sec": "s",
+    "min": "min",
+    "tokens": "jetons",
+    "page": "Page",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "required": "Champ obligatoire",
+    "dashboard": "Espace personnel",
+    "demoModeBanner": "Mode DÉMO : les transactions et paiements ne sont pas envoyés à Binodex. Toutes les données sont marquées comme démonstration."
+  },
+  "nav": {
+    "home": "Accueil",
+    "trading": "Trading",
+    "feed": "Flux démo",
+    "academy": "Formation",
+    "risks": "Risques",
+    "instructions": "Instructions",
+    "language": "Langue",
+    "menu": "Menu"
+  },
+  "hero": {
+    "badge": "Signaux et trading automatique via Binodex",
+    "title": "SMART SIGNAL — VOTRE OUTIL POUR UN TRADING INTELLIGENT",
+    "subtitle": "Recevez des signaux de trading ou utilisez le trading automatisé via Binodex. Gérez vos opérations dans une seule interface pratique.",
+    "start": "Commencer à trader",
+    "how": "Comment ça marche",
+    "tagline": "Votre outil pour un trading intelligent",
+    "stats": {
+      "modes": "modes de trading",
+      "langs": "langues d'interface",
+      "lessons": "leçons à l'académie"
+    }
+  },
+  "terminal": {
+    "title": "Terminal Smart Signal",
+    "demoLabel": "Démonstration de l'interface",
+    "signal": "Signal",
+    "pair": "Paire",
+    "expiry": "Expiration",
+    "amount": "Montant",
+    "payout": "Gain",
+    "mode": "Mode",
+    "waiting": "En attente d'un signal…"
+  },
+  "home": {
+    "advTitle": "Les atouts de Smart Signal",
+    "adv": {
+      "a1": {
+        "title": "Intégration officielle",
+        "text": "Connexion via Binodex OAuth. Votre mot de passe Binodex n'est ni transmis ni conservé."
+      },
+      "a2": {
+        "title": "Deux modes",
+        "text": "Trading automatique sur signaux ou trading manuel avec des idées prêtes."
+      },
+      "a3": {
+        "title": "Contrôle du risque",
+        "text": "Limite de positions, limite de pertes journalière et montant de risque maximal — c'est vous qui décidez."
+      },
+      "a4": {
+        "title": "Arrêt instantané",
+        "text": "Le trading automatique se coupe d'un clic ; les nouvelles positions s'arrêtent immédiatement."
+      },
+      "a5": {
+        "title": "Historique transparent",
+        "text": "Chaque position, débit et recharge est consigné dans le journal."
+      },
+      "a6": {
+        "title": "Sécurité",
+        "text": "Les jetons d'accès sont chiffrés et conservés uniquement sur le serveur, jamais dans le navigateur."
+      }
+    },
+    "howTitle": "Fonctionnement de la plateforme",
+    "how": {
+      "s1": {
+        "title": "Connexion avec Binodex",
+        "text": "Utilisez le bouton officiel — le compte est créé automatiquement."
+      },
+      "s2": {
+        "title": "Vérification de l'accès",
+        "text": "Le système confirme l'inscription via le lien partenaire Smart Signal."
+      },
+      "s3": {
+        "title": "Recharge de jetons",
+        "text": "Rechargez via le formulaire officiel Binodex — les jetons sont crédités après vérification du paiement."
+      },
+      "s4": {
+        "title": "Trading",
+        "text": "Activez AUTO TRADING ou ouvrez des positions sur signaux manuellement."
+      }
+    },
+    "modesTitle": "Deux modes de trading",
+    "auto": {
+      "title": "AUTO TRADING",
+      "text": "Le système ouvre des positions sur votre compte selon les signaux reçus — uniquement après que vous avez activé le mode.",
+      "b1": "Vos paires, expirations et montant de position",
+      "b2": "Limites journalières de positions et de pertes",
+      "b3": "Journal de chaque opération"
+    },
+    "signalMode": {
+      "title": "SIGNAL TRADING",
+      "text": "Recevez des signaux prêts, analysez-les et ouvrez les positions vous-même.",
+      "b1": "Flux des signaux actuels",
+      "b2": "Filtre par paire",
+      "b3": "Historique et résultats des signaux"
+    },
+    "feedTitle": "Flux de positions de démonstration",
+    "feedText": "Voici à quoi ressemble le trading sur la plateforme. Les positions du flux sont générées automatiquement.",
+    "academyTitle": "Trading Academy",
+    "academyText": "10 leçons : des bases et de l'expiration à la gestion du capital et aux erreurs typiques des débutants.",
+    "academyCta": "Accéder à la formation",
+    "riskTitle": "Gestion des risques",
+    "riskText": "Le trading d'options binaires comporte un risque élevé. Les signaux et le trading automatique ne garantissent aucun profit. Ne tradez qu'avec de l'argent que vous pouvez vous permettre de perdre.",
+    "riskCta": "Lire l'avertissement sur les risques",
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": {
+        "q": "Faut-il un mot de passe distinct pour Smart Signal ?",
+        "a": "Non. La connexion se fait uniquement via le Binodex OAuth officiel. Nous ne voyons ni ne conservons votre mot de passe."
+      },
+      "q2": {
+        "q": "Que sont les jetons internes ?",
+        "a": "Des unités de compte Smart Signal pour payer les fonctions de la plateforme. Ce ne sont ni des cryptomonnaies, ni de l'argent, ni des fonds sur votre compte Binodex."
+      },
+      "q3": {
+        "q": "Qui a accès à la plateforme ?",
+        "a": "Les utilisateurs inscrits via le lien partenaire Smart Signal. L'appartenance est vérifiée via la Partner API de Binodex."
+      },
+      "q4": {
+        "q": "Le système peut-il trader sans mon accord ?",
+        "a": "Non. Le trading automatique ne fonctionne qu'après activation explicite et s'arrête instantanément avec le bouton « Arrêter »."
+      },
+      "q5": {
+        "q": "Smart Signal garantit-il un profit ?",
+        "a": "Non. Les signaux et le trading automatisé ne garantissent pas un résultat positif. Vous pouvez perdre la totalité du montant de la position."
+      },
+      "q6": {
+        "q": "Pourquoi les boutons de trading sont-ils verrouillés ?",
+        "a": "Binodex accorde l'accès au trading séparément. Avant son activation, l'espace et les données sont disponibles, mais pas l'ouverture de positions."
+      }
+    },
+    "ctaTitle": "Prêt à commencer ?",
+    "ctaText": "Connectez-vous avec Binodex et configurez le trading à votre façon.",
+    "offerTitle": "Ce que nous proposons",
+    "toolsTitle": "Outils de la plateforme",
+    "tools": {
+      "t1": {
+        "title": "Graphiques de cotations",
+        "text": "Cotations Binodex en direct dans le terminal : choisissez la paire et l'expiration et voyez le prix bouger instantanément."
+      },
+      "t2": {
+        "title": "Signaux en temps réel",
+        "text": "Un nouveau signal apparaît instantanément dans votre espace. Ouvrez la position vous-même ou confiez-la au trading automatique."
+      },
+      "t3": {
+        "title": "Contrôle des risques",
+        "text": "Limite de positions, limite de pertes journalière et plafond de risque sont vérifiés avant chaque position. Arrêt en un clic."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Signaux et trading automatisé via Binodex.",
+    "disclaimer": "Smart Signal n'est pas un courtier et ne gère pas vos fonds. Le trading d'options binaires comporte un risque élevé de perdre la totalité du montant de la position. Les résultats passés ne garantissent pas les résultats futurs.",
+    "rights": "Tous droits réservés.",
+    "platform": "Plateforme",
+    "info": "Informations",
+    "developer": "Panneau développeur"
+  },
+  "feed": {
+    "title": "DEMO TRADES FEED",
+    "subtitle": "Flux de démonstration : à quoi ressemble le trading sur Smart Signal.",
+    "banner": "Flux de démonstration. Les positions sont générées automatiquement et ne sont pas de vraies positions d'utilisateurs Smart Signal. Les résultats ne garantissent pas de profit futur.",
+    "riskLink": "Avertissement sur les risques",
+    "win": "Gain",
+    "loss": "Perte",
+    "disabled": "Le flux de démonstration est temporairement désactivé.",
+    "ago": "il y a {n} s",
+    "railTitle": "Positions démo",
+    "collapse": "Masquer le flux",
+    "expand": "Afficher les positions démo"
+  },
+  "login": {
+    "title": "Connexion à Smart Signal",
+    "subtitle": "L'autorisation se fait uniquement via le Binodex OAuth 2.0 officiel.",
+    "note": "Pas de compte Binodex ? Il sera créé lors de la connexion et rattaché au programme partenaire Smart Signal.",
+    "secure": "Nous ne recevons pas votre mot de passe Binodex. Les jetons d'accès sont stockés chiffrés sur le serveur.",
+    "errors": {
+      "state": "La session de connexion a expiré ou a été altérée. Réessayez.",
+      "oauth": "Impossible de finaliser la connexion avec Binodex. Réessayez.",
+      "oauth_400": "Le code d'autorisation est invalide ou expiré (valable 120 secondes). Reconnectez-vous.",
+      "oauth_401": "Erreur des clés client Binodex. Contactez le support.",
+      "not_configured": "Connexion temporairement indisponible : l'intégration Binodex n'est pas encore configurée.",
+      "rate_limited": "Trop de tentatives. Patientez une minute."
+    }
+  },
+  "dash": {
+    "menu": {
+      "overview": "Aperçu",
+      "trading": "Trading",
+      "signals": "Mes signaux",
+      "history": "Historique des positions",
+      "tokens": "Solde de jetons",
+      "deposit": "Recharge",
+      "results": "Mes résultats",
+      "settings": "Paramètres",
+      "academy": "Formation",
+      "risks": "Risques",
+      "admin": "Panneau admin"
+    },
+    "header": {
+      "tokens": "Jetons",
+      "connected": "Binodex connecté",
+      "disconnected": "Binodex non connecté",
+      "notifications": "Notifications",
+      "noNotifications": "Aucune notification",
+      "markRead": "Tout marquer comme lu",
+      "profile": "Profil"
+    },
+    "overview": {
+      "title": "Aperçu",
+      "binodexId": "Binodex User ID",
+      "email": "E-mail",
+      "tokens": "Jetons internes",
+      "access": "Statut d'accès",
+      "mode": "Mode de trading",
+      "trades": "Positions",
+      "wins": "Gagnantes",
+      "losses": "Perdantes",
+      "winRate": "Win Rate",
+      "lastTrades": "Dernières positions",
+      "tokenHistory": "Évolution du solde de jetons",
+      "binodexBalance": "Solde Binodex",
+      "real": "Compte réel",
+      "demoAcc": "Compte démo",
+      "noTrades": "Aucune position pour l'instant",
+      "statsNote": "Les statistiques sont calculées à partir de vos positions enregistrées.",
+      "notMoneyNote": "Les jetons Smart Signal ne sont pas de l'argent sur votre compte Binodex.",
+      "demoTopup": "Recharger le compte démo",
+      "demoTopupDone": "Compte démo rechargé",
+      "demoTopupCooldown": "Recharge disponible dans {n} min",
+      "demoTopupLimit": "La recharge est possible lorsque le compte démo contient 10 USD ou moins"
+    },
+    "access": {
+      "status": {
+        "PENDING_VERIFICATION": "En attente de vérification",
+        "NOT_REFERRAL": "Non confirmé",
+        "ACTIVE": "Actif",
+        "SUSPENDED": "Suspendu",
+        "BLOCKED": "Bloqué"
+      },
+      "pendingTitle": "Vérification de l'inscription par parrainage",
+      "pendingText": "Nous n'avons pas pu confirmer automatiquement que votre compte Binodex a été créé via le lien partenaire Smart Signal. L'accès sera ouvert après vérification.",
+      "notReferralTitle": "Accès non confirmé",
+      "notReferralText": "Votre compte Binodex ne figure pas parmi les utilisateurs du programme partenaire Smart Signal. Si vous vous êtes inscrit via notre lien, contactez le support pour une vérification manuelle.",
+      "blockedText": "L'accès à la plateforme est bloqué. Les nouvelles opérations de trading sont indisponibles.",
+      "suspendedText": "L'accès est temporairement suspendu.",
+      "recheck": "Vérifier à nouveau",
+      "rechecked": "Vérification effectuée"
+    },
+    "tradingStatus": {
+      "notActivatedTitle": "L'accès au trading n'est pas encore activé",
+      "notActivatedText": "Binodex accorde l'accès à l'ouverture de positions séparément de l'API principale. L'espace, le solde et les signaux fonctionnent, mais les boutons de trading restent verrouillés jusqu'à l'activation.",
+      "deniedText": "Binodex a refusé l'ouverture d'une position pour ce compte. Le trading est verrouillé jusqu'à l'activation de l'accès.",
+      "reauthTitle": "Reconnexion nécessaire",
+      "reauthText": "Votre session Binodex a expiré. Reconnectez-vous avec Binodex pour continuer.",
+      "integration": "Statut de l'intégration"
+    },
+    "trading": {
+      "title": "Trading",
+      "chooseMode": "Choisissez le mode de trading",
+      "account": "Compte de trading",
+      "demo": "Démo",
+      "real": "Réel",
+      "confirmRealTitle": "Passer au compte réel ?",
+      "confirmRealText": "Les positions seront ouvertes sur votre compte Binodex réel. Vous pouvez perdre la totalité du montant de chaque position.",
+      "auto": {
+        "title": "AUTO TRADING",
+        "desc": "Le système ouvre automatiquement des positions sur votre compte selon les signaux de trading reçus.",
+        "pairs": "Paires de trading",
+        "pairsHint": "Vide — toutes les paires des signaux",
+        "expiries": "Durée d'expiration",
+        "expiriesHint": "Vide — n'importe quelle expiration",
+        "amount": "Montant de la position, USD",
+        "maxTrades": "Positions max. par jour",
+        "dailyLoss": "Limite de pertes journalière, USD",
+        "maxRisk": "Montant de risque max. (positions ouvertes), USD",
+        "save": "Enregistrer les paramètres",
+        "start": "Démarrer",
+        "stop": "Arrêter",
+        "running": "Le trading automatique est actif",
+        "stopped": "Le trading automatique est désactivé",
+        "blocked": "Le trading automatique est bloqué par l'administrateur",
+        "acceptRisk": "Je comprends que le trading automatique ne garantit aucun profit et que je peux perdre le montant de chaque position",
+        "journal": "Journal des opérations automatiques",
+        "noJournal": "Aucune entrée pour l'instant",
+        "savedStopped": "Paramètres enregistrés. Le trading automatique a été arrêté — redémarrez-le."
+      },
+      "signal": {
+        "title": "SIGNAL TRADING",
+        "desc": "Vous recevez des signaux prêts, les analysez et ouvrez les positions vous-même.",
+        "go": "Ouvrir le flux de signaux"
+      },
+      "terminal": {
+        "title": "Ouvrir une position",
+        "pair": "Paire",
+        "expiry": "Expiration",
+        "amount": "Montant, USD",
+        "confirmTitle": "Confirmez la position",
+        "confirmText": "{pair} · {direction} · {expiry} · ${amount} · compte : {account}",
+        "opened": "Position ouverte. ID Binodex : {id}",
+        "duplicate": "Cette commande a déjà été traitée",
+        "chart": "Graphique des cotations",
+        "noChart": "Cotations indisponibles",
+        "closedMarket": "Marché fermé"
+      },
+      "positions": "Positions ouvertes Binodex",
+      "noPositions": "Aucune position ouverte"
+    },
+    "signals": {
+      "title": "Mes signaux",
+      "live": "Actuels",
+      "history": "Historique",
+      "allPairs": "Toutes les paires",
+      "empty": "Aucun signal pour l'instant",
+      "pair": "Paire",
+      "direction": "Direction",
+      "expiry": "Expiration",
+      "published": "Publié",
+      "start": "Début",
+      "status": "Statut",
+      "result": "Résultat",
+      "comment": "Commentaire",
+      "openTrade": "Ouvrir une position",
+      "openOnBinodex": "Ouvrir le terminal Binodex",
+      "linkNote": "Le lien ouvre le terminal Binodex avec des paramètres préréglés. Vous ouvrez la position vous-même.",
+      "notAllowed": "Les signaux ont été désactivés pour votre compte par l'administrateur.",
+      "newSignal": "Nouveau signal !",
+      "statuses": {
+        "DRAFT": "Brouillon",
+        "PENDING": "En attente",
+        "ACTIVE": "Actif",
+        "COMPLETED": "Terminé",
+        "CANCELLED": "Annulé"
+      },
+      "results": {
+        "WIN": "Profit",
+        "LOSS": "Perte",
+        "DRAW": "Remboursement"
+      }
+    },
+    "history": {
+      "title": "Historique des positions",
+      "filters": {
+        "all": "Toutes",
+        "won": "Gagnantes",
+        "lost": "Perdantes",
+        "auto": "Automatiques",
+        "manual": "Manuelles"
+      },
+      "cols": {
+        "id": "ID de position",
+        "date": "Date",
+        "pair": "Paire",
+        "direction": "Direction",
+        "expiry": "Expiration",
+        "mode": "Mode",
+        "status": "Statut",
+        "result": "Résultat",
+        "tokens": "Jetons",
+        "account": "Compte"
+      },
+      "chart": "Résultat cumulé, USD",
+      "empty": "Aucune position pour l'instant",
+      "statuses": {
+        "OPEN": "Ouverte",
+        "WON": "Profit",
+        "LOST": "Perte",
+        "DRAW": "Remboursement"
+      },
+      "modes": {
+        "AUTO": "AUTO",
+        "SIGNAL": "SIGNAL",
+        "MANAGED": "Gérée"
+      }
+    },
+    "tokens": {
+      "title": "Solde de jetons",
+      "balance": "Solde actuel",
+      "notMoney": "Les jetons internes Smart Signal servent uniquement à payer les fonctions de la plateforme. Ce ne sont ni des cryptomonnaies, ni des jetons Binodex, ni de l'argent sur un compte de trading.",
+      "history": "Historique des opérations",
+      "filters": {
+        "all": "Toutes",
+        "credit": "Crédits",
+        "debit": "Débits"
+      },
+      "types": {
+        "DEPOSIT_CREDIT": "Recharge",
+        "TRADE_USAGE": "Position",
+        "ADMIN_ADD": "Crédit administrateur",
+        "ADMIN_REMOVE": "Débit administrateur",
+        "REFUND": "Remboursement",
+        "ADJUSTMENT": "Ajustement"
+      },
+      "cols": {
+        "date": "Date",
+        "type": "Type",
+        "amount": "Montant",
+        "before": "Avant",
+        "after": "Après",
+        "reason": "Motif"
+      },
+      "rate": "Taux : {rate} jetons pour 1 USD",
+      "rateNotSet": "Le taux des jetons n'est pas encore défini — le crédit est temporairement indisponible.",
+      "perTrade": "Coût par position : {n} jetons",
+      "minBalance": "Solde minimum pour trader : {n} jetons"
+    },
+    "deposit": {
+      "title": "Recharge",
+      "text": "La recharge s'effectue via le formulaire de paiement officiel Binodex. Les jetons sont crédités uniquement après vérification du paiement finalisé par le serveur.",
+      "open": "Recharger le solde",
+      "verifying": "Vérification du paiement auprès de Binodex…",
+      "credited": "Paiement confirmé. {tokens} jetons crédités.",
+      "pending": "Le paiement est encore en cours de traitement ({status}). Les jetons seront crédités une fois finalisé.",
+      "already": "Ce paiement a déjà été traité.",
+      "notFound": "Paiement introuvable dans votre compte Binodex.",
+      "rejected": {
+        "NOT_DEPOSIT": "Il ne s'agit pas d'un dépôt.",
+        "RATE_NOT_SET": "Le taux des jetons n'est pas défini. Le paiement sera pris en compte une fois le taux défini.",
+        "BELOW_MINIMUM": "Le montant est inférieur au minimum requis pour créditer des jetons.",
+        "INVALID_ID": "Numéro de paiement invalide.",
+        "ID_MISMATCH": "La réponse de Binodex ne correspond pas au numéro de paiement."
+      },
+      "manualTitle": "Vérifier un paiement manuellement",
+      "manualHint": "Si le formulaire s'est fermé avant la confirmation, saisissez le numéro de paiement Binodex.",
+      "paymentId": "Numéro de paiement",
+      "check": "Vérifier",
+      "payments": "Mes recharges",
+      "cols": {
+        "date": "Date",
+        "id": "Paiement",
+        "usd": "Montant, USD",
+        "tokens": "Jetons",
+        "status": "Statut"
+      },
+      "min": "Montant minimum pour le crédit : ${n}"
+    },
+    "results": {
+      "title": "Mes résultats",
+      "text": "Vos statistiques personnelles. Visibles uniquement par vous et jamais publiées.",
+      "byPair": "Résultats par paire",
+      "byMode": "Résultats par mode"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "profile": "Profil",
+      "nickname": "Pseudo",
+      "language": "Langue de l'interface",
+      "account": "Compte Binodex pour les positions",
+      "accountHint": "Le compte démo est utilisé par défaut.",
+      "managed": "Autoriser le trading géré",
+      "managedText": "Autorise l'administrateur Smart Signal à envoyer des positions sur votre compte via le Developer Panel. Désactivé par défaut. Vous pouvez le désactiver à tout moment.",
+      "saved": "Paramètres enregistrés"
+    }
+  },
+  "dev": {
+    "title": "DEVELOPER PANEL",
+    "login": {
+      "title": "Connexion au panneau développeur",
+      "password": "Mot de passe d'accès",
+      "submit": "Se connecter",
+      "WRONG_PASSWORD": "Mot de passe incorrect",
+      "TOO_MANY_ATTEMPTS": "Trop de tentatives. Réessayez dans 15 minutes.",
+      "DEV_DISABLED": "Panneau désactivé : DEVELOPER_ACCESS_PASSWORD n'est pas défini.",
+      "or": "ou",
+      "blogger": "Je suis trader-blogueur — se connecter avec Binodex",
+      "bloggerHint": "Pour les comptes avec le rôle Blogueur. Sans mot de passe."
+    },
+    "menu": {
+      "overview": "Aperçu",
+      "users": "Utilisateurs",
+      "trading": "Trading des utilisateurs",
+      "tokens": "Gestion des jetons",
+      "access": "Gestion des accès",
+      "signals": "Signaux",
+      "history": "Historique des opérations",
+      "settings": "Paramètres de la plateforme",
+      "logs": "Journaux",
+      "logout": "Déconnexion"
+    },
+    "overview": {
+      "users": "Utilisateurs",
+      "active": "Avec accès actif",
+      "pending": "En attente de vérification",
+      "blocked": "Bloqués",
+      "autoOn": "Trading automatique activé",
+      "trades24": "Positions sur 24 h",
+      "openTrades": "Positions ouvertes",
+      "tokens": "Jetons en circulation",
+      "payments24": "Recharges sur 24 h",
+      "failed24": "Erreurs d'exécution sur 24 h",
+      "tradingAccess": "Accès trading Binodex",
+      "activated": "Activé",
+      "notActivated": "Non activé"
+    },
+    "users": {
+      "searchPlaceholder": "Binodex ID, e-mail ou pseudo",
+      "cols": {
+        "binodexId": "Binodex ID",
+        "email": "E-mail",
+        "username": "Pseudo",
+        "registered": "Inscription",
+        "trades": "Positions",
+        "tokens": "Jetons",
+        "access": "Accès",
+        "auto": "Trading automatique",
+        "lastActive": "Activité",
+        "role": "Rôle"
+      },
+      "open": "Ouvrir",
+      "card": "Fiche utilisateur",
+      "info": "Informations principales",
+      "payments": "Historique des recharges",
+      "debits": "Historique des opérations de jetons",
+      "trades": "Historique des positions",
+      "admin": "Historique administratif",
+      "mode": "Mode de trading",
+      "managedConsent": "Consentement au trading géré",
+      "connection": "Connexion Binodex",
+      "checkConnection": "Vérifier la connexion",
+      "openPositions": "Positions ouvertes",
+      "activity": "Journal de l'utilisateur"
+    },
+    "tokens": {
+      "title": "Modifier le solde de jetons",
+      "add": "Ajouter des jetons",
+      "remove": "Retirer des jetons",
+      "amount": "Nombre de jetons",
+      "reason": "Motif",
+      "confirmText": "{op} : {amount} jetons pour l'utilisateur {user}. Motif : {reason}",
+      "done": "Solde mis à jour : {before} → {after}",
+      "pickUser": "Sélectionnez un utilisateur dans « Utilisateurs » pour modifier le solde."
+    },
+    "access": {
+      "title": "Modifier l'accès",
+      "GRANT": "Accorder l'accès",
+      "BLOCK": "Bloquer",
+      "RESTORE": "Rétablir",
+      "SUSPEND": "Suspendre",
+      "BLOCK_AUTO": "Bloquer le trading automatique",
+      "UNBLOCK_AUTO": "Débloquer le trading automatique",
+      "ALLOW_SIGNALS": "Autoriser les signaux",
+      "DENY_SIGNALS": "Interdire les signaux",
+      "RECHECK": "Revérifier le parrainage",
+      "reason": "Motif (obligatoire)",
+      "pending": "Utilisateurs en attente de vérification",
+      "MAKE_BLOGGER": "Passer blogueur (sans vérification de parrainage + panneau admin)",
+      "REMOVE_BLOGGER": "Retirer le rôle blogueur"
+    },
+    "trading": {
+      "title": "Gestion du trading des utilisateurs",
+      "note": "Les positions sont envoyées uniquement via la Broker API et uniquement aux utilisateurs ayant activé « Autoriser le trading géré ». Les comptes bloqués sont ignorés.",
+      "selectUsers": "Sélectionnez des utilisateurs",
+      "selected": "Sélectionnés : {n}",
+      "prepare": "Vérifier et préparer",
+      "eligible": "À exécuter : {n}",
+      "skipped": "Seront ignorés : {n}",
+      "execute": "Exécuter {n} opérations",
+      "confirmTitle": "Confirmez l'exécution",
+      "confirmText": "{n} demandes seront envoyées pour ouvrir la position {pair} {direction} {expiry} de ${amount}. Cette action est irréversible.",
+      "results": "Résultat de l'exécution",
+      "reason": "Motif"
+    },
+    "signals": {
+      "create": "Créer un signal",
+      "edit": "Modifier",
+      "publish": "Publier",
+      "cancel": "Annuler",
+      "setResult": "Résultat",
+      "audience": "Destinataires",
+      "audiences": {
+        "ALL": "Tous les utilisateurs",
+        "ACTIVE_ONLY": "Uniquement avec accès actif",
+        "GROUP": "Groupe d'utilisateurs"
+      },
+      "group": "Groupe",
+      "startAt": "Heure de début (vide — immédiatement)",
+      "comment": "Commentaire",
+      "groups": "Groupes d'utilisateurs",
+      "groupName": "Nom du groupe",
+      "groupUsers": "ID des utilisateurs (séparés par une virgule ou un saut de ligne)",
+      "saveGroup": "Enregistrer le groupe",
+      "trades": "Positions"
+    },
+    "settings": {
+      "tokens": "Jetons",
+      "tokensPerUsd": "Jetons pour 1 USD",
+      "minDepositUsd": "Dépôt min., USD",
+      "minBalance": "Solde min. de jetons pour trader",
+      "tokensPerTrade": "Coût par position, jetons",
+      "trading": "Accès trading",
+      "tradingActivated": "L'accès trading Binodex est activé pour le compte partenaire",
+      "tradingHint": "N'activez qu'après que l'équipe Binodex a accordé l'accès trading.",
+      "demoFeed": "Flux démo",
+      "feedEnabled": "Flux activé",
+      "feedInterval": "Intervalle d'apparition, s",
+      "feedWinRate": "Part de gains (35–60 %)",
+      "feedPayout": "Gain en cas de réussite, % (jusqu'à 92)",
+      "feedPairs": "Paires (séparées par une virgule)",
+      "integration": "Intégration",
+      "academy": "Vidéos de la Trading Academy",
+      "lesson": "Leçon",
+      "videoTitle": "Titre",
+      "youtube": "Lien YouTube",
+      "addVideo": "Ajouter une vidéo",
+      "configured": "configuré",
+      "missing": "non défini"
+    },
+    "logs": {
+      "audit": "Audit",
+      "commands": "Commandes de trading",
+      "tokens": "Opérations de jetons",
+      "logins": "Connexions",
+      "cols": {
+        "date": "Date",
+        "action": "Action",
+        "user": "Utilisateur",
+        "description": "Description",
+        "status": "Statut",
+        "command": "Commande"
+      }
+    },
+    "roleBlogger": "Blogueur",
+    "roleDeveloper": "Développeur",
+    "roleUser": "Utilisateur",
+    "backToDashboard": "Retour à l'espace"
+  },
+  "academy": {
+    "title": "TRADING ACADEMY",
+    "subtitle": "Supports de formation pour utiliser Smart Signal de manière sûre et réfléchie.",
+    "lesson": "Leçon {n}",
+    "videos": "Vidéos",
+    "lessons": {
+      "basics": {
+        "title": "Bases du trading",
+        "summary": "Qu'est-ce qu'une option binaire et comment se forme le résultat.",
+        "body": "Une option binaire est une prévision de la direction du prix d'un actif sur une durée choisie. Si la prévision est juste, vous recevez un gain en pourcentage du montant de la position. Sinon, vous perdez la totalité du montant. Le résultat dépend uniquement du niveau du prix au moment de l'expiration."
+      },
+      "binodex": {
+        "title": "Fonctionnement de Binodex",
+        "summary": "Comptes démo et réel, recharges, paiements.",
+        "body": "Binodex est la plateforme de trading où les positions sont exécutées. Smart Signal s'y connecte via la Broker API officielle : connexion OAuth, lecture du solde et, avec l'accès trading, ouverture de positions. Chaque utilisateur dispose d'un compte démo pour s'entraîner et d'un compte réel."
+      },
+      "signals": {
+        "title": "Qu'est-ce qu'un signal de trading",
+        "summary": "De quoi se compose un signal et comment le lire.",
+        "body": "Un signal contient la paire, la direction (HAUSSE/BAISSE), la durée d'expiration et l'heure de début. Un signal est une idée, pas une garantie. Avant de trader, évaluez le marché, la taille de la position et votre limite de pertes."
+      },
+      "auto": {
+        "title": "Utiliser AUTO TRADING",
+        "summary": "Paramètres, limites et arrêt instantané.",
+        "body": "Choisissez les paires, expirations, montant et limites. Cliquez sur « Démarrer » et confirmez que vous comprenez les risques. Le système n'ouvre une position sur signal que si toutes les limites sont respectées. Le bouton « Arrêter » stoppe immédiatement les nouvelles positions."
+      },
+      "signalTrading": {
+        "title": "Utiliser SIGNAL TRADING",
+        "summary": "Positions manuelles sur idées prêtes.",
+        "body": "Ouvrez le flux de signaux, filtrez les paires voulues et ouvrez la position avec confirmation. Si l'accès trading n'est pas activé, le bouton ouvre le terminal Binodex avec des paramètres préréglés — vous y ouvrez la position vous-même."
+      },
+      "pairs": {
+        "title": "Choisir ses paires de devises",
+        "summary": "Liquidité, OTC et horaires de trading.",
+        "body": "Les paires majeures (EUR/USD, GBP/USD, USD/JPY) sont généralement plus liquides. Les paires OTC sont disponibles 24 h/24 mais se comportent différemment des paires de marché. Tradez un nombre limité de paires que vous comprenez."
+      },
+      "expiry": {
+        "title": "Qu'est-ce que l'expiration",
+        "summary": "La durée de vie d'une position et son effet sur le risque.",
+        "body": "L'expiration est le moment où le résultat de la position est fixé. Les expirations courtes (15–60 secondes) dépendent davantage des fluctuations aléatoires. Choisissez l'expiration de façon réfléchie et ne la modifiez pas au hasard après une série de pertes."
+      },
+      "money": {
+        "title": "Gestion du capital",
+        "summary": "Montant de position et limites journalières.",
+        "body": "Ne risquez qu'une petite part de votre dépôt par position. Fixez une limite de pertes journalière et un montant maximal de positions ouvertes — Smart Signal les applique automatiquement. N'augmentez pas la mise pour vous « refaire »."
+      },
+      "risk": {
+        "title": "Contrôle des risques",
+        "summary": "Comment limiter les pertes.",
+        "body": "Utilisez le compte démo pour tester une stratégie, fixez des limites et faites des pauses après une série de positions perdantes. Rappelez-vous : les résultats passés ne garantissent pas les résultats futurs."
+      },
+      "mistakes": {
+        "title": "Erreurs typiques des débutants",
+        "summary": "Ce qu'il faut éviter les premières semaines.",
+        "body": "Trader tout son dépôt, doubler la mise après une perte, trader sous le coup de l'émotion, suivre aveuglément les signaux et ignorer les limites. Commencez avec le compte démo et de petits montants."
+      }
+    },
+    "noVideos": "Aucune vidéo n'a encore été ajoutée à cette leçon."
+  },
+  "risks": {
+    "title": "RISK DISCLOSURE",
+    "intro": "Veuillez lire attentivement cet avertissement avant d'utiliser Smart Signal.",
+    "items": {
+      "i1": "Le trading d'options binaires comporte un risque élevé.",
+      "i2": "Vous pouvez perdre la totalité du montant de la position.",
+      "i3": "Les résultats passés ne garantissent pas les résultats futurs.",
+      "i4": "Les signaux ne garantissent pas de profit.",
+      "i5": "Le trading automatique ne garantit pas un résultat positif.",
+      "i6": "Vous êtes seul responsable des paramètres de risque choisis.",
+      "i7": "Ne tradez pas avec de l'argent que vous ne pouvez pas vous permettre de perdre."
+    },
+    "autoTitle": "Risques du trading automatique",
+    "autoItems": {
+      "a1": "Le système ouvre des positions sans confirmation individuelle de chacune — dans les limites des paramètres que vous avez définis.",
+      "a2": "Des pannes techniques, des retards réseau ou des retards de réponse de Binodex peuvent entraîner une position manquée ou ouverte à un prix moins favorable.",
+      "a3": "Une série de signaux peut se terminer par une série de pertes. Les limites réduisent les pertes sans les éliminer.",
+      "a4": "Vous pouvez arrêter le trading automatique à tout moment ; les positions déjà ouvertes se clôtureront selon les règles de Binodex."
+    },
+    "tokensTitle": "À propos des jetons internes",
+    "tokensText": "Les jetons Smart Signal sont des unités de compte donnant accès aux fonctions de la plateforme. Ce ne sont ni de l'argent, ni un titre financier, ni une cryptomonnaie, ni des fonds sur un compte Binodex.",
+    "feedTitle": "Flux de positions démo"
+  },
+  "howto": {
+    "title": "HOW TO USE SMART SIGNAL",
+    "subtitle": "Guide pas à pas, de l'inscription à l'analyse des résultats.",
+    "screenshot": "Emplacement pour capture d'écran",
+    "steps": {
+      "s1": {
+        "title": "Inscription via Binodex",
+        "text": "Cliquez sur « Se connecter avec Binodex ». Si vous n'avez pas de compte, il sera créé lors de la connexion."
+      },
+      "s2": {
+        "title": "Vérification du parrainage",
+        "text": "Smart Signal vérifie via la Partner API que le compte est rattaché à notre programme partenaire."
+      },
+      "s3": {
+        "title": "Obtention de l'accès",
+        "text": "Après confirmation, le statut d'accès devient « Actif ». En cas d'échec, contactez le support."
+      },
+      "s4": {
+        "title": "Recharge de jetons",
+        "text": "« Recharge » → « Recharger le solde ». Les jetons sont crédités après vérification du paiement par le serveur."
+      },
+      "s5": {
+        "title": "Choix du mode",
+        "text": "Dans « Trading », choisissez AUTO TRADING ou SIGNAL TRADING et le compte : démo ou réel."
+      },
+      "s6": {
+        "title": "Réglage des paramètres",
+        "text": "Définissez paires, expirations, montant, limite de positions, limite de pertes journalière et montant de risque maximal."
+      },
+      "s7": {
+        "title": "Lancer le trading ou recevoir des signaux",
+        "text": "Démarrez le trading automatique ou ouvrez des positions selon les signaux du flux."
+      },
+      "s8": {
+        "title": "Consulter les résultats",
+        "text": "Les résultats des positions clôturées apparaissent dans « Aperçu » et « Mes résultats »."
+      },
+      "s9": {
+        "title": "Analyser l'historique",
+        "text": "Dans « Historique des positions », utilisez les filtres et le graphique du résultat cumulé."
+      },
+      "s10": {
+        "title": "Gérer le solde",
+        "text": "Suivez vos jetons dans « Solde de jetons » : chaque crédit et débit est affiché avec son motif."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Une erreur s'est produite. Réessayez.",
+    "network": "Pas de connexion au serveur.",
+    "UNAUTHORIZED": "Connexion requise.",
+    "REAUTH_REQUIRED": "Votre session Binodex a expiré. Reconnectez-vous.",
+    "INSUFFICIENT_TOKENS": "Jetons insuffisants.",
+    "TRADING_NOT_ENABLED": "L'accès trading Binodex n'est pas encore activé.",
+    "ACCOUNT_CANNOT_TRADE": "Binodex a restreint le trading pour ce compte.",
+    "NOT_CONNECTED": "Le compte Binodex n'est pas connecté.",
+    "AUTO_BLOCKED": "Le trading automatique est bloqué par l'administrateur.",
+    "SIGNALS_DENIED": "Les signaux sont désactivés pour votre compte.",
+    "NO_CONSENT": "L'utilisateur n'a pas autorisé le trading géré.",
+    "DRY_RUN": "Mode DÉMO : vérifications réussies, la position n'a PAS été envoyée à Binodex.",
+    "ACCEPT_RISK": "Confirmez que vous comprenez les risques.",
+    "MODE_NOT_AUTO": "Choisissez d'abord le mode AUTO TRADING.",
+    "CONFIRM_REAL": "Confirmez le passage au compte réel.",
+    "RATE_LIMITED": "Trop de requêtes. Patientez un peu.",
+    "VALIDATION": "Vérifiez les données saisies.",
+    "INSUFFICIENT_FUNDS": "Fonds insuffisants sur le compte Binodex.",
+    "UNAVAILABLE": "Binodex est temporairement indisponible.",
+    "SIGNAL_NOT_ACTIVE": "Le signal n'est plus actif.",
+    "BAD_EXPIRY": "Cette expiration n'est pas disponible pour la paire.",
+    "UNKNOWN_PAIR": "La paire est indisponible.",
+    "NOT_CONFIGURED": "Le service n'est pas encore configuré.",
+    "ACCESS_PENDING_VERIFICATION": "L'accès est en attente de vérification.",
+    "ACCESS_NOT_REFERRAL": "L'accès n'est pas confirmé.",
+    "ACCESS_BLOCKED": "L'accès est bloqué.",
+    "ACCESS_SUSPENDED": "L'accès est suspendu.",
+    "MAX_TRADES": "Limite journalière de positions atteinte.",
+    "DAILY_LOSS_LIMIT": "Limite de pertes journalière atteinte.",
+    "MAX_RISK": "Montant de risque maximal dépassé.",
+    "INSUFFICIENT_TOKENS_ADMIN": "L'utilisateur n'a pas assez de jetons.",
+    "DEVELOPER_ONLY": "Seule la session avec le mot de passe développeur peut faire cela."
+  }
+}

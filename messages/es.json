@@ -1,0 +1,823 @@
+{
+  "common": {
+    "appName": "Smart Signal",
+    "loginWithBinodex": "Entrar con Binodex",
+    "logout": "Salir",
+    "loading": "Cargando…",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "close": "Cerrar",
+    "back": "Atrás",
+    "retry": "Reintentar",
+    "refresh": "Actualizar",
+    "search": "Buscar",
+    "all": "Todos",
+    "empty": "Aún no hay nada",
+    "details": "Detalles",
+    "demo": "DEMO",
+    "yes": "Sí",
+    "no": "No",
+    "up": "ARRIBA",
+    "down": "ABAJO",
+    "sec": "s",
+    "min": "min",
+    "tokens": "tokens",
+    "page": "Pág.",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "required": "Campo obligatorio",
+    "dashboard": "Panel personal",
+    "demoModeBanner": "Modo DEMO: las operaciones y pagos no se envían a Binodex. Todos los datos están marcados como demostración."
+  },
+  "nav": {
+    "home": "Inicio",
+    "trading": "Trading",
+    "feed": "Feed demo",
+    "academy": "Formación",
+    "risks": "Riesgos",
+    "instructions": "Instrucciones",
+    "language": "Idioma",
+    "menu": "Menú"
+  },
+  "hero": {
+    "badge": "Señales y trading automático con Binodex",
+    "title": "SMART SIGNAL — TU HERRAMIENTA PARA UN TRADING INTELIGENTE",
+    "subtitle": "Recibe señales de trading o usa el trading automatizado a través de Binodex. Gestiona tus operaciones en una sola interfaz cómoda.",
+    "start": "Empezar a operar",
+    "how": "Cómo funciona",
+    "tagline": "Tu herramienta para un trading inteligente",
+    "stats": {
+      "modes": "modos de trading",
+      "langs": "idiomas de la interfaz",
+      "lessons": "lecciones en la academia"
+    }
+  },
+  "terminal": {
+    "title": "Terminal Smart Signal",
+    "demoLabel": "Demostración de la interfaz",
+    "signal": "Señal",
+    "pair": "Par",
+    "expiry": "Vencimiento",
+    "amount": "Importe",
+    "payout": "Pago",
+    "mode": "Modo",
+    "waiting": "Esperando señal…"
+  },
+  "home": {
+    "advTitle": "Ventajas de Smart Signal",
+    "adv": {
+      "a1": {
+        "title": "Integración oficial",
+        "text": "Acceso con Binodex OAuth. Tu contraseña de Binodex no se comparte ni se guarda."
+      },
+      "a2": {
+        "title": "Dos modos",
+        "text": "Trading automático con señales o trading manual con ideas listas."
+      },
+      "a3": {
+        "title": "Control de riesgo",
+        "text": "Límite de operaciones, límite diario de pérdidas e importe máximo de riesgo: los defines tú."
+      },
+      "a4": {
+        "title": "Parada instantánea",
+        "text": "El trading automático se apaga con un botón y las nuevas operaciones se detienen al instante."
+      },
+      "a5": {
+        "title": "Historial transparente",
+        "text": "Cada operación, cargo y recarga queda registrado en el diario."
+      },
+      "a6": {
+        "title": "Seguridad",
+        "text": "Los tokens se cifran y se guardan solo en el servidor, nunca en el navegador."
+      }
+    },
+    "howTitle": "Cómo funciona la plataforma",
+    "how": {
+      "s1": {
+        "title": "Acceso con Binodex",
+        "text": "Entra con el botón oficial: la cuenta se crea automáticamente."
+      },
+      "s2": {
+        "title": "Verificación de acceso",
+        "text": "El sistema confirma el registro mediante el enlace de socio de Smart Signal."
+      },
+      "s3": {
+        "title": "Recarga de tokens",
+        "text": "Recarga con el formulario oficial de Binodex: los tokens se acreditan tras verificar el pago."
+      },
+      "s4": {
+        "title": "Trading",
+        "text": "Activa AUTO TRADING o abre operaciones con señales manualmente."
+      }
+    },
+    "modesTitle": "Dos modos de trading",
+    "auto": {
+      "title": "AUTO TRADING",
+      "text": "El sistema abre operaciones en tu cuenta según las señales recibidas, solo después de que tú actives el modo.",
+      "b1": "Tus pares, vencimientos e importe de operación",
+      "b2": "Límites diarios de operaciones y pérdidas",
+      "b3": "Diario de cada operación"
+    },
+    "signalMode": {
+      "title": "SIGNAL TRADING",
+      "text": "Recibe señales listas, analízalas y abre las operaciones tú mismo.",
+      "b1": "Feed de señales actuales",
+      "b2": "Filtro por par",
+      "b3": "Historial y resultados de las señales"
+    },
+    "feedTitle": "Feed de operaciones de demostración",
+    "feedText": "Así se ve el trading en la plataforma. Las operaciones del feed se generan automáticamente.",
+    "academyTitle": "Trading Academy",
+    "academyText": "10 lecciones: desde lo básico y el vencimiento hasta la gestión del capital y los errores típicos de principiantes.",
+    "academyCta": "Ir a la formación",
+    "riskTitle": "Gestión de riesgos",
+    "riskText": "Operar con opciones binarias implica un alto riesgo. Las señales y el trading automático no garantizan beneficios. Opera solo con dinero que puedas permitirte perder.",
+    "riskCta": "Leer el aviso de riesgos",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": {
+      "q1": {
+        "q": "¿Necesito una contraseña aparte para Smart Signal?",
+        "a": "No. El acceso se realiza solo mediante el Binodex OAuth oficial. No vemos ni guardamos tu contraseña."
+      },
+      "q2": {
+        "q": "¿Qué son los tokens internos?",
+        "a": "Unidades contables de Smart Signal para pagar funciones de la plataforma. No son criptomoneda, dinero ni fondos de tu cuenta Binodex."
+      },
+      "q3": {
+        "q": "¿Quién tiene acceso a la plataforma?",
+        "a": "Usuarios registrados con el enlace de socio de Smart Signal. La pertenencia se verifica mediante la Partner API de Binodex."
+      },
+      "q4": {
+        "q": "¿Puede el sistema operar sin mi consentimiento?",
+        "a": "No. El trading automático funciona solo tras activarlo explícitamente y se detiene al instante con el botón «Detener»."
+      },
+      "q5": {
+        "q": "¿Garantiza Smart Signal beneficios?",
+        "a": "No. Las señales y el trading automático no garantizan un resultado positivo. Puedes perder todo el importe de la operación."
+      },
+      "q6": {
+        "q": "¿Por qué están bloqueados los botones de trading?",
+        "a": "Binodex concede el acceso de trading por separado. Hasta su activación, el panel y los datos están disponibles, pero no se pueden abrir operaciones."
+      }
+    },
+    "ctaTitle": "¿Listo para empezar?",
+    "ctaText": "Entra con Binodex y configura el trading a tu manera.",
+    "offerTitle": "Qué ofrecemos",
+    "toolsTitle": "Herramientas de la plataforma",
+    "tools": {
+      "t1": {
+        "title": "Gráficos de cotizaciones",
+        "text": "Cotizaciones en vivo de Binodex en el terminal: elige el par y el vencimiento y ve el precio moverse al instante."
+      },
+      "t2": {
+        "title": "Señales en tiempo real",
+        "text": "Una nueva señal aparece en tu panel al instante. Abre la operación tú mismo o deja que lo haga el trading automático."
+      },
+      "t3": {
+        "title": "Control de riesgos",
+        "text": "El límite de operaciones, el límite diario de pérdidas y el tope de riesgo se comprueban antes de cada operación. Parada con un botón."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Señales y trading automatizado con Binodex.",
+    "disclaimer": "Smart Signal no es un bróker y no gestiona tus fondos. Operar con opciones binarias conlleva un alto riesgo de perder todo el importe de la operación. Los resultados pasados no garantizan resultados futuros.",
+    "rights": "Todos los derechos reservados.",
+    "platform": "Plataforma",
+    "info": "Información",
+    "developer": "Panel de desarrollador"
+  },
+  "feed": {
+    "title": "DEMO TRADES FEED",
+    "subtitle": "Feed de demostración: cómo se ve el trading en Smart Signal.",
+    "banner": "Feed de demostración. Las operaciones se generan automáticamente y no son operaciones reales de usuarios de Smart Signal. Los resultados no garantizan beneficios futuros.",
+    "riskLink": "Aviso de riesgos",
+    "win": "Ganancia",
+    "loss": "Pérdida",
+    "disabled": "El feed de demostración está desactivado temporalmente.",
+    "ago": "hace {n} s",
+    "railTitle": "Operaciones demo",
+    "collapse": "Ocultar feed",
+    "expand": "Mostrar operaciones demo"
+  },
+  "login": {
+    "title": "Entrar en Smart Signal",
+    "subtitle": "La autorización se realiza solo mediante el Binodex OAuth 2.0 oficial.",
+    "note": "¿No tienes cuenta Binodex? Se creará durante el acceso y se vinculará al programa de socios de Smart Signal.",
+    "secure": "No recibimos tu contraseña de Binodex. Los tokens de acceso se guardan cifrados en el servidor.",
+    "errors": {
+      "state": "La sesión de acceso caducó o fue alterada. Inténtalo de nuevo.",
+      "oauth": "No se pudo completar el acceso con Binodex. Inténtalo de nuevo.",
+      "oauth_400": "El código de autorización no es válido o caducó (dura 120 segundos). Vuelve a entrar.",
+      "oauth_401": "Error en las claves del cliente Binodex. Contacta con soporte.",
+      "not_configured": "Acceso no disponible temporalmente: la integración con Binodex aún no está configurada.",
+      "rate_limited": "Demasiados intentos. Espera un minuto."
+    }
+  },
+  "dash": {
+    "menu": {
+      "overview": "Resumen",
+      "trading": "Trading",
+      "signals": "Mis señales",
+      "history": "Historial de operaciones",
+      "tokens": "Saldo de tokens",
+      "deposit": "Recarga",
+      "results": "Mis resultados",
+      "settings": "Ajustes",
+      "academy": "Formación",
+      "risks": "Riesgos",
+      "admin": "Panel admin"
+    },
+    "header": {
+      "tokens": "Tokens",
+      "connected": "Binodex conectado",
+      "disconnected": "Binodex no conectado",
+      "notifications": "Notificaciones",
+      "noNotifications": "Sin notificaciones",
+      "markRead": "Marcar como leídas",
+      "profile": "Perfil"
+    },
+    "overview": {
+      "title": "Resumen",
+      "binodexId": "Binodex User ID",
+      "email": "Email",
+      "tokens": "Tokens internos",
+      "access": "Estado de acceso",
+      "mode": "Modo de trading",
+      "trades": "Operaciones",
+      "wins": "Ganadoras",
+      "losses": "Perdedoras",
+      "winRate": "Win Rate",
+      "lastTrades": "Últimas operaciones",
+      "tokenHistory": "Evolución del saldo de tokens",
+      "binodexBalance": "Saldo de Binodex",
+      "real": "Cuenta real",
+      "demoAcc": "Cuenta demo",
+      "noTrades": "Aún no hay operaciones",
+      "statsNote": "Las estadísticas se calculan con tus operaciones guardadas.",
+      "notMoneyNote": "Los tokens de Smart Signal no son dinero en tu cuenta Binodex.",
+      "demoTopup": "Recargar cuenta demo",
+      "demoTopupDone": "Cuenta demo recargada",
+      "demoTopupCooldown": "Recarga disponible en {n} min",
+      "demoTopupLimit": "La recarga está disponible cuando la cuenta demo tiene 10 USD o menos"
+    },
+    "access": {
+      "status": {
+        "PENDING_VERIFICATION": "Pendiente de verificación",
+        "NOT_REFERRAL": "No confirmado",
+        "ACTIVE": "Activo",
+        "SUSPENDED": "Suspendido",
+        "BLOCKED": "Bloqueado"
+      },
+      "pendingTitle": "Verificación del registro por referido",
+      "pendingText": "No pudimos confirmar automáticamente que tu cuenta Binodex se registró con el enlace de socio de Smart Signal. El acceso se abrirá tras la verificación.",
+      "notReferralTitle": "Acceso no confirmado",
+      "notReferralText": "Tu cuenta Binodex no figura entre los usuarios del programa de socios de Smart Signal. Si te registraste con nuestro enlace, contacta con soporte para una verificación manual.",
+      "blockedText": "El acceso a la plataforma está bloqueado. Las nuevas operaciones no están disponibles.",
+      "suspendedText": "El acceso está suspendido temporalmente.",
+      "recheck": "Verificar de nuevo",
+      "rechecked": "Verificación realizada"
+    },
+    "tradingStatus": {
+      "notActivatedTitle": "El acceso de trading aún no está activado",
+      "notActivatedText": "Binodex concede el acceso para abrir operaciones por separado de la API principal. El panel, el saldo y las señales funcionan, pero los botones de trading permanecen bloqueados hasta la activación.",
+      "deniedText": "Binodex rechazó abrir una operación para esta cuenta. El trading queda bloqueado hasta activar el acceso.",
+      "reauthTitle": "Vuelve a iniciar sesión",
+      "reauthText": "Tu sesión de Binodex ha caducado. Entra de nuevo con Binodex para continuar.",
+      "integration": "Estado de la integración"
+    },
+    "trading": {
+      "title": "Trading",
+      "chooseMode": "Elige el modo de trading",
+      "account": "Cuenta para operar",
+      "demo": "Demo",
+      "real": "Real",
+      "confirmRealTitle": "¿Cambiar a la cuenta real?",
+      "confirmRealText": "Las operaciones se abrirán en la cuenta real de Binodex. Puedes perder el importe total de cada operación.",
+      "auto": {
+        "title": "AUTO TRADING",
+        "desc": "El sistema abre automáticamente operaciones en tu cuenta según las señales de trading recibidas.",
+        "pairs": "Pares de trading",
+        "pairsHint": "Vacío: todos los pares de las señales",
+        "expiries": "Tiempo de vencimiento",
+        "expiriesHint": "Vacío: cualquier vencimiento",
+        "amount": "Importe de la operación, USD",
+        "maxTrades": "Máx. operaciones al día",
+        "dailyLoss": "Límite diario de pérdidas, USD",
+        "maxRisk": "Importe máx. de riesgo (operaciones abiertas), USD",
+        "save": "Guardar parámetros",
+        "start": "Iniciar",
+        "stop": "Detener",
+        "running": "El trading automático está activo",
+        "stopped": "El trading automático está apagado",
+        "blocked": "El trading automático está bloqueado por el administrador",
+        "acceptRisk": "Entiendo que el trading automático no garantiza beneficios y que puedo perder el importe de cada operación",
+        "journal": "Diario de operaciones automáticas",
+        "noJournal": "Aún no hay registros",
+        "savedStopped": "Parámetros guardados. El trading automático se detuvo: vuelve a iniciarlo."
+      },
+      "signal": {
+        "title": "SIGNAL TRADING",
+        "desc": "Recibes señales listas, las analizas y abres las operaciones tú mismo.",
+        "go": "Abrir feed de señales"
+      },
+      "terminal": {
+        "title": "Abrir operación",
+        "pair": "Par",
+        "expiry": "Vencimiento",
+        "amount": "Importe, USD",
+        "confirmTitle": "Confirma la operación",
+        "confirmText": "{pair} · {direction} · {expiry} · ${amount} · cuenta: {account}",
+        "opened": "Operación abierta. ID de Binodex: {id}",
+        "duplicate": "Este comando ya fue procesado",
+        "chart": "Gráfico de cotizaciones",
+        "noChart": "Cotizaciones no disponibles",
+        "closedMarket": "Mercado cerrado"
+      },
+      "positions": "Posiciones abiertas en Binodex",
+      "noPositions": "No hay posiciones abiertas"
+    },
+    "signals": {
+      "title": "Mis señales",
+      "live": "Actuales",
+      "history": "Historial",
+      "allPairs": "Todos los pares",
+      "empty": "Aún no hay señales",
+      "pair": "Par",
+      "direction": "Dirección",
+      "expiry": "Vencimiento",
+      "published": "Publicada",
+      "start": "Inicio",
+      "status": "Estado",
+      "result": "Resultado",
+      "comment": "Comentario",
+      "openTrade": "Abrir operación",
+      "openOnBinodex": "Abrir terminal de Binodex",
+      "linkNote": "El enlace abre el terminal de Binodex con parámetros predefinidos. La operación la abres tú.",
+      "notAllowed": "El administrador desactivó las señales para tu cuenta.",
+      "newSignal": "¡Nueva señal!",
+      "statuses": {
+        "DRAFT": "Borrador",
+        "PENDING": "Pendiente",
+        "ACTIVE": "Activa",
+        "COMPLETED": "Completada",
+        "CANCELLED": "Cancelada"
+      },
+      "results": {
+        "WIN": "Beneficio",
+        "LOSS": "Pérdida",
+        "DRAW": "Reembolso"
+      }
+    },
+    "history": {
+      "title": "Historial de operaciones",
+      "filters": {
+        "all": "Todas",
+        "won": "Ganadoras",
+        "lost": "Perdedoras",
+        "auto": "Automáticas",
+        "manual": "Manuales"
+      },
+      "cols": {
+        "id": "ID de operación",
+        "date": "Fecha",
+        "pair": "Par",
+        "direction": "Dirección",
+        "expiry": "Vencimiento",
+        "mode": "Modo",
+        "status": "Estado",
+        "result": "Resultado",
+        "tokens": "Tokens",
+        "account": "Cuenta"
+      },
+      "chart": "Resultado acumulado, USD",
+      "empty": "Aún no hay operaciones",
+      "statuses": {
+        "OPEN": "Abierta",
+        "WON": "Beneficio",
+        "LOST": "Pérdida",
+        "DRAW": "Reembolso"
+      },
+      "modes": {
+        "AUTO": "AUTO",
+        "SIGNAL": "SIGNAL",
+        "MANAGED": "Gestionada"
+      }
+    },
+    "tokens": {
+      "title": "Saldo de tokens",
+      "balance": "Saldo actual",
+      "notMoney": "Los tokens internos de Smart Signal sirven solo para pagar funciones de la plataforma. No son criptomoneda, ni tokens de Binodex, ni dinero en una cuenta de trading.",
+      "history": "Historial de operaciones",
+      "filters": {
+        "all": "Todas",
+        "credit": "Abonos",
+        "debit": "Cargos"
+      },
+      "types": {
+        "DEPOSIT_CREDIT": "Recarga",
+        "TRADE_USAGE": "Operación",
+        "ADMIN_ADD": "Abono del administrador",
+        "ADMIN_REMOVE": "Cargo del administrador",
+        "REFUND": "Reembolso",
+        "ADJUSTMENT": "Ajuste"
+      },
+      "cols": {
+        "date": "Fecha",
+        "type": "Tipo",
+        "amount": "Importe",
+        "before": "Antes",
+        "after": "Después",
+        "reason": "Motivo"
+      },
+      "rate": "Tasa: {rate} tokens por 1 USD",
+      "rateNotSet": "La tasa de tokens aún no está definida: el abono no está disponible temporalmente.",
+      "perTrade": "Coste por operación: {n} tokens",
+      "minBalance": "Saldo mínimo para operar: {n} tokens"
+    },
+    "deposit": {
+      "title": "Recarga",
+      "text": "La recarga se realiza con el formulario de pago oficial de Binodex. Los tokens se abonan solo después de que el servidor verifique el pago completado.",
+      "open": "Recargar saldo",
+      "verifying": "Comprobando el pago en Binodex…",
+      "credited": "Pago confirmado. Se abonaron {tokens} tokens.",
+      "pending": "El pago aún se está procesando ({status}). Los tokens se abonarán al completarse.",
+      "already": "Este pago ya fue procesado.",
+      "notFound": "No se encontró el pago en tu cuenta Binodex.",
+      "rejected": {
+        "NOT_DEPOSIT": "No es un depósito.",
+        "RATE_NOT_SET": "La tasa de tokens no está definida. El pago se computará cuando se establezca la tasa.",
+        "BELOW_MINIMUM": "El importe es inferior al mínimo para abonar tokens.",
+        "INVALID_ID": "Número de pago no válido.",
+        "ID_MISMATCH": "La respuesta de Binodex no coincide con el número de pago."
+      },
+      "manualTitle": "Comprobar un pago manualmente",
+      "manualHint": "Si el formulario se cerró antes de la confirmación, introduce el número de pago de Binodex.",
+      "paymentId": "Número de pago",
+      "check": "Comprobar",
+      "payments": "Mis recargas",
+      "cols": {
+        "date": "Fecha",
+        "id": "Pago",
+        "usd": "Importe, USD",
+        "tokens": "Tokens",
+        "status": "Estado"
+      },
+      "min": "Importe mínimo para abonar: ${n}"
+    },
+    "results": {
+      "title": "Mis resultados",
+      "text": "Tus estadísticas personales. Solo las ves tú y nunca se publican.",
+      "byPair": "Resultados por par",
+      "byMode": "Resultados por modo"
+    },
+    "settings": {
+      "title": "Ajustes",
+      "profile": "Perfil",
+      "nickname": "Apodo",
+      "language": "Idioma de la interfaz",
+      "account": "Cuenta Binodex para operar",
+      "accountHint": "Por defecto se usa la cuenta demo.",
+      "managed": "Permitir trading gestionado",
+      "managedText": "Permite al administrador de Smart Signal enviar operaciones a tu cuenta mediante el Developer Panel. Desactivado por defecto. Puedes desactivarlo en cualquier momento.",
+      "saved": "Ajustes guardados"
+    }
+  },
+  "dev": {
+    "title": "DEVELOPER PANEL",
+    "login": {
+      "title": "Acceso al panel de desarrollador",
+      "password": "Contraseña de acceso",
+      "submit": "Entrar",
+      "WRONG_PASSWORD": "Contraseña incorrecta",
+      "TOO_MANY_ATTEMPTS": "Demasiados intentos. Inténtalo dentro de 15 minutos.",
+      "DEV_DISABLED": "Panel desactivado: DEVELOPER_ACCESS_PASSWORD no está definido.",
+      "or": "o",
+      "blogger": "Soy trader-bloguero — entrar con Binodex",
+      "bloggerHint": "Para cuentas con el rol Bloguero. Sin contraseña."
+    },
+    "menu": {
+      "overview": "Resumen",
+      "users": "Usuarios",
+      "trading": "Trading de usuarios",
+      "tokens": "Gestión de tokens",
+      "access": "Gestión de accesos",
+      "signals": "Señales",
+      "history": "Historial de operaciones",
+      "settings": "Ajustes de la plataforma",
+      "logs": "Registros",
+      "logout": "Salir"
+    },
+    "overview": {
+      "users": "Usuarios",
+      "active": "Con acceso activo",
+      "pending": "Pendientes de verificación",
+      "blocked": "Bloqueados",
+      "autoOn": "Trading automático activo",
+      "trades24": "Operaciones en 24 h",
+      "openTrades": "Operaciones abiertas",
+      "tokens": "Tokens en circulación",
+      "payments24": "Recargas en 24 h",
+      "failed24": "Errores de ejecución en 24 h",
+      "tradingAccess": "Acceso de trading de Binodex",
+      "activated": "Activado",
+      "notActivated": "No activado"
+    },
+    "users": {
+      "searchPlaceholder": "Binodex ID, email o apodo",
+      "cols": {
+        "binodexId": "Binodex ID",
+        "email": "Email",
+        "username": "Apodo",
+        "registered": "Registro",
+        "trades": "Operaciones",
+        "tokens": "Tokens",
+        "access": "Acceso",
+        "auto": "Trading automático",
+        "lastActive": "Actividad",
+        "role": "Rol"
+      },
+      "open": "Abrir",
+      "card": "Ficha de usuario",
+      "info": "Información principal",
+      "payments": "Historial de recargas",
+      "debits": "Historial de operaciones con tokens",
+      "trades": "Historial de operaciones",
+      "admin": "Historial administrativo",
+      "mode": "Modo de trading",
+      "managedConsent": "Consentimiento de trading gestionado",
+      "connection": "Conexión con Binodex",
+      "checkConnection": "Comprobar conexión",
+      "openPositions": "Posiciones abiertas",
+      "activity": "Diario del usuario"
+    },
+    "tokens": {
+      "title": "Cambiar saldo de tokens",
+      "add": "Añadir tokens",
+      "remove": "Retirar tokens",
+      "amount": "Cantidad de tokens",
+      "reason": "Motivo",
+      "confirmText": "{op}: {amount} tokens para el usuario {user}. Motivo: {reason}",
+      "done": "Saldo actualizado: {before} → {after}",
+      "pickUser": "Selecciona un usuario en «Usuarios» para cambiar el saldo."
+    },
+    "access": {
+      "title": "Cambiar acceso",
+      "GRANT": "Conceder acceso",
+      "BLOCK": "Bloquear",
+      "RESTORE": "Restaurar",
+      "SUSPEND": "Suspender",
+      "BLOCK_AUTO": "Bloquear trading automático",
+      "UNBLOCK_AUTO": "Desbloquear trading automático",
+      "ALLOW_SIGNALS": "Permitir señales",
+      "DENY_SIGNALS": "Prohibir señales",
+      "RECHECK": "Reverificar referido",
+      "reason": "Motivo (obligatorio)",
+      "pending": "Usuarios pendientes de verificación",
+      "MAKE_BLOGGER": "Hacer bloguero (sin verificación de referido + panel admin)",
+      "REMOVE_BLOGGER": "Quitar rol de bloguero"
+    },
+    "trading": {
+      "title": "Gestión del trading de usuarios",
+      "note": "Las operaciones se envían solo mediante la Broker API y solo a usuarios que activaron «Permitir trading gestionado». Las cuentas bloqueadas se omiten.",
+      "selectUsers": "Selecciona usuarios",
+      "selected": "Seleccionados: {n}",
+      "prepare": "Comprobar y preparar",
+      "eligible": "A ejecutar: {n}",
+      "skipped": "Se omitirán: {n}",
+      "execute": "Ejecutar {n} operaciones",
+      "confirmTitle": "Confirma la ejecución",
+      "confirmText": "Se enviarán {n} solicitudes para abrir la operación {pair} {direction} {expiry} por ${amount}. La acción es irreversible.",
+      "results": "Resultado de la ejecución",
+      "reason": "Motivo"
+    },
+    "signals": {
+      "create": "Crear señal",
+      "edit": "Editar",
+      "publish": "Publicar",
+      "cancel": "Cancelar",
+      "setResult": "Resultado",
+      "audience": "Destinatarios",
+      "audiences": {
+        "ALL": "Todos los usuarios",
+        "ACTIVE_ONLY": "Solo con acceso activo",
+        "GROUP": "Grupo de usuarios"
+      },
+      "group": "Grupo",
+      "startAt": "Hora de inicio (vacío: de inmediato)",
+      "comment": "Comentario",
+      "groups": "Grupos de usuarios",
+      "groupName": "Nombre del grupo",
+      "groupUsers": "IDs de usuario (separados por coma o salto de línea)",
+      "saveGroup": "Guardar grupo",
+      "trades": "Operaciones"
+    },
+    "settings": {
+      "tokens": "Tokens",
+      "tokensPerUsd": "Tokens por 1 USD",
+      "minDepositUsd": "Depósito mín., USD",
+      "minBalance": "Saldo mín. de tokens para operar",
+      "tokensPerTrade": "Coste por operación, tokens",
+      "trading": "Acceso de trading",
+      "tradingActivated": "El acceso de trading de Binodex está activado para la cuenta de socio",
+      "tradingHint": "Actívalo solo después de que el equipo de Binodex conceda el acceso de trading.",
+      "demoFeed": "Feed demo",
+      "feedEnabled": "Feed activado",
+      "feedInterval": "Intervalo de aparición, s",
+      "feedWinRate": "Proporción de ganancias (35–60%)",
+      "feedPayout": "Pago por ganancia, % (hasta 92)",
+      "feedPairs": "Pares (separados por coma)",
+      "integration": "Integración",
+      "academy": "Vídeos de Trading Academy",
+      "lesson": "Lección",
+      "videoTitle": "Título",
+      "youtube": "Enlace de YouTube",
+      "addVideo": "Añadir vídeo",
+      "configured": "configurado",
+      "missing": "no definido"
+    },
+    "logs": {
+      "audit": "Auditoría",
+      "commands": "Comandos de trading",
+      "tokens": "Operaciones con tokens",
+      "logins": "Accesos",
+      "cols": {
+        "date": "Fecha",
+        "action": "Acción",
+        "user": "Usuario",
+        "description": "Descripción",
+        "status": "Estado",
+        "command": "Comando"
+      }
+    },
+    "roleBlogger": "Bloguero",
+    "roleDeveloper": "Desarrollador",
+    "roleUser": "Usuario",
+    "backToDashboard": "Volver al panel"
+  },
+  "academy": {
+    "title": "TRADING ACADEMY",
+    "subtitle": "Material de formación para usar Smart Signal de forma segura y consciente.",
+    "lesson": "Lección {n}",
+    "videos": "Vídeos",
+    "lessons": {
+      "basics": {
+        "title": "Fundamentos del trading",
+        "summary": "Qué es una opción binaria y cómo se determina el resultado.",
+        "body": "Una opción binaria es una previsión de la dirección del precio de un activo durante el tiempo elegido. Si la previsión es correcta, recibes un pago como porcentaje del importe de la operación. Si no, pierdes todo el importe. El resultado depende solo de dónde esté el precio en el momento del vencimiento."
+      },
+      "binodex": {
+        "title": "Cómo funciona Binodex",
+        "summary": "Cuentas demo y real, recargas, pagos.",
+        "body": "Binodex es la plataforma de trading donde se ejecutan las operaciones. Smart Signal se conecta a ella mediante la Broker API oficial: acceso por OAuth, lectura del saldo y, con acceso de trading, apertura de operaciones. Cada usuario tiene una cuenta demo para practicar y una cuenta real."
+      },
+      "signals": {
+        "title": "Qué son las señales de trading",
+        "summary": "De qué se compone una señal y cómo leerla.",
+        "body": "Una señal contiene el par, la dirección (ARRIBA/ABAJO), el tiempo de vencimiento y la hora de inicio. Una señal es una idea, no una garantía. Antes de operar, evalúa el mercado, el tamaño de la posición y tu límite de pérdidas."
+      },
+      "auto": {
+        "title": "Cómo usar AUTO TRADING",
+        "summary": "Parámetros, límites y parada instantánea.",
+        "body": "Elige pares, vencimientos, importe y límites. Pulsa «Iniciar» y confirma que entiendes los riesgos. El sistema abre una operación por señal solo si se cumplen todos los límites. El botón «Detener» frena las nuevas operaciones de inmediato."
+      },
+      "signalTrading": {
+        "title": "Cómo usar SIGNAL TRADING",
+        "summary": "Operaciones manuales con ideas listas.",
+        "body": "Abre el feed de señales, filtra los pares que necesites y abre la operación con confirmación. Si el acceso de trading no está activado, el botón abre el terminal de Binodex con parámetros predefinidos: allí abres la operación tú mismo."
+      },
+      "pairs": {
+        "title": "Cómo elegir pares de divisas",
+        "summary": "Liquidez, OTC y horario de trading.",
+        "body": "Los pares principales (EUR/USD, GBP/USD, USD/JPY) suelen ser más líquidos. Los pares OTC están disponibles las 24 horas, pero se comportan distinto a los de mercado. Opera un conjunto limitado de pares que entiendas."
+      },
+      "expiry": {
+        "title": "Qué es el vencimiento",
+        "summary": "La duración de la operación y su efecto en el riesgo.",
+        "body": "El vencimiento es el momento en que se fija el resultado. Los vencimientos cortos (15–60 segundos) dependen más de fluctuaciones aleatorias. Elige el vencimiento conscientemente y no lo cambies de forma caótica tras una racha de pérdidas."
+      },
+      "money": {
+        "title": "Gestión del capital",
+        "summary": "Importe de la operación y límites diarios.",
+        "body": "Arriesga una pequeña parte del depósito en cada operación. Establece un límite diario de pérdidas y un importe máximo de operaciones abiertas: Smart Signal los aplica automáticamente. No aumentes la apuesta para «recuperar»."
+      },
+      "risk": {
+        "title": "Control de riesgos",
+        "summary": "Cómo limitar las pérdidas.",
+        "body": "Usa la cuenta demo para probar la estrategia, fija límites y haz pausas tras una serie de operaciones perdedoras. Recuerda: los resultados pasados no garantizan los futuros."
+      },
+      "mistakes": {
+        "title": "Errores típicos de principiantes",
+        "summary": "Qué evitar en las primeras semanas.",
+        "body": "Operar con todo el depósito, duplicar la apuesta tras perder, operar con emociones, seguir señales a ciegas e ignorar los límites. Empieza con la cuenta demo e importes pequeños."
+      }
+    },
+    "noVideos": "Aún no se han añadido vídeos a esta lección."
+  },
+  "risks": {
+    "title": "RISK DISCLOSURE",
+    "intro": "Lee atentamente este aviso antes de usar Smart Signal.",
+    "items": {
+      "i1": "Operar con opciones binarias implica un alto riesgo.",
+      "i2": "Puedes perder todo el importe de la operación.",
+      "i3": "Los resultados pasados no garantizan resultados futuros.",
+      "i4": "Las señales no garantizan beneficios.",
+      "i5": "El trading automático no garantiza un resultado positivo.",
+      "i6": "Eres el único responsable de los parámetros de riesgo que elijas.",
+      "i7": "No operes con dinero que no puedas permitirte perder."
+    },
+    "autoTitle": "Riesgos del trading automático",
+    "autoItems": {
+      "a1": "El sistema abre operaciones sin confirmar cada una por separado, dentro de los parámetros que definiste.",
+      "a2": "Fallos técnicos, retrasos de red o de respuesta de Binodex pueden hacer que se pierda una operación o se abra a un precio menos favorable.",
+      "a3": "Una serie de señales puede terminar en una serie de pérdidas. Los límites reducen las pérdidas, pero no las eliminan.",
+      "a4": "Puedes detener el trading automático en cualquier momento; las operaciones ya abiertas se cerrarán según las reglas de Binodex."
+    },
+    "tokensTitle": "Sobre los tokens internos",
+    "tokensText": "Los tokens de Smart Signal son unidades contables para acceder a funciones de la plataforma. No son dinero, valores, criptomoneda ni fondos de la cuenta Binodex.",
+    "feedTitle": "Feed de operaciones demo"
+  },
+  "howto": {
+    "title": "HOW TO USE SMART SIGNAL",
+    "subtitle": "Guía paso a paso desde el registro hasta el análisis de resultados.",
+    "screenshot": "Espacio para captura",
+    "steps": {
+      "s1": {
+        "title": "Registro con Binodex",
+        "text": "Pulsa «Entrar con Binodex». Si no tienes cuenta, se creará durante el acceso."
+      },
+      "s2": {
+        "title": "Verificación del registro por referido",
+        "text": "Smart Signal comprueba mediante la Partner API que la cuenta está vinculada a nuestro programa de socios."
+      },
+      "s3": {
+        "title": "Obtención del acceso",
+        "text": "Tras la confirmación, el estado de acceso pasa a «Activo». Si la verificación falla, contacta con soporte."
+      },
+      "s4": {
+        "title": "Recarga de tokens",
+        "text": "«Recarga» → «Recargar saldo». Los tokens se abonan tras la verificación del pago en el servidor."
+      },
+      "s5": {
+        "title": "Elección del modo",
+        "text": "En «Trading», elige AUTO TRADING o SIGNAL TRADING y la cuenta: demo o real."
+      },
+      "s6": {
+        "title": "Configuración de parámetros",
+        "text": "Define pares, vencimientos, importe, límite de operaciones, límite diario de pérdidas e importe máximo de riesgo."
+      },
+      "s7": {
+        "title": "Iniciar el trading o recibir señales",
+        "text": "Inicia el trading automático o abre operaciones con las señales del feed."
+      },
+      "s8": {
+        "title": "Ver resultados",
+        "text": "Los resultados de las operaciones cerradas aparecen en «Resumen» y «Mis resultados»."
+      },
+      "s9": {
+        "title": "Analizar el historial",
+        "text": "En «Historial de operaciones», usa los filtros y el gráfico de resultado acumulado."
+      },
+      "s10": {
+        "title": "Gestionar el saldo",
+        "text": "Controla los tokens en «Saldo de tokens»: cada abono y cargo se muestra con su motivo."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "network": "Sin conexión con el servidor.",
+    "UNAUTHORIZED": "Es necesario iniciar sesión.",
+    "REAUTH_REQUIRED": "Tu sesión de Binodex ha caducado. Vuelve a entrar.",
+    "INSUFFICIENT_TOKENS": "Tokens insuficientes.",
+    "TRADING_NOT_ENABLED": "El acceso de trading de Binodex aún no está activado.",
+    "ACCOUNT_CANNOT_TRADE": "Binodex restringió el trading para esta cuenta.",
+    "NOT_CONNECTED": "La cuenta Binodex no está conectada.",
+    "AUTO_BLOCKED": "El trading automático está bloqueado por el administrador.",
+    "SIGNALS_DENIED": "Las señales están desactivadas para tu cuenta.",
+    "NO_CONSENT": "El usuario no ha permitido el trading gestionado.",
+    "DRY_RUN": "Modo DEMO: comprobaciones superadas, la operación NO se envió a Binodex.",
+    "ACCEPT_RISK": "Confirma que entiendes los riesgos.",
+    "MODE_NOT_AUTO": "Primero elige el modo AUTO TRADING.",
+    "CONFIRM_REAL": "Confirma el cambio a la cuenta real.",
+    "RATE_LIMITED": "Demasiadas solicitudes. Espera un poco.",
+    "VALIDATION": "Revisa los datos introducidos.",
+    "INSUFFICIENT_FUNDS": "Fondos insuficientes en la cuenta Binodex.",
+    "UNAVAILABLE": "Binodex no está disponible temporalmente.",
+    "SIGNAL_NOT_ACTIVE": "La señal ya no está activa.",
+    "BAD_EXPIRY": "Este vencimiento no está disponible para el par.",
+    "UNKNOWN_PAIR": "El par no está disponible.",
+    "NOT_CONFIGURED": "El servicio aún no está configurado.",
+    "ACCESS_PENDING_VERIFICATION": "El acceso está pendiente de verificación.",
+    "ACCESS_NOT_REFERRAL": "El acceso no está confirmado.",
+    "ACCESS_BLOCKED": "El acceso está bloqueado.",
+    "ACCESS_SUSPENDED": "El acceso está suspendido.",
+    "MAX_TRADES": "Se alcanzó el límite diario de operaciones.",
+    "DAILY_LOSS_LIMIT": "Se alcanzó el límite diario de pérdidas.",
+    "MAX_RISK": "Se superó el importe máximo de riesgo.",
+    "INSUFFICIENT_TOKENS_ADMIN": "El usuario no tiene tokens suficientes.",
+    "DEVELOPER_ONLY": "Solo la sesión con la contraseña de desarrollador puede hacer esto."
+  }
+}

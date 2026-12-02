@@ -1,0 +1,52 @@
+{
+  "name": "smart-signal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Signal — trading signals and automated trading platform on the Binodex Broker API",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start -p ${PORT:-3000}",
+    "start:migrate": "prisma migrate deploy && next start -p ${PORT:-3000}",
+    "worker": "tsx scripts/worker.ts",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "check:secrets": "node scripts/check-client-secrets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@binopartner/pay-sdk": "^0.3.4",
+    "@prisma/client": "^6.6.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.6.0",
+    "lucide-react": "^0.487.0",
+    "next": "^15.3.0",
+    "prisma": "^6.6.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^2.15.2",
+    "socket.io-client": "^4.8.1",
+    "tailwind-merge": "^3.2.0",
+    "tsx": "^4.19.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  },
+  "overrides": {
+    "react-is": "^19.1.0"
+  }
+}

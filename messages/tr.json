@@ -1,0 +1,823 @@
+{
+  "common": {
+    "appName": "Smart Signal",
+    "loginWithBinodex": "Binodex ile giriş yap",
+    "logout": "Çıkış",
+    "loading": "Yükleniyor…",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "close": "Kapat",
+    "back": "Geri",
+    "retry": "Tekrar dene",
+    "refresh": "Yenile",
+    "search": "Ara",
+    "all": "Tümü",
+    "empty": "Henüz bir şey yok",
+    "details": "Ayrıntılar",
+    "demo": "DEMO",
+    "yes": "Evet",
+    "no": "Hayır",
+    "up": "YUKARI",
+    "down": "AŞAĞI",
+    "sec": "sn",
+    "min": "dk",
+    "tokens": "token",
+    "page": "Sayfa",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "required": "Zorunlu alan",
+    "dashboard": "Kişisel panel",
+    "demoModeBanner": "DEMO modu: işlemler ve ödemeler Binodex'e gönderilmez. Tüm veriler demo olarak işaretlenmiştir."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "trading": "İşlem",
+    "feed": "Demo akışı",
+    "academy": "Eğitim",
+    "risks": "Riskler",
+    "instructions": "Talimatlar",
+    "language": "Dil",
+    "menu": "Menü"
+  },
+  "hero": {
+    "badge": "Binodex üzerinden sinyaller ve otomatik işlem",
+    "title": "SMART SIGNAL — AKILLI İŞLEM İÇİN ARACINIZ",
+    "subtitle": "İşlem sinyalleri alın veya Binodex üzerinden otomatik işlem kullanın. İşlemlerinizi tek ve kullanışlı bir arayüzden yönetin.",
+    "start": "İşleme başla",
+    "how": "Nasıl çalışır",
+    "tagline": "Akıllı işlem için aracınız",
+    "stats": {
+      "modes": "işlem modu",
+      "langs": "arayüz dili",
+      "lessons": "akademi dersi"
+    }
+  },
+  "terminal": {
+    "title": "Smart Signal terminali",
+    "demoLabel": "Arayüz demosu",
+    "signal": "Sinyal",
+    "pair": "Parite",
+    "expiry": "Vade",
+    "amount": "Tutar",
+    "payout": "Ödeme",
+    "mode": "Mod",
+    "waiting": "Sinyal bekleniyor…"
+  },
+  "home": {
+    "advTitle": "Smart Signal'in avantajları",
+    "adv": {
+      "a1": {
+        "title": "Resmi entegrasyon",
+        "text": "Binodex OAuth ile giriş. Binodex şifreniz paylaşılmaz ve saklanmaz."
+      },
+      "a2": {
+        "title": "İki mod",
+        "text": "Sinyallerle otomatik işlem veya hazır fikirlerle manuel işlem."
+      },
+      "a3": {
+        "title": "Risk kontrolü",
+        "text": "İşlem limiti, günlük kayıp limiti ve maksimum risk tutarı — siz belirlersiniz."
+      },
+      "a4": {
+        "title": "Anında durdurma",
+        "text": "Otomatik işlem tek tuşla kapanır, yeni işlemler hemen durur."
+      },
+      "a5": {
+        "title": "Şeffaf geçmiş",
+        "text": "Her işlem, kesinti ve yükleme kayıt defterine işlenir."
+      },
+      "a6": {
+        "title": "Güvenlik",
+        "text": "Tokenler şifrelenir ve yalnızca sunucuda tutulur, tarayıcıya ulaşmaz."
+      }
+    },
+    "howTitle": "Platform nasıl çalışır",
+    "how": {
+      "s1": {
+        "title": "Binodex ile giriş",
+        "text": "Resmi butonla giriş yapın — hesabınız otomatik oluşturulur."
+      },
+      "s2": {
+        "title": "Erişim kontrolü",
+        "text": "Sistem, Smart Signal ortaklık bağlantısıyla kaydı doğrular."
+      },
+      "s3": {
+        "title": "Token yükleme",
+        "text": "Resmi Binodex formuyla yükleyin — tokenler ödeme doğrulandıktan sonra eklenir."
+      },
+      "s4": {
+        "title": "İşlem",
+        "text": "AUTO TRADING'i açın veya sinyallere göre manuel işlem açın."
+      }
+    },
+    "modesTitle": "İki işlem modu",
+    "auto": {
+      "title": "AUTO TRADING",
+      "text": "Sistem gelen sinyallere göre hesabınızda işlem açar — yalnızca modu kendiniz açtıktan sonra.",
+      "b1": "Pariteleriniz, vadeleriniz ve işlem tutarınız",
+      "b2": "Günlük işlem ve kayıp limitleri",
+      "b3": "Her işlemin kaydı"
+    },
+    "signalMode": {
+      "title": "SIGNAL TRADING",
+      "text": "Hazır sinyalleri alın, analiz edin ve işlemleri kendiniz açın.",
+      "b1": "Güncel sinyal akışı",
+      "b2": "Pariteye göre filtre",
+      "b3": "Sinyal geçmişi ve sonuçları"
+    },
+    "feedTitle": "Demo işlem akışı",
+    "feedText": "Platformda işlem böyle görünür. Akıştaki işlemler otomatik olarak üretilmiştir.",
+    "academyTitle": "Trading Academy",
+    "academyText": "10 ders: temellerden ve vadeden sermaye yönetimine ve yeni başlayanların tipik hatalarına kadar.",
+    "academyCta": "Eğitime git",
+    "riskTitle": "Risk yönetimi",
+    "riskText": "İkili opsiyon işlemleri yüksek risk içerir. Sinyaller ve otomatik işlem kâr garantisi vermez. Yalnızca kaybetmeyi göze alabileceğiniz parayla işlem yapın.",
+    "riskCta": "Risk uyarısını oku",
+    "faqTitle": "Sık sorulan sorular",
+    "faq": {
+      "q1": {
+        "q": "Smart Signal için ayrı bir şifre gerekir mi?",
+        "a": "Hayır. Giriş yalnızca resmi Binodex OAuth ile yapılır. Şifrenizi görmeyiz ve saklamayız."
+      },
+      "q2": {
+        "q": "Dahili tokenler nedir?",
+        "a": "Platform özelliklerinin ödenmesi için Smart Signal hesap birimleridir. Kripto para, para veya Binodex hesabındaki fon değildir."
+      },
+      "q3": {
+        "q": "Platforma kim erişebilir?",
+        "a": "Smart Signal ortaklık bağlantısıyla kayıt olan kullanıcılar. Bağlılık Binodex Partner API ile kontrol edilir."
+      },
+      "q4": {
+        "q": "Sistem iznim olmadan işlem yapabilir mi?",
+        "a": "Hayır. Otomatik işlem yalnızca açıkça etkinleştirildikten sonra çalışır ve «Durdur» tuşuyla anında durur."
+      },
+      "q5": {
+        "q": "Smart Signal kâr garantisi verir mi?",
+        "a": "Hayır. Sinyaller ve otomatik işlem olumlu sonuç garantisi vermez. İşlem tutarının tamamını kaybedebilirsiniz."
+      },
+      "q6": {
+        "q": "İşlem butonları neden kilitli?",
+        "a": "Binodex işlem erişimini ayrıca verir. Etkinleştirilene kadar panel ve veriler kullanılabilir, ancak işlem açılamaz."
+      }
+    },
+    "ctaTitle": "Başlamaya hazır mısınız?",
+    "ctaText": "Binodex ile giriş yapın ve işlemlerinizi kendinize göre ayarlayın.",
+    "offerTitle": "Neler sunuyoruz",
+    "toolsTitle": "Platform araçları",
+    "tools": {
+      "t1": {
+        "title": "Fiyat grafikleri",
+        "text": "Binodex'in canlı fiyatları doğrudan terminalde: pariteyi ve vadeyi seçin, fiyat hareketini anında görün."
+      },
+      "t2": {
+        "title": "Gerçek zamanlı sinyaller",
+        "text": "Yeni sinyal panelinizde anında görünür. İşlemi kendiniz açın veya otomatik işleme bırakın."
+      },
+      "t3": {
+        "title": "Risk kontrolü",
+        "text": "İşlem limiti, günlük kayıp limiti ve risk tavanı her işlemden önce kontrol edilir. Tek tuşla durdurma."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Binodex üzerinden sinyaller ve otomatik işlem.",
+    "disclaimer": "Smart Signal bir aracı kurum değildir ve fonlarınızı yönetmez. İkili opsiyon işlemleri, işlem tutarının tamamını kaybetme riski taşır. Geçmiş sonuçlar gelecekteki sonuçları garanti etmez.",
+    "rights": "Tüm hakları saklıdır.",
+    "platform": "Platform",
+    "info": "Bilgi",
+    "developer": "Geliştirici paneli"
+  },
+  "feed": {
+    "title": "DEMO TRADES FEED",
+    "subtitle": "Demo akışı: Smart Signal'de işlem nasıl görünür.",
+    "banner": "Demo akışı. İşlemler otomatik olarak üretilmiştir ve Smart Signal kullanıcılarının gerçek işlemleri değildir. Sonuçlar gelecekteki kârı garanti etmez.",
+    "riskLink": "Risk uyarısı",
+    "win": "Kazanç",
+    "loss": "Kayıp",
+    "disabled": "Demo akışı geçici olarak kapalı.",
+    "ago": "{n} sn önce",
+    "railTitle": "Demo işlemler",
+    "collapse": "Akışı gizle",
+    "expand": "Demo işlemleri göster"
+  },
+  "login": {
+    "title": "Smart Signal'e giriş",
+    "subtitle": "Yetkilendirme yalnızca resmi Binodex OAuth 2.0 ile yapılır.",
+    "note": "Binodex hesabınız yok mu? Giriş sırasında oluşturulur ve Smart Signal ortaklık programına bağlanır.",
+    "secure": "Binodex şifrenizi almıyoruz. Erişim tokenleri sunucuda şifreli olarak saklanır.",
+    "errors": {
+      "state": "Giriş oturumu süresi doldu veya değiştirildi. Tekrar deneyin.",
+      "oauth": "Binodex ile giriş tamamlanamadı. Tekrar deneyin.",
+      "oauth_400": "Yetkilendirme kodu geçersiz veya süresi dolmuş (120 saniye geçerli). Yeniden giriş yapın.",
+      "oauth_401": "Binodex istemci anahtarı hatası. Destekle iletişime geçin.",
+      "not_configured": "Giriş geçici olarak kullanılamıyor: Binodex entegrasyonu henüz yapılandırılmadı.",
+      "rate_limited": "Çok fazla deneme. Bir dakika bekleyin."
+    }
+  },
+  "dash": {
+    "menu": {
+      "overview": "Genel bakış",
+      "trading": "İşlem",
+      "signals": "Sinyallerim",
+      "history": "İşlem geçmişi",
+      "tokens": "Token bakiyesi",
+      "deposit": "Yükleme",
+      "results": "Sonuçlarım",
+      "settings": "Ayarlar",
+      "academy": "Eğitim",
+      "risks": "Riskler",
+      "admin": "Yönetim paneli"
+    },
+    "header": {
+      "tokens": "Token",
+      "connected": "Binodex bağlı",
+      "disconnected": "Binodex bağlı değil",
+      "notifications": "Bildirimler",
+      "noNotifications": "Bildirim yok",
+      "markRead": "Okundu işaretle",
+      "profile": "Profil"
+    },
+    "overview": {
+      "title": "Genel bakış",
+      "binodexId": "Binodex Kullanıcı ID",
+      "email": "E-posta",
+      "tokens": "Dahili tokenler",
+      "access": "Erişim durumu",
+      "mode": "İşlem modu",
+      "trades": "İşlem",
+      "wins": "Kârlı",
+      "losses": "Zararlı",
+      "winRate": "Win Rate",
+      "lastTrades": "Son işlemler",
+      "tokenHistory": "Token bakiyesi değişimi",
+      "binodexBalance": "Binodex bakiyesi",
+      "real": "Gerçek hesap",
+      "demoAcc": "Demo hesap",
+      "noTrades": "Henüz işlem yok",
+      "statsNote": "İstatistikler kayıtlı işlemlerinize göre hesaplanır.",
+      "notMoneyNote": "Smart Signal tokenleri Binodex hesabınızdaki para değildir.",
+      "demoTopup": "Demo hesabı doldur",
+      "demoTopupDone": "Demo hesap dolduruldu",
+      "demoTopupCooldown": "Doldurma {n} dk sonra kullanılabilir",
+      "demoTopupLimit": "Doldurma, demo hesapta 10 USD veya daha az olduğunda kullanılabilir"
+    },
+    "access": {
+      "status": {
+        "PENDING_VERIFICATION": "Doğrulama bekliyor",
+        "NOT_REFERRAL": "Onaylanmadı",
+        "ACTIVE": "Aktif",
+        "SUSPENDED": "Askıya alındı",
+        "BLOCKED": "Engellendi"
+      },
+      "pendingTitle": "Referans kaydı kontrolü",
+      "pendingText": "Binodex hesabınızın Smart Signal ortaklık bağlantısıyla kaydedildiğini otomatik olarak doğrulayamadık. Erişim doğrulamadan sonra açılacaktır.",
+      "notReferralTitle": "Erişim onaylanmadı",
+      "notReferralText": "Binodex hesabınız Smart Signal ortaklık programı kullanıcıları arasında bulunamadı. Bağlantımızla kayıt olduysanız manuel kontrol için destekle iletişime geçin.",
+      "blockedText": "Platform erişimi engellendi. Yeni işlemler kullanılamaz.",
+      "suspendedText": "Erişim geçici olarak askıya alındı.",
+      "recheck": "Tekrar kontrol et",
+      "rechecked": "Kontrol tamamlandı"
+    },
+    "tradingStatus": {
+      "notActivatedTitle": "İşlem erişimi henüz etkinleştirilmedi",
+      "notActivatedText": "Binodex işlem açma erişimini ana API'den ayrı olarak verir. Panel, bakiye ve sinyaller çalışır, ancak işlem butonları etkinleştirilene kadar kilitlidir.",
+      "deniedText": "Binodex bu hesap için işlem açmayı reddetti. Erişim etkinleştirilene kadar işlem kilitlidir.",
+      "reauthTitle": "Yeniden giriş gerekli",
+      "reauthText": "Binodex oturumunuzun süresi doldu. Devam etmek için Binodex ile tekrar giriş yapın.",
+      "integration": "Entegrasyon durumu"
+    },
+    "trading": {
+      "title": "İşlem",
+      "chooseMode": "İşlem modunu seçin",
+      "account": "İşlem hesabı",
+      "demo": "Demo",
+      "real": "Gerçek",
+      "confirmRealTitle": "Gerçek hesaba geçilsin mi?",
+      "confirmRealText": "İşlemler gerçek Binodex hesabınızda açılacak. Her işlemin tutarının tamamını kaybedebilirsiniz.",
+      "auto": {
+        "title": "AUTO TRADING",
+        "desc": "Sistem, gelen işlem sinyallerine göre hesabınızda otomatik olarak işlem açar.",
+        "pairs": "İşlem pariteleri",
+        "pairsHint": "Boş — sinyallerdeki tüm pariteler",
+        "expiries": "Vade süresi",
+        "expiriesHint": "Boş — herhangi bir vade",
+        "amount": "İşlem tutarı, USD",
+        "maxTrades": "Günlük maks. işlem",
+        "dailyLoss": "Günlük kayıp limiti, USD",
+        "maxRisk": "Maks. risk tutarı (açık işlemler), USD",
+        "save": "Parametreleri kaydet",
+        "start": "Başlat",
+        "stop": "Durdur",
+        "running": "Otomatik işlem çalışıyor",
+        "stopped": "Otomatik işlem kapalı",
+        "blocked": "Otomatik işlem yönetici tarafından engellendi",
+        "acceptRisk": "Otomatik işlemin kâr garantisi vermediğini ve her işlemin tutarını kaybedebileceğimi anlıyorum",
+        "journal": "Otomatik işlemler kaydı",
+        "noJournal": "Henüz kayıt yok",
+        "savedStopped": "Parametreler kaydedildi. Otomatik işlem durduruldu — yeniden başlatın."
+      },
+      "signal": {
+        "title": "SIGNAL TRADING",
+        "desc": "Hazır sinyaller alır, analiz eder ve işlemleri kendiniz açarsınız.",
+        "go": "Sinyal akışını aç"
+      },
+      "terminal": {
+        "title": "İşlem aç",
+        "pair": "Parite",
+        "expiry": "Vade",
+        "amount": "Tutar, USD",
+        "confirmTitle": "İşlemi onaylayın",
+        "confirmText": "{pair} · {direction} · {expiry} · ${amount} · hesap: {account}",
+        "opened": "İşlem açıldı. Binodex ID: {id}",
+        "duplicate": "Bu komut zaten işlendi",
+        "chart": "Fiyat grafiği",
+        "noChart": "Fiyatlar kullanılamıyor",
+        "closedMarket": "Piyasa kapalı"
+      },
+      "positions": "Açık Binodex pozisyonları",
+      "noPositions": "Açık pozisyon yok"
+    },
+    "signals": {
+      "title": "Sinyallerim",
+      "live": "Güncel",
+      "history": "Geçmiş",
+      "allPairs": "Tüm pariteler",
+      "empty": "Henüz sinyal yok",
+      "pair": "Parite",
+      "direction": "Yön",
+      "expiry": "Vade",
+      "published": "Yayınlandı",
+      "start": "Başlangıç",
+      "status": "Durum",
+      "result": "Sonuç",
+      "comment": "Yorum",
+      "openTrade": "İşlem aç",
+      "openOnBinodex": "Binodex terminalini aç",
+      "linkNote": "Bağlantı Binodex terminalini önceden ayarlı parametrelerle açar. İşlemi kendiniz açarsınız.",
+      "notAllowed": "Hesabınız için sinyaller yönetici tarafından kapatıldı.",
+      "newSignal": "Yeni sinyal!",
+      "statuses": {
+        "DRAFT": "Taslak",
+        "PENDING": "Bekliyor",
+        "ACTIVE": "Aktif",
+        "COMPLETED": "Tamamlandı",
+        "CANCELLED": "İptal edildi"
+      },
+      "results": {
+        "WIN": "Kâr",
+        "LOSS": "Zarar",
+        "DRAW": "İade"
+      }
+    },
+    "history": {
+      "title": "İşlem geçmişi",
+      "filters": {
+        "all": "Tümü",
+        "won": "Kârlı",
+        "lost": "Zararlı",
+        "auto": "Otomatik",
+        "manual": "Manuel"
+      },
+      "cols": {
+        "id": "İşlem ID",
+        "date": "Tarih",
+        "pair": "Parite",
+        "direction": "Yön",
+        "expiry": "Vade",
+        "mode": "Mod",
+        "status": "Durum",
+        "result": "Sonuç",
+        "tokens": "Token",
+        "account": "Hesap"
+      },
+      "chart": "Kümülatif sonuç, USD",
+      "empty": "Henüz işlem yok",
+      "statuses": {
+        "OPEN": "Açık",
+        "WON": "Kâr",
+        "LOST": "Zarar",
+        "DRAW": "İade"
+      },
+      "modes": {
+        "AUTO": "AUTO",
+        "SIGNAL": "SIGNAL",
+        "MANAGED": "Yönetilen"
+      }
+    },
+    "tokens": {
+      "title": "Token bakiyesi",
+      "balance": "Mevcut bakiye",
+      "notMoney": "Smart Signal dahili tokenleri yalnızca platform özelliklerinin ödenmesi için kullanılır. Kripto para, Binodex tokeni veya işlem hesabındaki para değildir.",
+      "history": "İşlem geçmişi",
+      "filters": {
+        "all": "Tümü",
+        "credit": "Eklemeler",
+        "debit": "Kesintiler"
+      },
+      "types": {
+        "DEPOSIT_CREDIT": "Yükleme",
+        "TRADE_USAGE": "İşlem",
+        "ADMIN_ADD": "Yönetici ekledi",
+        "ADMIN_REMOVE": "Yönetici düştü",
+        "REFUND": "İade",
+        "ADJUSTMENT": "Düzeltme"
+      },
+      "cols": {
+        "date": "Tarih",
+        "type": "Tür",
+        "amount": "Miktar",
+        "before": "Önce",
+        "after": "Sonra",
+        "reason": "Neden"
+      },
+      "rate": "Kur: 1 USD başına {rate} token",
+      "rateNotSet": "Token kuru henüz belirlenmedi — ekleme geçici olarak kullanılamıyor.",
+      "perTrade": "İşlem maliyeti: {n} token",
+      "minBalance": "İşlem için minimum bakiye: {n} token"
+    },
+    "deposit": {
+      "title": "Yükleme",
+      "text": "Yükleme resmi Binodex ödeme formu üzerinden yapılır. Tokenler yalnızca tamamlanmış ödeme sunucuda doğrulandıktan sonra eklenir.",
+      "open": "Bakiye yükle",
+      "verifying": "Ödeme Binodex'te kontrol ediliyor…",
+      "credited": "Ödeme onaylandı. {tokens} token eklendi.",
+      "pending": "Ödeme hâlâ işleniyor ({status}). Tamamlandığında tokenler eklenecek.",
+      "already": "Bu ödeme zaten işlendi.",
+      "notFound": "Ödeme Binodex hesabınızda bulunamadı.",
+      "rejected": {
+        "NOT_DEPOSIT": "Bu bir yatırım değil.",
+        "RATE_NOT_SET": "Token kuru belirlenmedi. Kur belirlendikten sonra ödeme hesaba katılacak.",
+        "BELOW_MINIMUM": "Tutar, token eklemek için gereken minimumun altında.",
+        "INVALID_ID": "Geçersiz ödeme numarası.",
+        "ID_MISMATCH": "Binodex yanıtı ödeme numarasıyla eşleşmedi."
+      },
+      "manualTitle": "Ödemeyi manuel kontrol et",
+      "manualHint": "Form onaydan önce kapandıysa Binodex ödeme numarasını girin.",
+      "paymentId": "Ödeme numarası",
+      "check": "Kontrol et",
+      "payments": "Yüklemelerim",
+      "cols": {
+        "date": "Tarih",
+        "id": "Ödeme",
+        "usd": "Tutar, USD",
+        "tokens": "Token",
+        "status": "Durum"
+      },
+      "min": "Ekleme için minimum tutar: ${n}"
+    },
+    "results": {
+      "title": "Sonuçlarım",
+      "text": "Kişisel istatistikleriniz. Yalnızca size görünür ve yayınlanmaz.",
+      "byPair": "Paritelere göre sonuçlar",
+      "byMode": "Modlara göre sonuçlar"
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "profile": "Profil",
+      "nickname": "Takma ad",
+      "language": "Arayüz dili",
+      "account": "İşlemler için Binodex hesabı",
+      "accountHint": "Varsayılan olarak demo hesap kullanılır.",
+      "managed": "Yönetilen işleme izin ver",
+      "managedText": "Smart Signal yöneticisinin Developer Panel üzerinden hesabınıza işlem göndermesine izin verir. Varsayılan olarak kapalıdır. İstediğiniz zaman kapatabilirsiniz.",
+      "saved": "Ayarlar kaydedildi"
+    }
+  },
+  "dev": {
+    "title": "DEVELOPER PANEL",
+    "login": {
+      "title": "Geliştirici paneline giriş",
+      "password": "Erişim şifresi",
+      "submit": "Giriş",
+      "WRONG_PASSWORD": "Yanlış şifre",
+      "TOO_MANY_ATTEMPTS": "Çok fazla deneme. 15 dakika sonra tekrar deneyin.",
+      "DEV_DISABLED": "Panel devre dışı: DEVELOPER_ACCESS_PASSWORD ayarlanmamış.",
+      "or": "veya",
+      "blogger": "Trader-blogger'ım — Binodex ile giriş",
+      "bloggerHint": "«Blogger» rolüne sahip hesaplar için. Şifre gerekmez."
+    },
+    "menu": {
+      "overview": "Genel bakış",
+      "users": "Kullanıcılar",
+      "trading": "Kullanıcı işlemleri",
+      "tokens": "Token yönetimi",
+      "access": "Erişim yönetimi",
+      "signals": "Sinyaller",
+      "history": "İşlem geçmişi",
+      "settings": "Platform ayarları",
+      "logs": "Kayıtlar",
+      "logout": "Çıkış"
+    },
+    "overview": {
+      "users": "Kullanıcı",
+      "active": "Aktif erişimli",
+      "pending": "Doğrulama bekleyen",
+      "blocked": "Engellenen",
+      "autoOn": "Otomatik işlem açık",
+      "trades24": "24 saatte işlem",
+      "openTrades": "Açık işlem",
+      "tokens": "Dolaşımdaki token",
+      "payments24": "24 saatte yükleme",
+      "failed24": "24 saatte yürütme hatası",
+      "tradingAccess": "Binodex işlem erişimi",
+      "activated": "Etkin",
+      "notActivated": "Etkin değil"
+    },
+    "users": {
+      "searchPlaceholder": "Binodex ID, e-posta veya takma ad",
+      "cols": {
+        "binodexId": "Binodex ID",
+        "email": "E-posta",
+        "username": "Takma ad",
+        "registered": "Kayıt",
+        "trades": "İşlem",
+        "tokens": "Token",
+        "access": "Erişim",
+        "auto": "Otomatik işlem",
+        "lastActive": "Etkinlik",
+        "role": "Rol"
+      },
+      "open": "Aç",
+      "card": "Kullanıcı kartı",
+      "info": "Temel bilgiler",
+      "payments": "Yükleme geçmişi",
+      "debits": "Token işlemleri geçmişi",
+      "trades": "İşlem geçmişi",
+      "admin": "Yönetim geçmişi",
+      "mode": "İşlem modu",
+      "managedConsent": "Yönetilen işlem onayı",
+      "connection": "Binodex bağlantısı",
+      "checkConnection": "Bağlantıyı kontrol et",
+      "openPositions": "Açık pozisyonlar",
+      "activity": "Kullanıcı kaydı"
+    },
+    "tokens": {
+      "title": "Token bakiyesini değiştir",
+      "add": "Token ekle",
+      "remove": "Token düş",
+      "amount": "Token sayısı",
+      "reason": "Neden",
+      "confirmText": "{op}: {user} kullanıcısı için {amount} token. Neden: {reason}",
+      "done": "Bakiye güncellendi: {before} → {after}",
+      "pickUser": "Bakiyeyi değiştirmek için «Kullanıcılar» bölümünden bir kullanıcı seçin."
+    },
+    "access": {
+      "title": "Erişimi değiştir",
+      "GRANT": "Erişim ver",
+      "BLOCK": "Engelle",
+      "RESTORE": "Geri yükle",
+      "SUSPEND": "Askıya al",
+      "BLOCK_AUTO": "Otomatik işlemi engelle",
+      "UNBLOCK_AUTO": "Otomatik işlem engelini kaldır",
+      "ALLOW_SIGNALS": "Sinyallere izin ver",
+      "DENY_SIGNALS": "Sinyalleri yasakla",
+      "RECHECK": "Referansı yeniden kontrol et",
+      "reason": "Neden (zorunlu)",
+      "pending": "Doğrulama bekleyen kullanıcılar",
+      "MAKE_BLOGGER": "Blogger yap (referans kontrolü yok + yönetim paneli)",
+      "REMOVE_BLOGGER": "Blogger rolünü kaldır"
+    },
+    "trading": {
+      "title": "Kullanıcı işlemlerini yönetme",
+      "note": "İşlemler yalnızca Broker API üzerinden ve yalnızca «Yönetilen işleme izin ver» seçeneğini açan kullanıcılara gönderilir. Engellenen hesaplar atlanır.",
+      "selectUsers": "Kullanıcıları seçin",
+      "selected": "Seçildi: {n}",
+      "prepare": "Kontrol et ve hazırla",
+      "eligible": "Yürütülecek: {n}",
+      "skipped": "Atlanacak: {n}",
+      "execute": "{n} işlemi yürüt",
+      "confirmTitle": "Yürütmeyi onaylayın",
+      "confirmText": "${amount} tutarında {pair} {direction} {expiry} işlemi açmak için {n} istek gönderilecek. Bu işlem geri alınamaz.",
+      "results": "Yürütme sonucu",
+      "reason": "Neden"
+    },
+    "signals": {
+      "create": "Sinyal oluştur",
+      "edit": "Düzenle",
+      "publish": "Yayınla",
+      "cancel": "İptal et",
+      "setResult": "Sonuç",
+      "audience": "Alıcılar",
+      "audiences": {
+        "ALL": "Tüm kullanıcılar",
+        "ACTIVE_ONLY": "Yalnızca aktif erişimli",
+        "GROUP": "Kullanıcı grubu"
+      },
+      "group": "Grup",
+      "startAt": "Başlangıç zamanı (boş — hemen)",
+      "comment": "Yorum",
+      "groups": "Kullanıcı grupları",
+      "groupName": "Grup adı",
+      "groupUsers": "Kullanıcı ID'leri (virgül veya yeni satırla)",
+      "saveGroup": "Grubu kaydet",
+      "trades": "İşlem"
+    },
+    "settings": {
+      "tokens": "Tokenler",
+      "tokensPerUsd": "1 USD başına token",
+      "minDepositUsd": "Min. yatırım, USD",
+      "minBalance": "İşlem için min. token bakiyesi",
+      "tokensPerTrade": "İşlem maliyeti, token",
+      "trading": "İşlem erişimi",
+      "tradingActivated": "Binodex işlem erişimi ortaklık hesabı için etkin",
+      "tradingHint": "Yalnızca Binodex ekibi işlem erişimi verdikten sonra açın.",
+      "demoFeed": "Demo akışı",
+      "feedEnabled": "Akış açık",
+      "feedInterval": "Görünme aralığı, sn",
+      "feedWinRate": "Kazanç oranı (%35–60)",
+      "feedPayout": "Kazançta ödeme, % (en fazla 92)",
+      "feedPairs": "Pariteler (virgülle)",
+      "integration": "Entegrasyon",
+      "academy": "Trading Academy videoları",
+      "lesson": "Ders",
+      "videoTitle": "Başlık",
+      "youtube": "YouTube bağlantısı",
+      "addVideo": "Video ekle",
+      "configured": "ayarlandı",
+      "missing": "ayarlanmadı"
+    },
+    "logs": {
+      "audit": "Denetim",
+      "commands": "İşlem komutları",
+      "tokens": "Token işlemleri",
+      "logins": "Girişler",
+      "cols": {
+        "date": "Tarih",
+        "action": "Eylem",
+        "user": "Kullanıcı",
+        "description": "Açıklama",
+        "status": "Durum",
+        "command": "Komut"
+      }
+    },
+    "roleBlogger": "Blogger",
+    "roleDeveloper": "Geliştirici",
+    "roleUser": "Kullanıcı",
+    "backToDashboard": "Panele dön"
+  },
+  "academy": {
+    "title": "TRADING ACADEMY",
+    "subtitle": "Smart Signal'i güvenli ve bilinçli kullanmak için eğitim materyalleri.",
+    "lesson": "Ders {n}",
+    "videos": "Videolar",
+    "lessons": {
+      "basics": {
+        "title": "İşlem temelleri",
+        "summary": "İkili opsiyon nedir ve işlem sonucu nasıl oluşur.",
+        "body": "İkili opsiyon, bir varlığın fiyat yönünün seçilen süre için tahminidir. Tahmin doğruysa işlem tutarının yüzdesi olarak ödeme alırsınız. Değilse işlem tutarının tamamını kaybedersiniz. Sonuç yalnızca vade anında fiyatın nerede olduğuna bağlıdır."
+      },
+      "binodex": {
+        "title": "Binodex nasıl çalışır",
+        "summary": "Demo ve gerçek hesap, yükleme, ödemeler.",
+        "body": "Binodex, işlemlerin gerçekleştiği işlem platformudur. Smart Signal ona resmi Broker API ile bağlanır: OAuth ile giriş, bakiye okuma ve işlem erişimi varsa işlem açma. Her kullanıcının pratik için demo hesabı ve gerçek hesabı vardır."
+      },
+      "signals": {
+        "title": "İşlem sinyalleri nedir",
+        "summary": "Sinyal neyden oluşur ve nasıl okunur.",
+        "body": "Sinyal parite, yön (YUKARI/AŞAĞI), vade süresi ve başlangıç zamanını içerir. Sinyal bir fikirdir, garanti değildir. İşlemden önce piyasayı, pozisyon büyüklüğünü ve kayıp limitinizi değerlendirin."
+      },
+      "auto": {
+        "title": "AUTO TRADING nasıl kullanılır",
+        "summary": "Parametreler, limitler ve anında durdurma.",
+        "body": "Pariteleri, vadeleri, işlem tutarını ve limitleri seçin. «Başlat»a basın ve riskleri anladığınızı onaylayın. Sistem yalnızca tüm limitler karşılanırsa sinyale göre işlem açar. «Durdur» tuşu yeni işlemleri hemen durdurur."
+      },
+      "signalTrading": {
+        "title": "SIGNAL TRADING nasıl kullanılır",
+        "summary": "Hazır fikirlerle manuel işlemler.",
+        "body": "Sinyal akışını açın, gereken pariteleri filtreleyin ve onayla işlem açın. İşlem erişimi etkin değilse buton, Binodex terminalini önceden ayarlı parametrelerle açar — işlemi orada kendiniz açarsınız."
+      },
+      "pairs": {
+        "title": "Döviz paritesi seçimi",
+        "summary": "Likidite, OTC ve işlem saatleri.",
+        "body": "Ana pariteler (EUR/USD, GBP/USD, USD/JPY) genellikle daha likittir. OTC pariteleri günün her saati kullanılabilir ancak piyasa paritelerinden farklı davranır. Anladığınız sınırlı sayıda pariteyle işlem yapın."
+      },
+      "expiry": {
+        "title": "Vade nedir",
+        "summary": "İşlemin ömrü ve riske etkisi.",
+        "body": "Vade, işlem sonucunun belirlendiği andır. Kısa vadeler (15–60 saniye) rastgele dalgalanmalardan daha çok etkilenir. Vadeyi bilinçli seçin ve kayıp serisinden sonra rastgele değiştirmeyin."
+      },
+      "money": {
+        "title": "Sermaye yönetimi",
+        "summary": "İşlem tutarı ve günlük limitler.",
+        "body": "Tek işlemde mevduatınızın küçük bir kısmını riske atın. Günlük kayıp limiti ve maksimum açık işlem tutarı belirleyin — Smart Signal bunlara otomatik olarak uyar. Kaybı telafi etmek için tutarı artırmayın."
+      },
+      "risk": {
+        "title": "Risk kontrolü",
+        "summary": "Kayıplar nasıl sınırlandırılır.",
+        "body": "Stratejiyi test etmek için demo hesabı kullanın, limitler koyun, zararlı işlem serisinden sonra ara verin. Unutmayın: geçmiş sonuçlar gelecekteki sonuçları garanti etmez."
+      },
+      "mistakes": {
+        "title": "Yeni başlayanların tipik hataları",
+        "summary": "İlk haftalarda nelerden kaçınmalı.",
+        "body": "Tüm mevduatla işlem yapmak, kayıptan sonra tutarı ikiye katlamak, duygusal işlem, sinyalleri körü körüne takip etmek ve limitleri yok saymak. Demo hesap ve küçük tutarlarla başlayın."
+      }
+    },
+    "noVideos": "Bu derse henüz video eklenmedi."
+  },
+  "risks": {
+    "title": "RISK DISCLOSURE",
+    "intro": "Lütfen Smart Signal'i kullanmadan önce bu uyarıyı dikkatlice okuyun.",
+    "items": {
+      "i1": "İkili opsiyon işlemleri yüksek risk içerir.",
+      "i2": "İşlem tutarının tamamını kaybedebilirsiniz.",
+      "i3": "Geçmiş sonuçlar gelecekteki sonuçları garanti etmez.",
+      "i4": "Sinyaller kâr garantisi vermez.",
+      "i5": "Otomatik işlem olumlu sonuç garantisi vermez.",
+      "i6": "Seçtiğiniz risk parametrelerinden yalnızca siz sorumlusunuz.",
+      "i7": "Kaybetmeyi göze alamayacağınız parayla işlem yapmayın."
+    },
+    "autoTitle": "Otomatik işlemin riskleri",
+    "autoItems": {
+      "a1": "Sistem, belirlediğiniz parametreler dahilinde her işlemi ayrıca onaylamadan işlem açar.",
+      "a2": "Teknik arızalar, ağ gecikmeleri veya Binodex yanıt gecikmeleri bir işlemin kaçırılmasına veya daha az uygun fiyattan işleme yol açabilir.",
+      "a3": "Bir sinyal serisi bir kayıp serisiyle sonuçlanabilir. Limitler kayıpları azaltır ama ortadan kaldırmaz.",
+      "a4": "Otomatik işlemi istediğiniz an durdurabilirsiniz; zaten açık olan işlemler Binodex kurallarına göre kapanır."
+    },
+    "tokensTitle": "Dahili tokenler hakkında",
+    "tokensText": "Smart Signal tokenleri platform özelliklerine erişim için hesap birimleridir. Para, menkul kıymet, kripto para veya Binodex hesabındaki fon değildir.",
+    "feedTitle": "Demo işlem akışı"
+  },
+  "howto": {
+    "title": "HOW TO USE SMART SIGNAL",
+    "subtitle": "Kayıttan sonuç analizine kadar adım adım kılavuz.",
+    "screenshot": "Ekran görüntüsü alanı",
+    "steps": {
+      "s1": {
+        "title": "Binodex ile kayıt",
+        "text": "«Binodex ile giriş yap»a basın. Hesabınız yoksa giriş sırasında oluşturulur."
+      },
+      "s2": {
+        "title": "Referans kaydı kontrolü",
+        "text": "Smart Signal, Partner API ile hesabın ortaklık programımıza bağlı olduğunu doğrular."
+      },
+      "s3": {
+        "title": "Erişim alma",
+        "text": "Onaydan sonra erişim durumu «Aktif» olur. Kontrol başarısız olursa destekle iletişime geçin."
+      },
+      "s4": {
+        "title": "Token yükleme",
+        "text": "«Yükleme» → «Bakiye yükle». Tokenler ödeme sunucuda doğrulandıktan sonra eklenir."
+      },
+      "s5": {
+        "title": "İşlem modu seçimi",
+        "text": "«İşlem» bölümünde AUTO TRADING veya SIGNAL TRADING'i ve hesabı seçin: demo veya gerçek."
+      },
+      "s6": {
+        "title": "Parametre ayarı",
+        "text": "Pariteleri, vadeleri, işlem tutarını, işlem limitini, günlük kayıp limitini ve maksimum risk tutarını belirleyin."
+      },
+      "s7": {
+        "title": "İşlemi başlatma veya sinyal alma",
+        "text": "Otomatik işlemi başlatın veya akıştaki sinyallere göre işlem açın."
+      },
+      "s8": {
+        "title": "Sonuçları görüntüleme",
+        "text": "Kapanan işlemlerin sonuçları «Genel bakış» ve «Sonuçlarım» bölümlerinde görünür."
+      },
+      "s9": {
+        "title": "Geçmiş analizi",
+        "text": "«İşlem geçmişi»nde filtreleri ve kümülatif sonuç grafiğini kullanın."
+      },
+      "s10": {
+        "title": "Bakiye yönetimi",
+        "text": "Tokenleri «Token bakiyesi» bölümünde takip edin: her ekleme ve kesinti nedeniyle gösterilir."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Tekrar deneyin.",
+    "network": "Sunucuyla bağlantı yok.",
+    "UNAUTHORIZED": "Giriş gerekli.",
+    "REAUTH_REQUIRED": "Binodex oturumunuzun süresi doldu. Tekrar giriş yapın.",
+    "INSUFFICIENT_TOKENS": "Yeterli token yok.",
+    "TRADING_NOT_ENABLED": "Binodex işlem erişimi henüz etkinleştirilmedi.",
+    "ACCOUNT_CANNOT_TRADE": "Binodex bu hesap için işlemi kısıtladı.",
+    "NOT_CONNECTED": "Binodex hesabı bağlı değil.",
+    "AUTO_BLOCKED": "Otomatik işlem yönetici tarafından engellendi.",
+    "SIGNALS_DENIED": "Hesabınız için sinyaller kapalı.",
+    "NO_CONSENT": "Kullanıcı yönetilen işleme izin vermedi.",
+    "DRY_RUN": "DEMO modu: kontroller geçti, işlem Binodex'e GÖNDERİLMEDİ.",
+    "ACCEPT_RISK": "Riskleri anladığınızı onaylayın.",
+    "MODE_NOT_AUTO": "Önce AUTO TRADING modunu seçin.",
+    "CONFIRM_REAL": "Gerçek hesaba geçişi onaylayın.",
+    "RATE_LIMITED": "Çok fazla istek. Biraz bekleyin.",
+    "VALIDATION": "Girilen verileri kontrol edin.",
+    "INSUFFICIENT_FUNDS": "Binodex hesabında yetersiz bakiye.",
+    "UNAVAILABLE": "Binodex geçici olarak kullanılamıyor.",
+    "SIGNAL_NOT_ACTIVE": "Sinyal artık aktif değil.",
+    "BAD_EXPIRY": "Bu vade parite için kullanılamaz.",
+    "UNKNOWN_PAIR": "Parite kullanılamıyor.",
+    "NOT_CONFIGURED": "Hizmet henüz yapılandırılmadı.",
+    "ACCESS_PENDING_VERIFICATION": "Erişim doğrulama bekliyor.",
+    "ACCESS_NOT_REFERRAL": "Erişim onaylanmadı.",
+    "ACCESS_BLOCKED": "Erişim engellendi.",
+    "ACCESS_SUSPENDED": "Erişim askıya alındı.",
+    "MAX_TRADES": "Günlük işlem limitine ulaşıldı.",
+    "DAILY_LOSS_LIMIT": "Günlük kayıp limitine ulaşıldı.",
+    "MAX_RISK": "Maksimum risk tutarı aşıldı.",
+    "INSUFFICIENT_TOKENS_ADMIN": "Kullanıcının yeterli tokeni yok.",
+    "DEVELOPER_ONLY": "Bu işlem yalnızca geliştirici şifresiyle yapılabilir."
+  }
+}

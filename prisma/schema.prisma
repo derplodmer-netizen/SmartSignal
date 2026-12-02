@@ -1,0 +1,400 @@
+// Smart Signal — PostgreSQL schema (Railway PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccessStatus {
+  PENDING_VERIFICATION // referral not confirmed yet (Partner API unreachable or not configured)
+  NOT_REFERRAL         // Partner API says the trader is not attributed to our partner account
+  ACTIVE
+  SUSPENDED            // temporary
+  BLOCKED
+}
+
+/// USER — regular trader (referral check applies).
+/// BLOGGER — partner trader-blogger: referral check bypassed + Admin (Developer) Panel via own Binodex login.
+enum UserRole {
+  USER
+  BLOGGER
+}
+
+enum ConnectionStatus {
+  CONNECTED
+  EXPIRED
+  REVOKED
+  ERROR
+}
+
+enum TradingPermission {
+  UNKNOWN
+  GRANTED
+  DENIED
+}
+
+enum TokenTxType {
+  DEPOSIT_CREDIT
+  TRADE_USAGE
+  ADMIN_ADD
+  ADMIN_REMOVE
+  REFUND
+  ADJUSTMENT
+}
+
+enum TradeDirection {
+  UP
+  DOWN
+}
+
+enum TradeMode {
+  AUTO
+  SIGNAL
+  MANAGED
+}
+
+enum TradeStatus {
+  OPEN
+  WON
+  LOST
+  DRAW
+}
+
+enum SignalStatus {
+  DRAFT
+  PENDING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum SignalResult {
+  WIN
+  LOSS
+  DRAW
+}
+
+enum SignalAudience {
+  ALL
+  ACTIVE_ONLY
+  GROUP
+}
+
+enum TradingModeSetting {
+  AUTO
+  SIGNAL
+}
+
+enum AccountType {
+  DEMO
+  REAL
+}
+
+enum CommandSource {
+  AUTO
+  SIGNAL
+  MANAGED
+}
+
+enum CommandStatus {
+  PENDING
+  EXECUTING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+}
+
+model User {
+  id                 String       @id @default(cuid())
+  binodexUserId      String       @unique
+  email              String
+  username           String
+  avatar             String?
+  language           String       @default("en")
+  role               UserRole     @default(USER)
+  accessStatus       AccessStatus @default(PENDING_VERIFICATION)
+  accessReason       String?
+  isPartnerClient    Boolean      @default(false)
+  referralVerifiedAt DateTime?
+  referralCheckedAt  DateTime?
+  lastActiveAt       DateTime?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  binodexAccount   BinodexAccount?
+  tokenBalance     TokenBalance?
+  settings         UserSettings?
+  tokenTxs         TokenTransaction[]
+  payments         Payment[]
+  trades           Trade[]
+  sessions         Session[]
+  commands         TradingCommand[]
+  activity         ActivityLog[]
+  notifications    Notification[]
+  groupMemberships UserGroupMember[]
+  auditTargets     AdminAuditLog[]
+
+  @@index([email])
+  @@index([username])
+  @@index([role])
+}
+
+model BinodexAccount {
+  id                    String            @id @default(cuid())
+  userId                String            @unique
+  encryptedAccessToken  String
+  encryptedRefreshToken String
+  tokenExpiresAt        DateTime
+  refreshExpiresAt      DateTime
+  connectionStatus      ConnectionStatus  @default(CONNECTED)
+  tradingPermission     TradingPermission @default(UNKNOWN)
+  canTrade              Boolean?
+  lastSyncAt            DateTime?
+  lastError             String?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TokenBalance {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  balance   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TokenTransaction {
+  id            String      @id @default(cuid())
+  userId        String
+  type          TokenTxType
+  amount        Int // signed: + credit, - debit
+  balanceBefore Int
+  balanceAfter  Int
+  description   String
+  referenceId   String      @unique // idempotency key: payment:<id>, trade:<commandId>, admin:<uuid>
+  createdBy     String? // developer session id for admin operations
+  createdAt     DateTime    @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Payment {
+  id               String   @id @default(cuid())
+  userId           String
+  binodexPaymentId String   @unique
+  amountUsd        Decimal  @db.Decimal(18, 2)
+  tokensPerUsd     Decimal  @db.Decimal(18, 4)
+  creditedTokens   Int
+  status           String
+  createdAt        DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Trade {
+  id             String         @id @default(cuid())
+  userId         String
+  binodexTradeId String?        @unique
+  commandId      String         @unique
+  signalId       String?
+  assetId        Int
+  pair           String
+  direction      TradeDirection
+  expiry         Int // seconds
+  amount         Decimal        @db.Decimal(18, 2)
+  isDemo         Boolean        @default(true)
+  mode           TradeMode
+  status         TradeStatus    @default(OPEN)
+  payout         Decimal?       @db.Decimal(8, 2)
+  result         Decimal?       @db.Decimal(18, 2) // profit (+) / loss (-) reported by Binodex
+  openPrice      Decimal?       @db.Decimal(24, 8)
+  closePrice     Decimal?       @db.Decimal(24, 8)
+  tokensUsed     Int            @default(0)
+  openedAt       DateTime       @default(now())
+  expiresAt      DateTime?
+  closedAt       DateTime?
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  signal Signal? @relation(fields: [signalId], references: [id], onDelete: SetNull)
+
+  @@index([userId, openedAt])
+  @@index([status])
+}
+
+model Signal {
+  id          String         @id @default(cuid())
+  assetId     Int?
+  pair        String
+  direction   TradeDirection
+  expiry      Int // seconds
+  comment     String?
+  status      SignalStatus   @default(DRAFT)
+  result      SignalResult?
+  audience    SignalAudience @default(ACTIVE_ONLY)
+  groupId     String?
+  startAt     DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  publishedAt DateTime?
+  closedAt    DateTime?
+
+  group  UserGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  trades Trade[]
+
+  @@index([status, publishedAt])
+}
+
+model UserGroup {
+  id        String            @id @default(cuid())
+  name      String            @unique
+  createdAt DateTime          @default(now())
+  members   UserGroupMember[]
+  signals   Signal[]
+}
+
+model UserGroupMember {
+  groupId String
+  userId  String
+
+  group UserGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+}
+
+model UserSettings {
+  id                  String             @id @default(cuid())
+  userId              String             @unique
+  tradingMode         TradingModeSetting @default(SIGNAL)
+  autoTradingEnabled  Boolean            @default(false)
+  autoTradingBlocked  Boolean            @default(false)
+  signalsAllowed      Boolean            @default(true)
+  allowManagedTrading Boolean            @default(false)
+  accountType         AccountType        @default(DEMO)
+  riskSettings        Json
+  language            String             @default("en")
+  updatedAt           DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model DeveloperSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  expiresAt DateTime
+  ip        String?
+  createdAt DateTime @default(now())
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
+model AdminAuditLog {
+  id           String   @id @default(cuid())
+  action       String
+  developerId  String?
+  targetUserId String?
+  description  String
+  metadata     Json?
+  ip           String?
+  createdAt    DateTime @default(now())
+
+  targetUser User? @relation(fields: [targetUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([targetUserId])
+}
+
+model TradingCommand {
+  id         String        @id @default(cuid())
+  commandId  String        @unique
+  batchId    String?
+  userId     String
+  source     CommandSource
+  status     CommandStatus @default(PENDING)
+  payload    Json
+  result     Json?
+  error      String?
+  createdAt  DateTime      @default(now())
+  executedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([batchId])
+  @@index([userId, createdAt])
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  message   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model AcademyVideo {
+  id         String   @id @default(cuid())
+  lessonKey  String
+  title      String
+  youtubeUrl String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([lessonKey])
+}
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,211 @@
+/**
+ * Smart Signal background worker (separate Railway service: `npm run worker`).
+ *  - activates / completes signals on schedule
+ *  - AUTO TRADING: opens trades for users who explicitly enabled it (idempotent per signal × user)
+ *  - listens to the Binodex WebSocket (server-side) and settles trades as soon as they close
+ *  - settles open trades from Binodex closed-trade history (fallback polling every 10 s)
+ *  - refreshes Binodex tokens before they expire
+ *  - cleans expired sessions
+ * All state is in PostgreSQL; duplicate execution is impossible thanks to unique commandId + claim step,
+ * so a restart or a second replica never opens a trade twice.
+ */
+import { prisma } from "../src/lib/db";
+import { env } from "../src/lib/env";
+import { getBinaryPairs } from "../src/lib/binodex/market";
+import { getValidAccessToken } from "../src/lib/binodex/tokens";
+import { advanceSignalStatuses, audienceUserIds } from "../src/lib/services/signals";
+import { executeTrade, settleUserTrades } from "../src/lib/services/trading";
+import { parseRisk } from "../src/lib/validation";
+import { activity } from "../src/lib/services/journal";
+import { BrokerSocketPool } from "../src/lib/binodex/realtime";
+
+const TICK_MS = 3000;
+const FRESH_SIGNAL_MS = 60_000; // auto trades only on signals that started less than 60 s ago
+let stopping = false;
+let lastSettle = 0;
+let lastRefresh = 0;
+let lastCleanup = 0;
+let lastWsSync = 0;
+const settleSoon = new Set<string>();
+
+// Binodex WebSocket: instant settlement when Binodex reports a closed trade.
+const pool = new BrokerSocketPool({
+  onTradeClosed: (userId) => settleSoon.add(userId),
+  onAuthError: (userId, message) => log(`ws auth ${userId}: ${message}`),
+  log,
+});
+
+async function wsSyncTick() {
+  // Keep sockets only for users who have open trades or auto trading switched on.
+  const [withOpen, withAuto] = await Promise.all([
+    prisma.trade.findMany({ where: { status: "OPEN" }, distinct: ["userId"], select: { userId: true }, take: 200 }),
+    prisma.userSettings.findMany({ where: { autoTradingEnabled: true }, select: { userId: true }, take: 200 }),
+  ]);
+  const ids = Array.from(new Set([...withOpen, ...withAuto].map((x) => x.userId)));
+  const users = await prisma.user.findMany({
+    where: { id: { in: ids }, binodexAccount: { connectionStatus: "CONNECTED" } },
+    select: { id: true, binodexUserId: true },
+  });
+  await pool.sync(users.map((u) => ({ userId: u.id, binodexUserId: u.binodexUserId })));
+}
+
+function log(...args: unknown[]) {
+  console.log(new Date().toISOString(), "[worker]", ...args);
+}
+
+async function resolveAssetId(signal: { assetId: number | null; pair: string }): Promise<number | null> {
+  if (signal.assetId) return signal.assetId;
+  try {
+    const pair = (await getBinaryPairs()).find((p) => p.symbol === signal.pair);
+    return pair?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function autoTradeTick() {
+  const now = Date.now();
+  const signals = await prisma.signal.findMany({ where: { status: "ACTIVE", startAt: { gte: new Date(now - FRESH_SIGNAL_MS) } } });
+  for (const signal of signals) {
+    const assetId = await resolveAssetId(signal);
+    if (!assetId) {
+      log(`signal ${signal.id}: unknown asset for ${signal.pair}, skipped`);
+      continue;
+    }
+    const audience = new Set(await audienceUserIds(signal));
+    const candidates = await prisma.userSettings.findMany({
+      where: {
+        autoTradingEnabled: true,
+        autoTradingBlocked: false,
+        tradingMode: "AUTO",
+        userId: { in: Array.from(audience) },
+        user: { accessStatus: "ACTIVE" },
+      },
+      select: { userId: true, riskSettings: true },
+    });
+    if (!candidates.length) continue;
+    const done = new Set(
+      (
+        await prisma.tradingCommand.findMany({
+          where: { commandId: { in: candidates.map((c) => `auto:${signal.id}:${c.userId}`) } },
+          select: { commandId: true },
+        })
+      ).map((c) => c.commandId),
+    );
+    for (const c of candidates) {
+      if (stopping) return;
+      const commandId = `auto:${signal.id}:${c.userId}`;
+      if (done.has(commandId)) continue;
+      // Re-read the switch right before sending: "Stop" must take effect instantly.
+      const fresh = await prisma.userSettings.findUnique({ where: { userId: c.userId }, select: { autoTradingEnabled: true } });
+      if (!fresh?.autoTradingEnabled) continue;
+      const risk = parseRisk(c.riskSettings);
+      const outcome = await executeTrade({
+        commandId,
+        userId: c.userId,
+        source: "AUTO",
+        signalId: signal.id,
+        assetId,
+        pair: signal.pair,
+        direction: signal.direction,
+        expiry: signal.expiry,
+        amount: risk.amount,
+      });
+      log(`auto ${commandId}: ${outcome.status}${"code" in outcome ? ` ${outcome.code}` : ""}`);
+      if (outcome.status === "FAILED" && "code" in outcome && outcome.code === "REAUTH_REQUIRED") {
+        await prisma.userSettings.update({ where: { userId: c.userId }, data: { autoTradingEnabled: false } });
+        await activity(c.userId, "AUTO_STOP", "Auto trading stopped: Binodex session expired, sign in again");
+      }
+    }
+  }
+}
+
+async function settleTick() {
+  const users = await prisma.trade.findMany({
+    where: { status: "OPEN", expiresAt: { lte: new Date(Date.now() - 2000) } },
+    distinct: ["userId"],
+    select: { userId: true },
+    take: 200,
+  });
+  for (const { userId } of users) {
+    try {
+      const n = await settleUserTrades(userId);
+      if (n) log(`settled ${n} trade(s) for ${userId}`);
+    } catch (e) {
+      log(`settle ${userId} failed:`, e instanceof Error ? e.message : e);
+    }
+  }
+}
+
+async function refreshTick() {
+  const soon = new Date(Date.now() + 24 * 3600_000);
+  const accounts = await prisma.binodexAccount.findMany({
+    where: { connectionStatus: "CONNECTED", tokenExpiresAt: { lte: soon } },
+    select: { userId: true },
+    take: 100,
+  });
+  for (const a of accounts) {
+    try {
+      await getValidAccessToken(a.userId);
+    } catch (e) {
+      log(`token refresh ${a.userId} failed:`, e instanceof Error ? e.message : e);
+    }
+  }
+}
+
+async function cleanupTick() {
+  const now = new Date();
+  await prisma.session.deleteMany({ where: { expiresAt: { lt: now } } });
+  await prisma.developerSession.deleteMany({ where: { expiresAt: { lt: now } } });
+  await prisma.loginAttempt.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 7 * 86_400_000) } } });
+}
+
+async function loop() {
+  log(`started (demoMode=${env.demoMode})`);
+  while (!stopping) {
+    const started = Date.now();
+    try {
+      await advanceSignalStatuses();
+      await autoTradeTick();
+      if (settleSoon.size) {
+        const ids = Array.from(settleSoon);
+        settleSoon.clear();
+        for (const id of ids) await settleUserTrades(id).catch((e) => log(`ws settle ${id}:`, e instanceof Error ? e.message : e));
+      }
+      if (!env.demoMode && Date.now() - lastWsSync > 30_000) {
+        lastWsSync = Date.now();
+        await wsSyncTick().catch((e) => log("ws sync:", e instanceof Error ? e.message : e));
+      }
+      if (Date.now() - lastSettle > 10_000) {
+        lastSettle = Date.now();
+        await settleTick();
+      }
+      if (Date.now() - lastRefresh > 10 * 60_000) {
+        lastRefresh = Date.now();
+        await refreshTick();
+      }
+      if (Date.now() - lastCleanup > 6 * 3600_000) {
+        lastCleanup = Date.now();
+        await cleanupTick();
+      }
+    } catch (e) {
+      log("tick error:", e instanceof Error ? e.message : e);
+    }
+    await new Promise((r) => setTimeout(r, Math.max(250, TICK_MS - (Date.now() - started))));
+  }
+  pool.closeAll();
+  await prisma.$disconnect();
+  log("stopped");
+}
+
+for (const sig of ["SIGINT", "SIGTERM"] as const) {
+  process.on(sig, () => {
+    log(`${sig} received, finishing current tick…`);
+    stopping = true;
+  });
+}
+
+loop().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

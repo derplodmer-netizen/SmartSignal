@@ -1,0 +1,100 @@
+/**
+ * DEMO TRADES FEED — illustrative, generated trades. NOT real trades of Smart Signal users.
+ * - Deterministic per time slot (same feed on every instance, nothing is stored in the DB).
+ * - Never touches Trades / TokenTransactions / Payments or any user data.
+ * - Mix of wins and losses; win rate clamped to 35–60 %, payout ≤ 92 %, no more than 3 wins in a row.
+ */
+
+export interface DemoFeedConfig {
+  intervalSec: number;
+  winRate: number;
+  payoutPct: number;
+  pairs: string[];
+}
+
+export interface DemoTrade {
+  id: string;
+  nickname: string;
+  avatarHue: number;
+  avatarInitials: string;
+  pair: string;
+  direction: "UP" | "DOWN";
+  expirySec: number;
+  amount: number;
+  win: boolean;
+  profit: number; // +amount*payout or -amount
+  mode: "AUTO" | "SIGNAL";
+  at: number; // ms epoch
+  demo: true;
+}
+
+const ADJ = ["Swift", "Calm", "Bold", "Quiet", "Lucky", "Sharp", "Steady", "Brave", "Clever", "Silent", "Rapid", "Wise"];
+const NOUN = ["Falcon", "Otter", "Lynx", "Comet", "Raven", "Panda", "Fox", "Orca", "Tiger", "Heron", "Wolf", "Koala"];
+const EXPIRIES = [30, 60, 60, 120, 180, 300, 300, 900];
+const AMOUNTS = [1, 2, 3, 5, 5, 10, 10, 15, 20, 25];
+
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rngFor(slot: number) {
+  return mulberry32(Math.imul(slot ^ 0x9e3779b9, 2654435761));
+}
+
+function rawWin(slot: number, winRate: number): boolean {
+  return rngFor(slot)() < winRate;
+}
+
+export function clampConfig(c: DemoFeedConfig): DemoFeedConfig {
+  return {
+    intervalSec: Math.min(120, Math.max(3, Math.round(c.intervalSec || 6))),
+    winRate: Math.min(0.6, Math.max(0.35, c.winRate)),
+    payoutPct: Math.min(92, Math.max(50, Math.round(c.payoutPct))),
+    pairs: c.pairs.length ? c.pairs : ["EUR/USD-OTC"],
+  };
+}
+
+export function demoTradeForSlot(slot: number, input: DemoFeedConfig): DemoTrade {
+  const c = clampConfig(input);
+  const r = rngFor(slot);
+  r(); // first value is used for rawWin
+  const pick = <T,>(arr: T[]) => arr[Math.floor(r() * arr.length) % arr.length];
+  // Streak breaker: if the three previous slots were raw wins, this one is a loss.
+  const streak = rawWin(slot - 1, c.winRate) && rawWin(slot - 2, c.winRate) && rawWin(slot - 3, c.winRate);
+  const win = rawWin(slot, c.winRate) && !streak;
+  const adj = pick(ADJ);
+  const noun = pick(NOUN);
+  const amount = pick(AMOUNTS);
+  const nickname = `${adj}${noun}${10 + Math.floor(r() * 89)}`;
+  return {
+    id: `demo-${slot}`,
+    nickname,
+    avatarHue: Math.floor(r() * 360),
+    avatarInitials: `${adj[0]}${noun[0]}`,
+    pair: pick(c.pairs),
+    direction: r() < 0.5 ? "UP" : "DOWN",
+    expirySec: pick(EXPIRIES),
+    amount,
+    win,
+    profit: win ? Math.round(amount * c.payoutPct) / 100 : -amount,
+    mode: r() < 0.5 ? "AUTO" : "SIGNAL",
+    at: slot * c.intervalSec * 1000,
+    demo: true,
+  };
+}
+
+/** Latest `count` demo trades up to `now`, newest first. */
+export function demoFeed(input: DemoFeedConfig, count = 20, now = Date.now()): DemoTrade[] {
+  const c = clampConfig(input);
+  const current = Math.floor(now / (c.intervalSec * 1000));
+  const out: DemoTrade[] = [];
+  for (let i = 0; i < Math.min(100, count); i++) out.push(demoTradeForSlot(current - i, c));
+  return out;
+}
