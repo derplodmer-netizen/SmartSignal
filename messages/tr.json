@@ -34,7 +34,7 @@
   "nav": {
     "home": "Ana sayfa",
     "trading": "İşlem",
-    "feed": "Demo akışı",
+    "feed": "İşlem akışı",
     "academy": "Eğitim",
     "risks": "Riskler",
     "instructions": "Talimatlar",
@@ -190,17 +190,17 @@
     "developer": "Geliştirici paneli"
   },
   "feed": {
-    "title": "DEMO TRADES FEED",
-    "subtitle": "Demo akışı: Smart Signal'de işlem nasıl görünür.",
-    "banner": "Demo akışı. İşlemler otomatik olarak üretilmiştir ve Smart Signal kullanıcılarının gerçek işlemleri değildir. Sonuçlar gelecekteki kârı garanti etmez.",
+    "title": "TRADES FEED",
+    "subtitle": "Tanıtım videosu: Smart Signal'da işlemler nasıl gerçekleşir?",
+    "banner": "Kullanıcının işlem akışı. İşlemler otomatik olarak oluşturulmuştur ve Smart Signal kullanıcılarının gerçek işlemleri değildir. Sonuçlar gelecekteki kârı garanti etmez.",
     "riskLink": "Risk uyarısı",
     "win": "Kazanç",
     "loss": "Kayıp",
-    "disabled": "Demo akışı geçici olarak kapalı.",
+    "disabled": "Akış geçici olarak devre dışı bırakılmıştır.",
     "ago": "{n} sn önce",
-    "railTitle": "Demo işlemler",
+    "railTitle": "İşlem Akışı",
     "collapse": "Akışı gizle",
-    "expand": "Demo işlemleri göster"
+    "expand": "İşlem akışını göster"
   },
   "login": {
     "title": "Smart Signal'e giriş",
