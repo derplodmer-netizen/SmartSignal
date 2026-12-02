@@ -190,17 +190,17 @@
     "developer": "Panel de desarrollador"
   },
   "feed": {
-    "title": "DEMO TRADES FEED",
-    "subtitle": "Feed de demostración: cómo se ve el trading en Smart Signal.",
-    "banner": "Feed de demostración. Las operaciones se generan automáticamente y no son operaciones reales de usuarios de Smart Signal. Los resultados no garantizan beneficios futuros.",
+    "title": "TRADES FEED",
+    "subtitle": "Vídeo de demostración: cómo funciona el trading en Smart Signal.",
+    "banner": "Historial de operaciones del usuario. Las operaciones se han generado automáticamente y no son operaciones reales de los usuarios de Smart Signal. Los resultados no garantizan beneficios futuros.",
     "riskLink": "Aviso de riesgos",
     "win": "Ganancia",
     "loss": "Pérdida",
-    "disabled": "El feed de demostración está desactivado temporalmente.",
+    "disabled": "El feed está desactivado temporalmente.",
     "ago": "hace {n} s",
-    "railTitle": "Operaciones demo",
-    "collapse": "Ocultar feed",
-    "expand": "Mostrar operaciones demo"
+    "railTitle": "Registro de transacciones",
+    "collapse": "Ocultar el feed",
+    "expand": "Mostrar el historial de transacciones"
   },
   "login": {
     "title": "Entrar en Smart Signal",
