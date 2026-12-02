@@ -26,7 +26,9 @@ function useDemoFeed(count: number) {
         const res = await fetch(`/api/demo-feed?count=${count}`, { cache: "no-store" });
         const data = await res.json();
         if (!alive) return;
-        setEnabled(Boolean(data.enabled));
+        if (!res.ok) throw new Error(`demo feed ${res.status}`);
+        // Only an explicit "enabled: false" from the server hides the feed.
+        setEnabled(data.enabled !== false);
         setItems(data.items ?? []);
         timer = setTimeout(load, Math.max(3, Number(data.intervalSec) || 6) * 1000);
       } catch {
