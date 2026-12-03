@@ -66,3 +66,24 @@ describe("On-demand analysis (SIGNAL TRADING)", () => {
     expect(analyzeNow(candles([1, 2, 3]), {})).toBeNull();
   });
 });
+
+describe("Pair rotation", () => {
+  it("does not keep picking the same pair when several are equally strong", async () => {
+    const { pickDiverse } = await import("@/lib/signals/diversify");
+    const items = ["USD/JPY", "EUR/USD", "GBP/USD", "AUD/CAD"].map((symbol) => ({ symbol, strength: 68 }));
+    const recent: string[] = [];
+    const counts: Record<string, number> = {};
+    for (let i = 0; i < 400; i++) {
+      const p = pickDiverse(items, recent)!;
+      counts[p.symbol] = (counts[p.symbol] ?? 0) + 1;
+      recent.unshift(p.symbol);
+      recent.splice(3);
+    }
+    for (const s of ["USD/JPY", "EUR/USD", "GBP/USD", "AUD/CAD"]) expect(counts[s]).toBeGreaterThan(60);
+  });
+  it("skips weak pairs and recently used pairs", async () => {
+    const { pickDiverse } = await import("@/lib/signals/diversify");
+    const items = [{ symbol: "A", strength: 95 }, { symbol: "B", strength: 86 }, { symbol: "C", strength: 50 }];
+    for (let i = 0; i < 50; i++) expect(pickDiverse(items, ["A"])!.symbol).toBe("B");
+  });
+});

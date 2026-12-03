@@ -5,6 +5,10 @@ import { allowedDurations, findPair, getBinaryPairs, getCandles } from "@/lib/bi
 import { isOtcPair } from "@/lib/binodex/pair-filter";
 import type { BinaryPair } from "@/lib/binodex/types";
 import { analyzeNow, type MarketView } from "@/lib/signals/strategy";
+import { pickDiverse } from "@/lib/signals/diversify";
+
+/** Last auto-picked pairs per user (in memory) so "Auto pair" rotates instead of repeating. */
+const recentPicks = new Map<string, string[]>();
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +46,7 @@ export const GET = route(
     let best: { pair: BinaryPair; expiry: number; view: MarketView } | null = null;
     if (q.assetId === "auto") {
       const open = (await getBinaryPairs()).filter((p) => !p.scheduled_until || p.scheduled_until > Date.now());
-      const candidates = [...open].sort((a, b) => b.payout - a.payout).slice(0, 12);
+      const candidates = [...open].sort((a, b) => b.payout - a.payout).slice(0, 24);
       const results = await Promise.all(
         candidates.map(async (pair) => {
           const expiry = closestExpiry(pair, q.expiry);
@@ -51,8 +55,12 @@ export const GET = route(
           return view ? { pair, expiry, view } : null;
         }),
       );
-      for (const r of results) {
-        if (r && (!best || r.view.strength > best.view.strength || (r.view.strength === best.view.strength && r.pair.payout > best.pair.payout))) best = r;
+      const valid = results.flatMap((r) => (r ? [{ ...r, symbol: r.pair.symbol, strength: r.view.strength }] : []));
+      const recent = recentPicks.get(user.id) ?? [];
+      best = pickDiverse(valid, recent);
+      if (best) {
+        recentPicks.set(user.id, [best.pair.symbol, ...recent.filter((s) => s !== best!.pair.symbol)].slice(0, 3));
+        if (recentPicks.size > 5000) recentPicks.delete(recentPicks.keys().next().value!);
       }
     } else {
       const pair = await findPair(q.assetId);

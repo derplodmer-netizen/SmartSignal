@@ -45,7 +45,7 @@ const schema = z.object({
       mode: z.enum(["EVERY_MINUTE", "CROSS"]).default("EVERY_MINUTE"),
       minStrength: z.number().int().min(50).max(95).default(50),
       pairs: z.array(z.string().min(2).max(32)).max(30),
-      maxPairs: z.number().int().min(1).max(20),
+      maxPairs: z.number().int().min(1).max(30),
       expirySec: z.number().int().min(60).max(900),
       cooldownMin: z.number().int().min(1).max(240),
       maxPerHour: z.number().int().min(1).max(60),

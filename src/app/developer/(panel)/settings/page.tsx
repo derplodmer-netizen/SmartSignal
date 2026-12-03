@@ -145,7 +145,7 @@ export default function DevSettings() {
               </Field>
               <Field label={s("autoCooldown")}><Input type="number" min={1} max={240} value={auto.cooldownMin} onChange={(e) => setAuto({ ...auto, cooldownMin: Number(e.target.value) })} /></Field>
               <Field label={s("autoMaxPerHour")}><Input type="number" min={1} max={60} value={auto.maxPerHour} onChange={(e) => setAuto({ ...auto, maxPerHour: Number(e.target.value) })} /></Field>
-              <Field label={s("autoMaxPairs")}><Input type="number" min={1} max={20} value={auto.maxPairs} onChange={(e) => setAuto({ ...auto, maxPairs: Number(e.target.value) })} /></Field>
+              <Field label={s("autoMaxPairs")}><Input type="number" min={1} max={30} value={auto.maxPairs} onChange={(e) => setAuto({ ...auto, maxPairs: Number(e.target.value) })} /></Field>
               <Field label={s("autoAudience")}>
                 <Select value={auto.audience} onChange={(e) => setAuto({ ...auto, audience: e.target.value as "ALL" | "ACTIVE_ONLY" })}>
                   <option value="ACTIVE_ONLY">{t("dev.signals.audiences.ACTIVE_ONLY")}</option>

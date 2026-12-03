@@ -34,7 +34,7 @@ export function clampAutoSignals(input: Partial<AutoSignalSettings> | undefined)
     mode: input?.mode === "CROSS" ? "CROSS" : "EVERY_MINUTE",
     minStrength: Math.round(Math.min(95, Math.max(50, n(input?.minStrength, 50)))),
     pairs: Array.isArray(input?.pairs) ? input!.pairs.filter((p) => typeof p === "string" && p.length <= 32).slice(0, 30) : [],
-    maxPairs: Math.round(Math.min(20, Math.max(1, n(input?.maxPairs, 6)))),
+    maxPairs: Math.round(Math.min(30, Math.max(1, n(input?.maxPairs, 12)))),
     expirySec: expiry,
     cooldownMin: Math.round(Math.min(240, Math.max(1, n(input?.cooldownMin, 15)))),
     maxPerHour: Math.round(Math.min(60, Math.max(1, n(input?.maxPerHour, 6)))),

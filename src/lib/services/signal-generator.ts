@@ -4,6 +4,7 @@ import { allowedDurations, getBinaryPairs, getCandles } from "@/lib/binodex/mark
 import type { BinaryPair } from "@/lib/binodex/types";
 import { DEFAULT_STRATEGY, analyzeNow, evaluate, signalOutcome, type MarketView } from "@/lib/signals/strategy";
 import { getPlatformSettings, type AutoSignalSettings } from "./settings";
+import { pickDiverse } from "@/lib/signals/diversify";
 import { parseRisk } from "@/lib/validation";
 
 /**
@@ -45,7 +46,7 @@ async function autoUsersPairs(): Promise<Set<string>> {
 
 async function selectPairs(cfg: AutoSignalSettings): Promise<BinaryPair[]> {
   const all = (await getBinaryPairs()).filter((p) => !p.scheduled_until || p.scheduled_until > Date.now());
-  const base = cfg.pairs.length ? all.filter((p) => cfg.pairs.includes(p.symbol)) : [...all].sort((a, b) => b.payout - a.payout).slice(0, cfg.maxPairs);
+  const base = cfg.pairs.length ? all.filter((p) => cfg.pairs.includes(p.symbol)) : [...all].sort((a, b) => b.payout - a.payout).slice(0, Math.max(cfg.maxPairs, 12));
   const wanted = await autoUsersPairs();
   const extra = all.filter((p) => wanted.has(p.symbol) && !base.some((b) => b.id === p.id)).slice(0, 30);
   return [...base, ...extra];
@@ -95,8 +96,23 @@ async function generateEveryMinute(cfg: AutoSignalSettings, now: number): Promis
   );
   if (!views.size) return report;
 
+  // Rotation: pairs used in the last few minutes are skipped while other good pairs exist.
+  const recent = (
+    await prisma.signal.findMany({
+      where: { source: "AUTO", createdAt: { gte: new Date(now - 10 * MINUTE) } },
+      orderBy: { createdAt: "desc" },
+      take: 4,
+      select: { pair: true },
+    })
+  ).map((r) => r.pair);
   const best = (symbols: string[]) =>
-    symbols.map((s) => views.get(s)).filter(Boolean).sort((a, b) => b!.view.strength - a!.view.strength || b!.pair.payout - a!.pair.payout)[0];
+    pickDiverse(
+      symbols.flatMap((s) => {
+        const v = views.get(s);
+        return v ? [{ ...v, symbol: s, strength: v.view.strength }] : [];
+      }),
+      recent,
+    );
 
   const chosen = new Map<string, NonNullable<ReturnType<typeof best>>>();
   const top = best(Array.from(views.keys()));
