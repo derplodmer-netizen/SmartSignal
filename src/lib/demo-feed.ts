@@ -28,8 +28,6 @@ export interface DemoTrade {
   demo: true;
 }
 
-const ADJ = ["Swift", "Calm", "Bold", "Quiet", "Lucky", "Sharp", "Steady", "Brave", "Clever", "Silent", "Rapid", "Wise"];
-const NOUN = ["Falcon", "Otter", "Lynx", "Comet", "Raven", "Panda", "Fox", "Orca", "Tiger", "Heron", "Wolf", "Koala"];
 const EXPIRIES = [30, 60, 60, 120, 180, 300, 300, 900];
 const AMOUNTS = [1, 2, 3, 5, 5, 10, 10, 15, 20, 25];
 
@@ -86,15 +84,18 @@ export function demoTradeForSlot(slot: number, input: DemoFeedConfig): DemoTrade
   r(); // first value is used for win decision
   const pick = <T,>(arr: T[]) => arr[Math.floor(r() * arr.length) % arr.length];
   const win = isDemoWin(slot, c.winRate);
-  const adj = pick(ADJ);
-  const noun = pick(NOUN);
+  // Neutral numbered handles (not human-looking names): no clash with real people's
+  // social-media nicknames, ~90 000 variants so they rarely repeat.
+  const traderNo = 10_000 + (Math.floor(r() * 9_000) * 10 + (Math.abs(slot) % 10));
+  r(); // keeps the order of the following random draws unchanged
   const amount = pick(AMOUNTS);
-  const nickname = `${adj}${noun}${10 + Math.floor(r() * 89)}`;
+  const nickname = `Trader #${traderNo}`;
+  r();
   return {
     id: `demo-${slot}`,
     nickname,
     avatarHue: Math.floor(r() * 360),
-    avatarInitials: `${adj[0]}${noun[0]}`,
+    avatarInitials: String(traderNo % 100).padStart(2, "0"),
     pair: pick(c.pairs),
     direction: r() < 0.5 ? "UP" : "DOWN",
     expirySec: pick(EXPIRIES),
