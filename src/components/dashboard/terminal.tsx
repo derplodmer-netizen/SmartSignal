@@ -29,6 +29,7 @@ interface MarketView {
   price: number;
   reason: string;
   auto: boolean;
+  isOtc?: boolean;
   issuedAt: number;
   validForSec: number;
 }
@@ -161,11 +162,18 @@ export function ManualTerminal({
 
   return (
     <Card>
-      <CardHeader title={t("dash.trading.terminal.title")} subtitle={pair ? `${pair.symbol} · ${pair.payout}%` : t("dash.trading.terminal.autoPair")} />
+      <CardHeader
+        title={t("dash.trading.terminal.title")}
+        subtitle={pair ? `${pair.symbol} · ${pair.payout}% · ${pair.isOtc ? "OTC" : t("dash.trading.terminal.officialOne")}` : t("dash.trading.terminal.autoPair")}
+      />
       <div className="grid gap-5 p-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="h-72 rounded-2xl border border-white/5 bg-ink-950/60 p-2 lg:h-auto lg:min-h-[22rem]">
           {showBot || !pair?.tvSymbol ? (
-            <TradingBot caption={caption} price={lastPrice !== undefined && pair ? lastPrice.toFixed(pair.digits) : undefined} />
+            <TradingBot
+              caption={caption}
+              price={lastPrice !== undefined && pair ? lastPrice.toFixed(pair.digits) : undefined}
+              otc={pair?.isOtc ? { label: t("dash.trading.terminal.otcLabel", { pair: pair.symbol }), hint: t("dash.trading.terminal.otcHint") } : undefined}
+            />
           ) : (
             <TradingViewChart symbol={pair.tvSymbol} locale={locale} />
           )}
@@ -218,7 +226,10 @@ export function ManualTerminal({
                   {view.direction === "UP" ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownRight className="h-5 w-5" />}
                   {view.direction === "UP" ? t("common.up") : t("common.down")}
                 </span>
-                <span className="text-xs text-muted">{view.pair} · {fmtExpiry(view.expiry, t)}</span>
+                <span className="flex items-center gap-1.5 text-xs text-muted">
+                  {(view.isOtc ?? pair?.isOtc) && <span className="rounded bg-amber-400 px-1 py-px text-[10px] font-bold text-ink-950">OTC</span>}
+                  {view.pair} · {fmtExpiry(view.expiry, t)}
+                </span>
               </div>
               {view.auto && <div className="mt-1 text-xs text-signal">{t("dash.trading.terminal.botPicked", { pair: view.pair })}</div>}
               <div className="mt-1 text-xs text-white/80">{t("dash.trading.terminal.strength", { value: view.strength })} · {view.reason}</div>

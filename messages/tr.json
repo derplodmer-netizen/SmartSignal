@@ -344,7 +344,10 @@
         "autoHint": "“Sinyal al”a basın — bot en güçlü pariteyi kendisi seçer. Veya pariteyi elle seçin.",
         "botPicked": "Bot {pair} seçti",
         "botThinking": "Bot piyasayı analiz ediyor…",
-        "official": "Resmi"
+        "official": "Resmi",
+        "otcLabel": "OTC piyasası: {pair}.",
+        "otcHint": "Bunlar Binodex'in tezgâh üstü fiyatlarıdır — herkese açık grafikleri yoktur, bu yüzden grafik yerine bot gösterilir. Sinyal Binodex fiyatlarından hesaplanır.",
+        "officialOne": "resmi piyasa"
       },
       "positions": "Açık Binodex pozisyonları",
       "noPositions": "Açık pozisyon yok",

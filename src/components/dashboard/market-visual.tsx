@@ -33,9 +33,17 @@ export function TradingViewChart({ symbol, locale }: { symbol: string; locale: L
 }
 
 /** OTC pairs (no public chart exists): animated trading bot working on a laptop. */
-export function TradingBot({ caption, price }: { caption?: string; price?: string }) {
+export function TradingBot({ caption, price, otc }: { caption?: string; price?: string; otc?: { label: string; hint: string } }) {
   return (
     <div className="relative grid h-full place-items-center overflow-hidden rounded-xl">
+      {otc && (
+        <div className="absolute inset-x-3 top-3 z-10 flex items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2">
+          <span className="shrink-0 rounded-md bg-amber-400 px-1.5 py-0.5 text-[11px] font-bold text-ink-950">OTC</span>
+          <span className="text-xs leading-snug text-amber-100">
+            <span className="font-semibold">{otc.label}</span> {otc.hint}
+          </span>
+        </div>
+      )}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(61,123,255,0.18),transparent_60%)]" />
       <svg viewBox="0 0 320 220" className="relative h-full max-h-60 w-auto" role="img" aria-label={caption ?? "Trading bot"}>
         <defs>

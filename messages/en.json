@@ -344,7 +344,10 @@
         "autoHint": "Press “Get signal” — the bot picks the strongest pair itself. Or choose a pair manually.",
         "botPicked": "The bot picked {pair}",
         "botThinking": "The bot is analysing the market…",
-        "official": "Official"
+        "official": "Official",
+        "otcLabel": "OTC market: {pair}.",
+        "otcHint": "These are Binodex over-the-counter quotes — they have no public chart, so the bot is shown instead. The signal is calculated from Binodex quotes.",
+        "officialOne": "official market"
       },
       "positions": "Open Binodex positions",
       "noPositions": "No open positions",

@@ -344,7 +344,10 @@
         "autoHint": "Pulsa “Obtener señal” — el bot elige el par más fuerte. O elige un par manualmente.",
         "botPicked": "El bot eligió {pair}",
         "botThinking": "El bot está analizando el mercado…",
-        "official": "Oficiales"
+        "official": "Oficiales",
+        "otcLabel": "Mercado OTC: {pair}.",
+        "otcHint": "Son cotizaciones extrabursátiles de Binodex — no tienen gráfico público, por eso se muestra el bot. La señal se calcula con las cotizaciones de Binodex.",
+        "officialOne": "mercado oficial"
       },
       "positions": "Posiciones abiertas en Binodex",
       "noPositions": "No hay posiciones abiertas",
