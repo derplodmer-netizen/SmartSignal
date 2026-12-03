@@ -29,9 +29,13 @@ export interface DemoTrade {
 }
 
 const EXPIRIES = [30, 60, 60, 120, 180, 300, 300, 900];
-const AMOUNTS = [1, 2, 3, 5, 5, 10, 10, 15, 20, 25];
 
-const MAX_WIN_STREAK = 10;
+const AMOUNTS = [1, 2, 3, 5, 5, 10, 10, 15, 20, 25];
+for (let amount = 30; amount <= 1000; amount += 5) {
+  AMOUNTS.push(amount);
+}
+
+const MAX_WIN_STREAK = 20;
 const STREAK_LOOKBACK = 30;
 
 function mulberry32(seed: number) {
