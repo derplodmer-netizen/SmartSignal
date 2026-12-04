@@ -172,7 +172,6 @@ export function ManualTerminal({
             <TradingBot
               caption={caption}
               price={lastPrice !== undefined && pair ? lastPrice.toFixed(pair.digits) : undefined}
-              otc={pair?.isOtc ? { label: t("dash.trading.terminal.otcLabel", { pair: pair.symbol }), hint: t("dash.trading.terminal.otcHint") } : undefined}
             />
           ) : (
             <TradingViewChart symbol={pair.tvSymbol} locale={locale} />
