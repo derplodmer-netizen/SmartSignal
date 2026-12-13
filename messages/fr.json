@@ -685,7 +685,13 @@
       "autoModeEveryMinute": "1 signal par minute",
       "autoModeCross": "Seulement aux croisements EMA (plus rare)",
       "autoMinStrength": "Force min. du signal, %",
-      "autoMinStrengthHint": "50 — un signal chaque minute ; plus haut — seulement les forts (certaines minutes peuvent être sautées)"
+      "autoMinStrengthHint": "50 — un signal chaque minute ; plus haut — seulement les forts (certaines minutes peuvent être sautées)",
+      "notifTitle": "Notifications utilisateurs",
+      "notifHint": "Messages pop-up dans l'espace client et dans la cloche.",
+      "notifMissed": "Résultats des signaux après inactivité",
+      "notifInactivity": "Après combien d'heures d'inactivité",
+      "notifDeposit": "Rappel de recharge du dépôt",
+      "notifDepositEvery": "Répéter le rappel au plus toutes les, h"
     },
     "logs": {
       "audit": "Audit",
@@ -840,7 +846,7 @@
     "network": "Pas de connexion au serveur.",
     "UNAUTHORIZED": "Connexion requise.",
     "REAUTH_REQUIRED": "Votre session Binodex a expiré. Reconnectez-vous.",
-    "INSUFFICIENT_TOKENS": "Jetons insuffisants.",
+    "INSUFFICIENT_TOKENS": "Jetons insuffisants. Rechargez votre dépôt — les jetons sont ajoutés automatiquement.",
     "TRADING_NOT_ENABLED": "L'accès trading Binodex n'est pas encore activé.",
     "ACCOUNT_CANNOT_TRADE": "Binodex a restreint le trading pour ce compte.",
     "NOT_CONNECTED": "Le compte Binodex n'est pas connecté.",
@@ -868,5 +874,17 @@
     "MAX_RISK": "Montant de risque maximal dépassé.",
     "INSUFFICIENT_TOKENS_ADMIN": "L'utilisateur n'a pas assez de jetons.",
     "DEVELOPER_ONLY": "Seule la session avec le mot de passe développeur peut faire cela."
+  },
+  "notify": {
+    "missedTitle": "Pendant votre absence",
+    "missedBody": "En {period}, le bot a donné {total} signaux : {wins} gagnants, {losses} perdants. Des positions de {amount} $ auraient donné {net}. Les résultats passés ne garantissent pas les profits futurs.",
+    "missedCta": "Ouvrir le trading",
+    "depositTitle": "Rechargez votre dépôt",
+    "depositBody": "Pour trader sur un compte réel, rechargez votre dépôt — les jetons sont ajoutés automatiquement. Vous avez {have} jetons sur les {need} nécessaires.",
+    "depositCta": "Recharger le dépôt",
+    "dismiss": "Fermer",
+    "enableBrowser": "Notifications du navigateur",
+    "hours": "{n} h",
+    "days": "{n} jours"
   }
 }

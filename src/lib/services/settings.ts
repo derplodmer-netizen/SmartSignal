@@ -12,6 +12,28 @@ export interface DemoFeedSettings {
 }
 
 /** Built-in automatic signal generator. */
+/** Engagement notifications (in-app pop-ups + bell). */
+export interface NotificationSettings {
+  /** "While you were away" summary of real AUTO signal results. */
+  missedEnabled: boolean;
+  /** Hours without activity before the summary is sent. */
+  inactivityHours: number;
+  /** "Top up your deposit — tokens are added automatically" when tokens are below the minimum. */
+  depositEnabled: boolean;
+  /** Minimum hours between two deposit reminders for the same user. */
+  depositReminderHours: number;
+}
+
+export function clampNotifications(input: Partial<NotificationSettings> | undefined): NotificationSettings {
+  const n = (v: unknown, d: number) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : d);
+  return {
+    missedEnabled: input?.missedEnabled !== false,
+    inactivityHours: Math.round(Math.min(720, Math.max(1, n(input?.inactivityHours, 24)))),
+    depositEnabled: input?.depositEnabled !== false,
+    depositReminderHours: Math.round(Math.min(720, Math.max(6, n(input?.depositReminderHours, 72)))),
+  };
+}
+
 export interface AutoSignalSettings {
   enabled: boolean;
   /** EVERY_MINUTE: one signal every minute (best pair by analysis); CROSS: only on EMA crosses. */
@@ -50,6 +72,7 @@ export interface PlatformSettings {
   tradingAccessActivated: boolean;
   demoFeed: DemoFeedSettings;
   autoSignals: AutoSignalSettings;
+  notifications: NotificationSettings;
 }
 
 export const DEMO_WIN_RATE_MIN = 0.35;
@@ -102,6 +125,7 @@ export async function getPlatformSettings(force = false): Promise<PlatformSettin
         : env.broker.tradingEnabledByEnv,
     demoFeed: clampDemoFeed(map.get("demoFeed") as Partial<DemoFeedSettings> | undefined),
     autoSignals: clampAutoSignals(map.get("autoSignals") as Partial<AutoSignalSettings> | undefined),
+    notifications: clampNotifications(map.get("notifications") as Partial<NotificationSettings> | undefined),
   };
   cached = { at: Date.now(), value };
   return value;

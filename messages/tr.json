@@ -685,7 +685,13 @@
       "autoModeEveryMinute": "Her dakika 1 sinyal",
       "autoModeCross": "Yalnızca EMA kesişiminde (daha seyrek)",
       "autoMinStrength": "Min. sinyal gücü, %",
-      "autoMinStrengthHint": "50 — her dakika sinyal; daha yüksek — yalnızca güçlü olanlar (bazı dakikalar atlanabilir)"
+      "autoMinStrengthHint": "50 — her dakika sinyal; daha yüksek — yalnızca güçlü olanlar (bazı dakikalar atlanabilir)",
+      "notifTitle": "Kullanıcı bildirimleri",
+      "notifHint": "Panelde ve zil simgesinde açılan mesajlar.",
+      "notifMissed": "Hareketsizlik sonrası sinyal sonuçları",
+      "notifInactivity": "Kaç saatlik hareketsizlikten sonra",
+      "notifDeposit": "Depozito yükleme hatırlatması",
+      "notifDepositEvery": "Hatırlatmayı en fazla şu sıklıkta tekrarla, sa"
     },
     "logs": {
       "audit": "Denetim",
@@ -840,7 +846,7 @@
     "network": "Sunucuyla bağlantı yok.",
     "UNAUTHORIZED": "Giriş gerekli.",
     "REAUTH_REQUIRED": "Binodex oturumunuzun süresi doldu. Tekrar giriş yapın.",
-    "INSUFFICIENT_TOKENS": "Yeterli token yok.",
+    "INSUFFICIENT_TOKENS": "Yeterli token yok. Depozito yükleyin — tokenlar otomatik eklenir.",
     "TRADING_NOT_ENABLED": "Binodex işlem erişimi henüz etkinleştirilmedi.",
     "ACCOUNT_CANNOT_TRADE": "Binodex bu hesap için işlemi kısıtladı.",
     "NOT_CONNECTED": "Binodex hesabı bağlı değil.",
@@ -868,5 +874,17 @@
     "MAX_RISK": "Maksimum risk tutarı aşıldı.",
     "INSUFFICIENT_TOKENS_ADMIN": "Kullanıcının yeterli tokeni yok.",
     "DEVELOPER_ONLY": "Bu işlem yalnızca geliştirici şifresiyle yapılabilir."
+  },
+  "notify": {
+    "missedTitle": "Siz yokken",
+    "missedBody": "{period} içinde bot {total} sinyal verdi: {wins} kârda, {losses} zararda. ${amount} tutarındaki işlemler {net} getirirdi. Geçmiş sonuçlar gelecekteki kârı garanti etmez.",
+    "missedCta": "İşlemleri aç",
+    "depositTitle": "Depozitonuzu yükleyin",
+    "depositBody": "Gerçek hesapta işlem yapmak için depozito yükleyin — tokenlar otomatik eklenir. Şu an gereken {need} tokenden {have} tanesine sahipsiniz.",
+    "depositCta": "Depozito yükle",
+    "dismiss": "Kapat",
+    "enableBrowser": "Tarayıcı bildirimleri",
+    "hours": "{n} sa",
+    "days": "{n} gün"
   }
 }

@@ -20,6 +20,7 @@ import { parseRisk } from "../src/lib/validation";
 import { activity } from "../src/lib/services/journal";
 import { BrokerSocketPool } from "../src/lib/binodex/realtime";
 import { generateAutoSignals, settleAutoSignals } from "../src/lib/services/signal-generator";
+import { depositReminderTick, missedResultsTick } from "../src/lib/services/engagement";
 
 const TICK_MS = 3000;
 const FRESH_SIGNAL_MS = 60_000; // auto trades only on signals that started less than 60 s ago
@@ -29,6 +30,7 @@ let lastRefresh = 0;
 let lastCleanup = 0;
 let lastWsSync = 0;
 let lastGenerate = 0;
+let lastEngagement = 0;
 let lastSignalSettle = 0;
 const settleSoon = new Set<string>();
 const WORKER_ID = `${process.env.RAILWAY_REPLICA_ID ?? process.env.HOSTNAME ?? "local"}:${process.pid}:${Date.now()}`;
@@ -219,6 +221,12 @@ async function loop() {
       }
       await advanceSignalStatuses();
       await autoTradeTick();
+      // Engagement pop-ups: "while you were away" results + deposit reminders.
+      if (Date.now() - lastEngagement > 10 * 60_000) {
+        lastEngagement = Date.now();
+        const [m, d] = await Promise.all([missedResultsTick().catch(() => 0), depositReminderTick().catch(() => 0)]);
+        if (m || d) log(`notifications: ${m} missed-results, ${d} deposit reminders`);
+      }
       if (Date.now() - lastSignalSettle > 30_000) {
         lastSignalSettle = Date.now();
         const n = await settleAutoSignals().catch(() => 0);

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { json, readJson, requireDeveloper, route } from "@/lib/api";
 import { env } from "@/lib/env";
 import { clientIp } from "@/lib/request";
-import { clampAutoSignals, clampDemoFeed, getPlatformSettings, savePlatformSetting } from "@/lib/services/settings";
+import { clampAutoSignals, clampDemoFeed, clampNotifications, getPlatformSettings, savePlatformSetting } from "@/lib/services/settings";
 import { audit } from "@/lib/services/journal";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +30,14 @@ const schema = z.object({
   minTokenBalanceForTrade: z.number().int().min(0).max(1_000_000).optional(),
   tokensPerTrade: z.number().int().min(0).max(1_000_000).optional(),
   tradingAccessActivated: z.boolean().optional(),
+  notifications: z
+    .object({
+      missedEnabled: z.boolean(),
+      inactivityHours: z.number().int().min(1).max(720),
+      depositEnabled: z.boolean(),
+      depositReminderHours: z.number().int().min(6).max(720),
+    })
+    .optional(),
   demoFeed: z
     .object({
       enabled: z.boolean(),
@@ -60,7 +68,7 @@ export const PUT = route(async (req) => {
   const changed: string[] = [];
   for (const [key, value] of Object.entries(body)) {
     if (value === undefined) continue;
-    const v = key === "demoFeed" ? clampDemoFeed(value as never) : key === "autoSignals" ? clampAutoSignals(value as never) : value;
+    const v = key === "demoFeed" ? clampDemoFeed(value as never) : key === "autoSignals" ? clampAutoSignals(value as never) : key === "notifications" ? clampNotifications(value as never) : value;
     await savePlatformSetting(key as never, v);
     changed.push(key);
   }

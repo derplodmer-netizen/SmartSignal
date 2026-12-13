@@ -23,6 +23,7 @@ import { useEffect, useRef, useState } from "react";
 import { Avatar, Logo } from "@/components/brand";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { DemoFeed } from "@/components/demo-feed";
+import { EngagementPopups } from "./engagement-popups";
 import { useI18n } from "@/lib/i18n/client";
 import { useFetch, useStream } from "@/lib/hooks";
 import { apiFetch, cn } from "@/lib/utils";
@@ -197,6 +198,7 @@ export function DashboardShell({ user, children }: { user: ShellUser; children: 
           <div className="border-b border-amber-400/20 bg-amber-400/[0.07] px-6 py-2 text-center text-xs font-medium text-amber-200">{t("common.demoModeBanner")}</div>
         )}
         <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:py-8">{children}</main>
+        <EngagementPopups unread={unread} />
       </div>
     </div>
   );

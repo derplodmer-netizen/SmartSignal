@@ -685,7 +685,13 @@
       "autoModeEveryMinute": "1 sinal por minuto",
       "autoModeCross": "Só em cruzamentos de EMA (mais raro)",
       "autoMinStrength": "Força mín. do sinal, %",
-      "autoMinStrengthHint": "50 — um sinal por minuto; acima — só sinais fortes (alguns minutos podem ser pulados)"
+      "autoMinStrengthHint": "50 — um sinal por minuto; acima — só sinais fortes (alguns minutos podem ser pulados)",
+      "notifTitle": "Notificações aos usuários",
+      "notifHint": "Mensagens pop-up no painel e no sino.",
+      "notifMissed": "Resultados dos sinais após inatividade",
+      "notifInactivity": "Após quantas horas de inatividade",
+      "notifDeposit": "Lembrete de depósito",
+      "notifDepositEvery": "Repetir o lembrete no máximo a cada, h"
     },
     "logs": {
       "audit": "Auditoria",
@@ -840,7 +846,7 @@
     "network": "Sem conexão com o servidor.",
     "UNAUTHORIZED": "É necessário entrar.",
     "REAUTH_REQUIRED": "Sua sessão Binodex expirou. Entre novamente.",
-    "INSUFFICIENT_TOKENS": "Tokens insuficientes.",
+    "INSUFFICIENT_TOKENS": "Tokens insuficientes. Faça um depósito — os tokens são adicionados automaticamente.",
     "TRADING_NOT_ENABLED": "O acesso de negociação Binodex ainda não foi ativado.",
     "ACCOUNT_CANNOT_TRADE": "A Binodex restringiu a negociação para esta conta.",
     "NOT_CONNECTED": "A conta Binodex não está conectada.",
@@ -868,5 +874,17 @@
     "MAX_RISK": "Valor máximo de risco excedido.",
     "INSUFFICIENT_TOKENS_ADMIN": "O usuário não tem tokens suficientes.",
     "DEVELOPER_ONLY": "Somente a sessão com a senha do desenvolvedor pode fazer isso."
+  },
+  "notify": {
+    "missedTitle": "Enquanto você esteve fora",
+    "missedBody": "Em {period} o bot deu {total} sinais: {wins} com lucro, {losses} com perda. Operações de ${amount} teriam dado {net}. Resultados passados não garantem lucro futuro.",
+    "missedCta": "Abrir trading",
+    "depositTitle": "Recarregue seu depósito",
+    "depositBody": "Para operar em conta real, faça um depósito — os tokens são adicionados automaticamente. Agora você tem {have} dos {need} tokens necessários.",
+    "depositCta": "Depositar",
+    "dismiss": "Fechar",
+    "enableBrowser": "Notificações do navegador",
+    "hours": "{n} h",
+    "days": "{n} dias"
   }
 }

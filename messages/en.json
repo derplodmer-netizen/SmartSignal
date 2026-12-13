@@ -685,7 +685,13 @@
       "autoModeEveryMinute": "1 signal every minute",
       "autoModeCross": "Only on EMA crosses (rarer)",
       "autoMinStrength": "Min. signal strength, %",
-      "autoMinStrengthHint": "50 — a signal every minute; higher — only strong ones (some minutes may be skipped)"
+      "autoMinStrengthHint": "50 — a signal every minute; higher — only strong ones (some minutes may be skipped)",
+      "notifTitle": "User notifications",
+      "notifHint": "Pop-up messages in the dashboard and in the bell.",
+      "notifMissed": "Signal results after inactivity",
+      "notifInactivity": "After how many hours of inactivity",
+      "notifDeposit": "Deposit top-up reminder",
+      "notifDepositEvery": "Repeat the reminder at most every, h"
     },
     "logs": {
       "audit": "Audit",
@@ -840,7 +846,7 @@
     "network": "No connection to the server.",
     "UNAUTHORIZED": "Sign-in required.",
     "REAUTH_REQUIRED": "Your Binodex session expired. Please sign in again.",
-    "INSUFFICIENT_TOKENS": "Not enough tokens.",
+    "INSUFFICIENT_TOKENS": "Not enough tokens. Top up your deposit — tokens are added automatically.",
     "TRADING_NOT_ENABLED": "Binodex trading access is not activated yet.",
     "ACCOUNT_CANNOT_TRADE": "Binodex restricted trading for this account.",
     "NOT_CONNECTED": "Binodex account is not connected.",
@@ -868,5 +874,17 @@
     "MAX_RISK": "Maximum risk amount exceeded.",
     "INSUFFICIENT_TOKENS_ADMIN": "The user does not have enough tokens.",
     "DEVELOPER_ONLY": "Only the developer password session can do this."
+  },
+  "notify": {
+    "missedTitle": "While you were away",
+    "missedBody": "In {period} the bot gave {total} signals: {wins} in profit, {losses} in loss. Trades of ${amount} would have made {net}. Past results do not guarantee future profit.",
+    "missedCta": "Open trading",
+    "depositTitle": "Top up your deposit",
+    "depositBody": "To trade on a real account, top up your deposit — tokens are added automatically. You now have {have} of the {need} tokens needed.",
+    "depositCta": "Top up deposit",
+    "dismiss": "Close",
+    "enableBrowser": "Browser notifications",
+    "hours": "{n} h",
+    "days": "{n} days"
   }
 }

@@ -13,6 +13,7 @@ interface SettingsRes {
   settings: {
     tokensPerUsd: number | null; minDepositUsd: number | null; minTokenBalanceForTrade: number; tokensPerTrade: number; tradingAccessActivated: boolean;
     demoFeed: { enabled: boolean; intervalSec: number; winRate: number; payoutPct: number; pairs: string[] };
+    notifications: { missedEnabled: boolean; inactivityHours: number; depositEnabled: boolean; depositReminderHours: number };
     autoSignals: { enabled: boolean; mode: "EVERY_MINUTE" | "CROSS"; minStrength: number; pairs: string[]; maxPairs: number; expirySec: number; cooldownMin: number; maxPerHour: number; audience: "ALL" | "ACTIVE_ONLY" };
   };
   integration: { brokerConfigured: boolean; partnerApiConfigured: boolean; refCodeConfigured: boolean; demoMode: boolean; wsUrl: string; apiUrl: string };
@@ -26,6 +27,7 @@ export default function DevSettings() {
   const [f, setF] = useState<Record<string, string>>({});
   const [feed, setFeed] = useState<SettingsRes["settings"]["demoFeed"] | null>(null);
   const [auto, setAuto] = useState<SettingsRes["settings"]["autoSignals"] | null>(null);
+  const [notif, setNotif] = useState<SettingsRes["settings"]["notifications"] | null>(null);
   const [trading, setTrading] = useState(false);
   const [video, setVideo] = useState({ lessonKey: LESSON_KEYS[0] as string, title: "", youtubeUrl: "" });
   const [busy, setBusy] = useState(false);
@@ -41,15 +43,16 @@ export default function DevSettings() {
     });
     setFeed(s.demoFeed);
     setAuto(s.autoSignals);
+    setNotif(s.notifications);
     setTrading(s.tradingAccessActivated);
   }, [res.data]);
 
-  if (!res.data || !feed || !auto) return <Skeleton className="h-96" />;
+  if (!res.data || !feed || !auto || !notif) return <Skeleton className="h-96" />;
   const s = (k: string) => t(`dev.settings.${k}`);
   const numOrNull = (v: string) => (v.trim() === "" ? null : Number(v));
 
   async function save() {
-    if (!feed || !auto) return;
+    if (!feed || !auto || !notif) return;
     setBusy(true);
     const r = await apiFetch("/api/developer/settings", {
       method: "PUT",
@@ -60,6 +63,7 @@ export default function DevSettings() {
         tokensPerTrade: Math.round(Number(f.tokensPerTrade) || 0),
         tradingAccessActivated: trading,
         autoSignals: auto,
+        notifications: notif,
         demoFeed: { ...feed, winRate: Math.min(0.80, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
       },
     });
@@ -155,6 +159,25 @@ export default function DevSettings() {
             </div>
             <Field label={s("autoPairs")} hint={s("autoPairsHint")}>
               <Input value={auto.pairs.join(", ")} onChange={(e) => setAuto({ ...auto, pairs: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} placeholder="EUR/USD-OTC, BTC-OTC" />
+            </Field>
+          </div>
+        </Card>
+        <Card>
+          <CardHeader title={s("notifTitle")} subtitle={s("notifHint")} />
+          <div className="space-y-4 p-5">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-sm">{s("notifMissed")}</span>
+              <Switch checked={notif.missedEnabled} onChange={(v) => setNotif({ ...notif, missedEnabled: v })} label={s("notifMissed")} />
+            </div>
+            <Field label={s("notifInactivity")}>
+              <Input type="number" min={1} max={720} value={notif.inactivityHours} onChange={(e) => setNotif({ ...notif, inactivityHours: Number(e.target.value) })} />
+            </Field>
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-sm">{s("notifDeposit")}</span>
+              <Switch checked={notif.depositEnabled} onChange={(v) => setNotif({ ...notif, depositEnabled: v })} label={s("notifDeposit")} />
+            </div>
+            <Field label={s("notifDepositEvery")}>
+              <Input type="number" min={6} max={720} value={notif.depositReminderHours} onChange={(e) => setNotif({ ...notif, depositReminderHours: Number(e.target.value) })} />
             </Field>
           </div>
         </Card>

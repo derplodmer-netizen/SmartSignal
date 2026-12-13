@@ -685,7 +685,13 @@
       "autoModeEveryMinute": "1 señal cada minuto",
       "autoModeCross": "Solo en cruces de EMA (menos frecuente)",
       "autoMinStrength": "Fuerza mín. de la señal, %",
-      "autoMinStrengthHint": "50 — una señal cada minuto; más alto — solo las fuertes (algunos minutos pueden omitirse)"
+      "autoMinStrengthHint": "50 — una señal cada minuto; más alto — solo las fuertes (algunos minutos pueden omitirse)",
+      "notifTitle": "Notificaciones a usuarios",
+      "notifHint": "Mensajes emergentes en el panel y en la campana.",
+      "notifMissed": "Resultados de señales tras inactividad",
+      "notifInactivity": "Tras cuántas horas de inactividad",
+      "notifDeposit": "Recordatorio de depósito",
+      "notifDepositEvery": "Repetir el recordatorio como máximo cada, h"
     },
     "logs": {
       "audit": "Auditoría",
@@ -840,7 +846,7 @@
     "network": "Sin conexión con el servidor.",
     "UNAUTHORIZED": "Es necesario iniciar sesión.",
     "REAUTH_REQUIRED": "Tu sesión de Binodex ha caducado. Vuelve a entrar.",
-    "INSUFFICIENT_TOKENS": "Tokens insuficientes.",
+    "INSUFFICIENT_TOKENS": "Tokens insuficientes. Recarga tu depósito — los tokens se añaden automáticamente.",
     "TRADING_NOT_ENABLED": "El acceso de trading de Binodex aún no está activado.",
     "ACCOUNT_CANNOT_TRADE": "Binodex restringió el trading para esta cuenta.",
     "NOT_CONNECTED": "La cuenta Binodex no está conectada.",
@@ -868,5 +874,17 @@
     "MAX_RISK": "Se superó el importe máximo de riesgo.",
     "INSUFFICIENT_TOKENS_ADMIN": "El usuario no tiene tokens suficientes.",
     "DEVELOPER_ONLY": "Solo la sesión con la contraseña de desarrollador puede hacer esto."
+  },
+  "notify": {
+    "missedTitle": "Mientras no estabas",
+    "missedBody": "En {period} el bot dio {total} señales: {wins} en ganancia, {losses} en pérdida. Operaciones de ${amount} habrían dado {net}. Los resultados pasados no garantizan beneficios futuros.",
+    "missedCta": "Abrir trading",
+    "depositTitle": "Recarga tu depósito",
+    "depositBody": "Para operar en una cuenta real, recarga tu depósito — los tokens se añaden automáticamente. Ahora tienes {have} de los {need} tokens necesarios.",
+    "depositCta": "Recargar depósito",
+    "dismiss": "Cerrar",
+    "enableBrowser": "Notificaciones del navegador",
+    "hours": "{n} h",
+    "days": "{n} días"
   }
 }
