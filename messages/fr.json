@@ -879,7 +879,7 @@
   },
   "notify": {
     "missedTitle": "Pendant votre absence",
-    "missedBody": "En {period}, le bot a donné {total} signaux : {wins} gagnants, {losses} perdants. Des positions de {amount} $ auraient donné {net}. Les résultats passés ne garantissent pas les profits futurs.",
+    "missedBody": "En {period}, le bot a donné {total} signaux : {wins} gagnants, {losses} perdants. Des positions de {amount} $ auraient donné {net}.",
     "missedCta": "Ouvrir le trading",
     "depositTitle": "Rechargez votre dépôt",
     "depositBody": "Pour trader sur un compte réel, rechargez votre dépôt — les jetons sont ajoutés automatiquement. Vous avez {have} jetons sur les {need} nécessaires.",
