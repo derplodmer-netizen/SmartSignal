@@ -98,12 +98,12 @@ export function EngagementPopups({ unread }: { unread: number }) {
                     <Link
                       href={deposit ? "/dashboard/deposit" : "/dashboard/trading"}
                       onClick={() => dismiss(it.id)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${deposit ? "bg-amber-400 text-ink-950 hover:bg-amber-300" : "bg-signal text-white hover:bg-signal/90"}`}
+                      className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold ${deposit ? "bg-amber-400 text-ink-950 hover:bg-amber-300" : "bg-signal text-white hover:bg-signal/90"}`}
                     >
                       {deposit ? t("notify.depositCta") : t("notify.missedCta")}
                     </Link>
                     {perm === "default" && (
-                      <button onClick={enableBrowser} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-muted hover:bg-white/5 hover:text-white">
+                      <button onClick={enableBrowser} className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs text-muted hover:bg-white/5 hover:text-white">
                         <BellRing className="h-3.5 w-3.5" /> {t("notify.enableBrowser")}
                       </button>
                     )}
