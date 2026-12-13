@@ -879,7 +879,7 @@
   },
   "notify": {
     "missedTitle": "Mientras no estabas",
-    "missedBody": "En {period} el bot dio {total} señales: {wins} en ganancia, {losses} en pérdida. Operaciones de ${amount} habrían dado {net}. Los resultados pasados no garantizan beneficios futuros.",
+    "missedBody": "En {period} el bot dio {total} señales: {wins} en ganancia, {losses} en pérdida. Operaciones de ${amount} habrían dado {net}.",
     "missedCta": "Abrir trading",
     "depositTitle": "Recarga tu depósito",
     "depositBody": "Para operar en una cuenta real, recarga tu depósito — los tokens se añaden automáticamente. Ahora tienes {have} de los {need} tokens necesarios.",
