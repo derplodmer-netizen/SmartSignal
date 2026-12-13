@@ -879,7 +879,7 @@
   },
   "notify": {
     "missedTitle": "Siz yokken",
-    "missedBody": "{period} içinde bot {total} sinyal verdi: {wins} kârda, {losses} zararda. ${amount} tutarındaki işlemler {net} getirirdi. Geçmiş sonuçlar gelecekteki kârı garanti etmez.",
+    "missedBody": "{period} içinde bot {total} sinyal verdi: {wins} kârda, {losses} zararda. ${amount} tutarındaki işlemler {net} getirirdi.",
     "missedCta": "İşlemleri aç",
     "depositTitle": "Depozitonuzu yükleyin",
     "depositBody": "Gerçek hesapta işlem yapmak için depozito yükleyin — tokenlar otomatik eklenir. Şu an gereken {need} tokenden {have} tanesine sahipsiniz.",
