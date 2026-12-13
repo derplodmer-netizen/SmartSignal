@@ -18,6 +18,9 @@ export interface NotificationSettings {
   missedEnabled: boolean;
   /** Hours without activity before the summary is sent. */
   inactivityHours: number;
+  /** Trade amount ($) used in the summary: a random multiple of $50 between min and max. */
+  missedAmountMin: number;
+  missedAmountMax: number;
   /** "Top up your deposit — tokens are added automatically" when tokens are below the minimum. */
   depositEnabled: boolean;
   /** Minimum hours between two deposit reminders for the same user. */
@@ -29,6 +32,11 @@ export function clampNotifications(input: Partial<NotificationSettings> | undefi
   return {
     missedEnabled: input?.missedEnabled !== false,
     inactivityHours: Math.round(Math.min(720, Math.max(1, n(input?.inactivityHours, 24)))),
+    ...(() => {
+      const a = Math.round(Math.min(100_000, Math.max(1, n(input?.missedAmountMin, 100))));
+      const b = Math.round(Math.min(100_000, Math.max(1, n(input?.missedAmountMax, 400))));
+      return { missedAmountMin: Math.min(a, b), missedAmountMax: Math.max(a, b) };
+    })(),
     depositEnabled: input?.depositEnabled !== false,
     depositReminderHours: Math.round(Math.min(720, Math.max(6, n(input?.depositReminderHours, 72)))),
   };

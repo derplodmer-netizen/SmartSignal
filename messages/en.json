@@ -691,7 +691,9 @@
       "notifMissed": "Signal results after inactivity",
       "notifInactivity": "After how many hours of inactivity",
       "notifDeposit": "Deposit top-up reminder",
-      "notifDepositEvery": "Repeat the reminder at most every, h"
+      "notifDepositEvery": "Repeat the reminder at most every, h",
+      "notifAmountMin": "Trade amount in the summary from, $",
+      "notifAmountMax": "to, $"
     },
     "logs": {
       "audit": "Audit",

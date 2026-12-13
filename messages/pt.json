@@ -691,7 +691,9 @@
       "notifMissed": "Resultados dos sinais após inatividade",
       "notifInactivity": "Após quantas horas de inatividade",
       "notifDeposit": "Lembrete de depósito",
-      "notifDepositEvery": "Repetir o lembrete no máximo a cada, h"
+      "notifDepositEvery": "Repetir o lembrete no máximo a cada, h",
+      "notifAmountMin": "Valor da operação no resumo de, $",
+      "notifAmountMax": "até, $"
     },
     "logs": {
       "audit": "Auditoria",

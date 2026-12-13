@@ -691,7 +691,9 @@
       "notifMissed": "Résultats des signaux après inactivité",
       "notifInactivity": "Après combien d'heures d'inactivité",
       "notifDeposit": "Rappel de recharge du dépôt",
-      "notifDepositEvery": "Répéter le rappel au plus toutes les, h"
+      "notifDepositEvery": "Répéter le rappel au plus toutes les, h",
+      "notifAmountMin": "Montant de la position dans le résumé de, $",
+      "notifAmountMax": "à, $"
     },
     "logs": {
       "audit": "Audit",

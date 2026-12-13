@@ -691,7 +691,9 @@
       "notifMissed": "Hareketsizlik sonrası sinyal sonuçları",
       "notifInactivity": "Kaç saatlik hareketsizlikten sonra",
       "notifDeposit": "Depozito yükleme hatırlatması",
-      "notifDepositEvery": "Hatırlatmayı en fazla şu sıklıkta tekrarla, sa"
+      "notifDepositEvery": "Hatırlatmayı en fazla şu sıklıkta tekrarla, sa",
+      "notifAmountMin": "Özetteki işlem tutarı en az, $",
+      "notifAmountMax": "en fazla, $"
     },
     "logs": {
       "audit": "Denetim",

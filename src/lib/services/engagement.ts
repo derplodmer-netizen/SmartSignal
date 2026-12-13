@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/db";
 import { getAllBinaryPairs } from "@/lib/binodex/market";
 import { DICTIONARIES, isLocale, translate, type Locale } from "@/lib/i18n/config";
-import { parseRisk } from "@/lib/validation";
 import { getPlatformSettings } from "./settings";
 
 /**
@@ -57,7 +56,10 @@ export async function missedResultsTick(now = Date.now()): Promise<number> {
       select: { pair: true, result: true },
     });
     if (!signals.length) continue;
-    const amount = parseRisk(u.settings?.riskSettings).amount || 1;
+    // Example trade size from the admin settings: a random multiple of $50 in [min, max].
+    const lo = cfg.missedAmountMin, hi = cfg.missedAmountMax;
+    const steps = Math.floor((hi - lo) / 50);
+    const amount = steps > 0 ? lo + 50 * Math.floor(Math.random() * (steps + 1)) : lo;
     let wins = 0, losses = 0, net = 0;
     for (const s of signals) {
       if (s.result === "WIN") {

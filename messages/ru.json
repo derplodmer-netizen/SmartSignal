@@ -691,7 +691,9 @@
       "notifMissed": "Итоги сигналов после неактивности",
       "notifInactivity": "Через сколько часов неактивности",
       "notifDeposit": "Напоминание о пополнении депозита",
-      "notifDepositEvery": "Повторять напоминание не чаще, ч"
+      "notifDepositEvery": "Повторять напоминание не чаще, ч",
+      "notifAmountMin": "Сумма сделки в расчёте от, $",
+      "notifAmountMax": "до, $"
     },
     "logs": {
       "audit": "Аудит",

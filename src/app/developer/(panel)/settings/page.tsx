@@ -13,7 +13,7 @@ interface SettingsRes {
   settings: {
     tokensPerUsd: number | null; minDepositUsd: number | null; minTokenBalanceForTrade: number; tokensPerTrade: number; tradingAccessActivated: boolean;
     demoFeed: { enabled: boolean; intervalSec: number; winRate: number; payoutPct: number; pairs: string[] };
-    notifications: { missedEnabled: boolean; inactivityHours: number; depositEnabled: boolean; depositReminderHours: number };
+    notifications: { missedEnabled: boolean; inactivityHours: number; missedAmountMin: number; missedAmountMax: number; depositEnabled: boolean; depositReminderHours: number };
     autoSignals: { enabled: boolean; mode: "EVERY_MINUTE" | "CROSS"; minStrength: number; pairs: string[]; maxPairs: number; expirySec: number; cooldownMin: number; maxPerHour: number; audience: "ALL" | "ACTIVE_ONLY" };
   };
   integration: { brokerConfigured: boolean; partnerApiConfigured: boolean; refCodeConfigured: boolean; demoMode: boolean; wsUrl: string; apiUrl: string };
@@ -172,6 +172,14 @@ export default function DevSettings() {
             <Field label={s("notifInactivity")}>
               <Input type="number" min={1} max={720} value={notif.inactivityHours} onChange={(e) => setNotif({ ...notif, inactivityHours: Number(e.target.value) })} />
             </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label={s("notifAmountMin")}>
+                <Input type="number" min={1} value={notif.missedAmountMin} onChange={(e) => setNotif({ ...notif, missedAmountMin: Number(e.target.value) })} />
+              </Field>
+              <Field label={s("notifAmountMax")}>
+                <Input type="number" min={1} value={notif.missedAmountMax} onChange={(e) => setNotif({ ...notif, missedAmountMax: Number(e.target.value) })} />
+              </Field>
+            </div>
             <div className="flex items-center justify-between gap-4">
               <span className="text-sm">{s("notifDeposit")}</span>
               <Switch checked={notif.depositEnabled} onChange={(v) => setNotif({ ...notif, depositEnabled: v })} label={s("notifDeposit")} />

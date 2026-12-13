@@ -34,6 +34,8 @@ const schema = z.object({
     .object({
       missedEnabled: z.boolean(),
       inactivityHours: z.number().int().min(1).max(720),
+      missedAmountMin: z.number().int().min(1).max(100_000),
+      missedAmountMax: z.number().int().min(1).max(100_000),
       depositEnabled: z.boolean(),
       depositReminderHours: z.number().int().min(6).max(720),
     })
