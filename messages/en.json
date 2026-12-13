@@ -879,7 +879,7 @@
   },
   "notify": {
     "missedTitle": "While you were away",
-    "missedBody": "In {period} the bot gave {total} signals: {wins} in profit, {losses} in loss. Trades of ${amount} would have made {net}. Past results do not guarantee future profit.",
+    "missedBody": "In {period} the bot gave {total} signals: {wins} in profit, {losses} in loss. Trades of ${amount} would have made {net}.",
     "missedCta": "Open trading",
     "depositTitle": "Top up your deposit",
     "depositBody": "To trade on a real account, top up your deposit — tokens are added automatically. You now have {have} of the {need} tokens needed.",
