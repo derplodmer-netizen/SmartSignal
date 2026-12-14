@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, Hand, Play, Square } from "lucide-react";
+import { Bot, Hand, Lock, Play, Square } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -23,6 +23,7 @@ export function TradingPanel({ canTrade }: { canTrade: boolean }) {
   const toast = useToast();
   const search = useSearchParams();
   const settings = useFetch<Settings>("/api/settings");
+  const me = useFetch<{ demoLocked?: boolean }>("/api/me");
   const pairsRes = useFetch<{ pairs: PairInfo[] }>("/api/market/pairs");
   const pairs = useMemo(() => pairsRes.data?.pairs ?? [], [pairsRes.data]);
   const [confirmReal, setConfirmReal] = useState(false);
@@ -50,6 +51,9 @@ export function TradingPanel({ canTrade }: { canTrade: boolean }) {
 
   if (!settings.data) return <Skeleton className="h-96" />;
   const s = settings.data;
+  // DEMO trading opens only after the first deposit.
+  const demoLocked = s.accountType === "DEMO" && Boolean(me.data?.demoLocked);
+  const tradeAllowed = canTrade && !demoLocked;
 
   return (
     <div className="space-y-6">
@@ -74,15 +78,30 @@ export function TradingPanel({ canTrade }: { canTrade: boolean }) {
           <div>
             <div className="mb-2 text-xs font-medium text-muted">{t("dash.trading.account")}</div>
             <div className="inline-flex rounded-2xl border border-white/10 bg-ink-900 p-1">
-              <button onClick={() => s.accountType !== "DEMO" && save({ accountType: "DEMO" })} className={cn("rounded-xl px-4 py-2 text-sm font-semibold", s.accountType === "DEMO" ? "bg-amber-400 text-ink-950" : "text-muted hover:text-white")}>{t("dash.trading.demo")}</button>
+              <button onClick={() => s.accountType !== "DEMO" && save({ accountType: "DEMO" })} className={cn("flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold", s.accountType === "DEMO" ? "bg-amber-400 text-ink-950" : "text-muted hover:text-white")}>{me.data?.demoLocked && <Lock className="h-3.5 w-3.5" />}{t("dash.trading.demo")}</button>
               <button onClick={() => s.accountType !== "REAL" && setConfirmReal(true)} className={cn("rounded-xl px-4 py-2 text-sm font-semibold", s.accountType === "REAL" ? "bg-loss text-white" : "text-muted hover:text-white")}>{t("dash.trading.real")}</button>
             </div>
           </div>
         </div>
       </Card>
 
+      {demoLocked && (
+        <Card className="flex flex-col gap-4 border-amber-400/30 bg-amber-400/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-400/15 text-amber-300"><Lock className="h-5 w-5" /></span>
+            <div>
+              <div className="font-semibold text-white">{t("dash.trading.demoLocked.title")}</div>
+              <p className="mt-1 text-sm text-white/75">{t("dash.trading.demoLocked.text")}</p>
+            </div>
+          </div>
+          <Link href="/dashboard/deposit" className="shrink-0">
+            <Button className="bg-amber-400 text-ink-950 hover:bg-amber-300">{t("dash.trading.demoLocked.cta")}</Button>
+          </Link>
+        </Card>
+      )}
+
       {s.tradingMode === "AUTO" ? (
-        <AutoTrading settings={s} pairs={pairs} canTrade={canTrade} onSave={save} reload={settings.reload} />
+        <AutoTrading settings={s} pairs={pairs} canTrade={tradeAllowed} onSave={save} reload={settings.reload} />
       ) : (
         <>
           <Card className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -92,7 +111,7 @@ export function TradingPanel({ canTrade }: { canTrade: boolean }) {
             </div>
             <Link href="/dashboard/signals"><Button variant="outline">{t("dash.trading.signal.go")}</Button></Link>
           </Card>
-          <ManualTerminal pairs={pairs} canTrade={canTrade} accountType={s.accountType} defaultAmount={s.riskSettings.amount} preset={preset} onTraded={() => setRefreshKey((k) => k + 1)} />
+          <ManualTerminal pairs={pairs} canTrade={tradeAllowed} accountType={s.accountType} defaultAmount={s.riskSettings.amount} preset={preset} onTraded={() => setRefreshKey((k) => k + 1)} />
         </>
       )}
 

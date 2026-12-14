@@ -99,7 +99,8 @@ export function BinodexBalanceCard() {
     if (res.data.ok) {
       toast("success", t("dash.overview.demoTopupDone"));
       reload();
-    } else if (res.data.code === "DEMO_TOPUP_COOLDOWN") toast("info", t("dash.overview.demoTopupCooldown", { n: Math.ceil((res.data.retryAfter ?? 600) / 60) }));
+    } else if (res.data.code === "DEMO_LOCKED") toast("info", t("errors.DEMO_LOCKED"));
+    else if (res.data.code === "DEMO_TOPUP_COOLDOWN") toast("info", t("dash.overview.demoTopupCooldown", { n: Math.ceil((res.data.retryAfter ?? 600) / 60) }));
     else toast("info", t("dash.overview.demoTopupLimit"));
   }
 

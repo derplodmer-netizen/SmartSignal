@@ -78,6 +78,8 @@ export interface PlatformSettings {
   minTokenBalanceForTrade: number;
   tokensPerTrade: number;
   tradingAccessActivated: boolean;
+  /** DEMO trading (and demo refill) opens only after the user's first completed deposit. */
+  demoRequiresDeposit: boolean;
   demoFeed: DemoFeedSettings;
   autoSignals: AutoSignalSettings;
   notifications: NotificationSettings;
@@ -131,6 +133,7 @@ export async function getPlatformSettings(force = false): Promise<PlatformSettin
       typeof map.get("tradingAccessActivated") === "boolean"
         ? (map.get("tradingAccessActivated") as boolean)
         : env.broker.tradingEnabledByEnv,
+    demoRequiresDeposit: map.get("demoRequiresDeposit") !== false,
     demoFeed: clampDemoFeed(map.get("demoFeed") as Partial<DemoFeedSettings> | undefined),
     autoSignals: clampAutoSignals(map.get("autoSignals") as Partial<AutoSignalSettings> | undefined),
     notifications: clampNotifications(map.get("notifications") as Partial<NotificationSettings> | undefined),

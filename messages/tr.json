@@ -370,6 +370,11 @@
         "lastSignal": "Son sinyal: {pair} {dir}, {at}",
         "noSignals": "Henüz sinyal yok.",
         "lastTrade": "Son otomatik işlem: {status}, {at}"
+      },
+      "demoLocked": {
+        "title": "Demo işlemler depozitodan sonra açılır",
+        "text": "Depozito yükleyin — tokenlar otomatik eklenir ve demo hesap kullanılabilir olur. Gerçek hesabı şimdi de seçebilirsiniz.",
+        "cta": "Depozito yükle"
       }
     },
     "signals": {
@@ -693,7 +698,9 @@
       "notifDeposit": "Depozito yükleme hatırlatması",
       "notifDepositEvery": "Hatırlatmayı en fazla şu sıklıkta tekrarla, sa",
       "notifAmountMin": "Özetteki işlem tutarı en az, $",
-      "notifAmountMax": "en fazla, $"
+      "notifAmountMax": "en fazla, $",
+      "demoRequiresDeposit": "Demo işlem yalnızca depozitodan sonra",
+      "demoRequiresDepositHint": "Kullanıcı depozito yapana kadar demo işlemler ve demo yükleme kullanılamaz. Trader-blogger'lar sınırlı değildir."
     },
     "logs": {
       "audit": "Denetim",
@@ -875,7 +882,8 @@
     "DAILY_LOSS_LIMIT": "Günlük kayıp limitine ulaşıldı.",
     "MAX_RISK": "Maksimum risk tutarı aşıldı.",
     "INSUFFICIENT_TOKENS_ADMIN": "Kullanıcının yeterli tokeni yok.",
-    "DEVELOPER_ONLY": "Bu işlem yalnızca geliştirici şifresiyle yapılabilir."
+    "DEVELOPER_ONLY": "Bu işlem yalnızca geliştirici şifresiyle yapılabilir.",
+    "DEMO_LOCKED": "Demo işlemler ilk depozitodan sonra açılır."
   },
   "notify": {
     "missedTitle": "Siz yokken",

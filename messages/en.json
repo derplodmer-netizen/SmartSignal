@@ -370,6 +370,11 @@
         "lastSignal": "Last signal: {pair} {dir}, {at}",
         "noSignals": "No signals yet.",
         "lastTrade": "Last auto trade: {status}, {at}"
+      },
+      "demoLocked": {
+        "title": "Demo trading opens after a deposit",
+        "text": "Top up your deposit — tokens are added automatically and the demo account becomes available. You can already choose the real account.",
+        "cta": "Top up deposit"
       }
     },
     "signals": {
@@ -693,7 +698,9 @@
       "notifDeposit": "Deposit top-up reminder",
       "notifDepositEvery": "Repeat the reminder at most every, h",
       "notifAmountMin": "Trade amount in the summary from, $",
-      "notifAmountMax": "to, $"
+      "notifAmountMax": "to, $",
+      "demoRequiresDeposit": "Demo trading only after a deposit",
+      "demoRequiresDepositHint": "Until the user has made a deposit, demo trades and demo refills are unavailable. Trader-bloggers are not limited."
     },
     "logs": {
       "audit": "Audit",
@@ -875,7 +882,8 @@
     "DAILY_LOSS_LIMIT": "Daily loss limit reached.",
     "MAX_RISK": "Maximum risk amount exceeded.",
     "INSUFFICIENT_TOKENS_ADMIN": "The user does not have enough tokens.",
-    "DEVELOPER_ONLY": "Only the developer password session can do this."
+    "DEVELOPER_ONLY": "Only the developer password session can do this.",
+    "DEMO_LOCKED": "Demo trading opens after your first deposit."
   },
   "notify": {
     "missedTitle": "While you were away",

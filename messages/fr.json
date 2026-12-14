@@ -370,6 +370,11 @@
         "lastSignal": "Dernier signal : {pair} {dir}, {at}",
         "noSignals": "Pas encore de signal.",
         "lastTrade": "Dernière position auto : {status}, {at}"
+      },
+      "demoLocked": {
+        "title": "Le trading démo s'ouvre après un dépôt",
+        "text": "Rechargez votre dépôt — les jetons sont ajoutés automatiquement et le compte démo devient disponible. Vous pouvez déjà choisir le compte réel.",
+        "cta": "Recharger le dépôt"
       }
     },
     "signals": {
@@ -693,7 +698,9 @@
       "notifDeposit": "Rappel de recharge du dépôt",
       "notifDepositEvery": "Répéter le rappel au plus toutes les, h",
       "notifAmountMin": "Montant de la position dans le résumé de, $",
-      "notifAmountMax": "à, $"
+      "notifAmountMax": "à, $",
+      "demoRequiresDeposit": "Trading démo seulement après un dépôt",
+      "demoRequiresDepositHint": "Tant que l'utilisateur n'a pas fait de dépôt, les positions et recharges démo sont indisponibles. Les trader-bloggers ne sont pas limités."
     },
     "logs": {
       "audit": "Audit",
@@ -875,7 +882,8 @@
     "DAILY_LOSS_LIMIT": "Limite de pertes journalière atteinte.",
     "MAX_RISK": "Montant de risque maximal dépassé.",
     "INSUFFICIENT_TOKENS_ADMIN": "L'utilisateur n'a pas assez de jetons.",
-    "DEVELOPER_ONLY": "Seule la session avec le mot de passe développeur peut faire cela."
+    "DEVELOPER_ONLY": "Seule la session avec le mot de passe développeur peut faire cela.",
+    "DEMO_LOCKED": "Le trading démo s'ouvre après votre premier dépôt."
   },
   "notify": {
     "missedTitle": "Pendant votre absence",

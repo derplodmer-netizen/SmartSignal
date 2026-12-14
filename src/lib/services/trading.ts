@@ -1,3 +1,4 @@
+import { isDemoLocked } from "./payments";
 import { Prisma, type CommandSource, type TradeMode } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
@@ -46,6 +47,10 @@ export interface PreflightContext {
   signalsAllowed: boolean;
   allowManagedTrading: boolean;
   tokenBalance: number;
+  /** The trade goes to the DEMO account. */
+  isDemo?: boolean;
+  /** DEMO trading is locked until the first deposit. */
+  demoLocked?: boolean;
 }
 
 /** Pure preflight checks (unit-tested). Returns null when the trade may proceed. */
@@ -64,6 +69,7 @@ export function preflight(
   if (source === "SIGNAL" && !ctx.signalsAllowed) return { code: "SIGNALS_DENIED", message: "Signals are not allowed for this user" };
   if (source === "MANAGED" && !ctx.allowManagedTrading)
     return { code: "NO_CONSENT", message: "User has not allowed managed trading" };
+  if (ctx.isDemo && ctx.demoLocked) return { code: "DEMO_LOCKED", message: "Demo trading opens after the first deposit" };
   const needed = Math.max(settings.minTokenBalanceForTrade, settings.tokensPerTrade);
   if (ctx.tokenBalance < needed) return { code: "INSUFFICIENT_TOKENS", message: `At least ${needed} tokens required` };
   return null;
@@ -148,6 +154,8 @@ export async function executeTrade(
   });
   if (!user || !user.settings) return finish("SKIPPED", "NO_USER", "User not found");
   const settings = await getPlatformSettings();
+  const isDemoAccount = user.settings.accountType === "DEMO";
+  const demoLocked = isDemoAccount ? await isDemoLocked(user, settings.demoRequiresDeposit) : false;
   const blocked = preflight(
     intent.source,
     {
@@ -159,6 +167,8 @@ export async function executeTrade(
       signalsAllowed: user.settings.signalsAllowed,
       allowManagedTrading: user.settings.allowManagedTrading,
       tokenBalance: user.tokenBalance?.balance ?? 0,
+      isDemo: isDemoAccount,
+      demoLocked,
     },
     settings,
   );

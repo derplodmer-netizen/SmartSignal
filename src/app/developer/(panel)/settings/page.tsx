@@ -11,7 +11,7 @@ import { apiFetch } from "@/lib/utils";
 
 interface SettingsRes {
   settings: {
-    tokensPerUsd: number | null; minDepositUsd: number | null; minTokenBalanceForTrade: number; tokensPerTrade: number; tradingAccessActivated: boolean;
+    tokensPerUsd: number | null; minDepositUsd: number | null; minTokenBalanceForTrade: number; tokensPerTrade: number; tradingAccessActivated: boolean; demoRequiresDeposit: boolean;
     demoFeed: { enabled: boolean; intervalSec: number; winRate: number; payoutPct: number; pairs: string[] };
     notifications: { missedEnabled: boolean; inactivityHours: number; missedAmountMin: number; missedAmountMax: number; depositEnabled: boolean; depositReminderHours: number };
     autoSignals: { enabled: boolean; mode: "EVERY_MINUTE" | "CROSS"; minStrength: number; pairs: string[]; maxPairs: number; expirySec: number; cooldownMin: number; maxPerHour: number; audience: "ALL" | "ACTIVE_ONLY" };
@@ -29,6 +29,7 @@ export default function DevSettings() {
   const [auto, setAuto] = useState<SettingsRes["settings"]["autoSignals"] | null>(null);
   const [notif, setNotif] = useState<SettingsRes["settings"]["notifications"] | null>(null);
   const [trading, setTrading] = useState(false);
+  const [demoLock, setDemoLock] = useState(true);
   const [video, setVideo] = useState({ lessonKey: LESSON_KEYS[0] as string, title: "", youtubeUrl: "" });
   const [busy, setBusy] = useState(false);
 
@@ -45,6 +46,7 @@ export default function DevSettings() {
     setAuto(s.autoSignals);
     setNotif(s.notifications);
     setTrading(s.tradingAccessActivated);
+    setDemoLock(s.demoRequiresDeposit);
   }, [res.data]);
 
   if (!res.data || !feed || !auto || !notif) return <Skeleton className="h-96" />;
@@ -62,6 +64,7 @@ export default function DevSettings() {
         minTokenBalanceForTrade: Math.round(Number(f.minTokenBalanceForTrade) || 0),
         tokensPerTrade: Math.round(Number(f.tokensPerTrade) || 0),
         tradingAccessActivated: trading,
+        demoRequiresDeposit: demoLock,
         autoSignals: auto,
         notifications: notif,
         demoFeed: { ...feed, winRate: Math.min(0.80, Math.max(0.35, feed.winRate)), payoutPct: Math.min(92, Math.max(50, Math.round(feed.payoutPct))) },
@@ -108,6 +111,13 @@ export default function DevSettings() {
               <div className="mt-1 text-xs text-muted">{s("tradingHint")}</div>
             </div>
             <Switch checked={trading} onChange={setTrading} label={s("tradingActivated")} />
+          </div>
+          <div className="flex items-start justify-between gap-4 border-t border-white/5 p-5">
+            <div>
+              <div className="text-sm text-white">{s("demoRequiresDeposit")}</div>
+              <div className="mt-1 text-xs text-muted">{s("demoRequiresDepositHint")}</div>
+            </div>
+            <Switch checked={demoLock} onChange={setDemoLock} label={s("demoRequiresDeposit")} />
           </div>
           <div className="border-t border-white/5 p-5">
             <div className="mb-3 text-sm font-semibold">{s("integration")}</div>

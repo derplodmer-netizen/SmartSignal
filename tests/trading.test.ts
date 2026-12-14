@@ -119,3 +119,12 @@ describe("15. Trading API errors", () => {
     expect(allowedDurations({ is_otc: false, min_timeframe: 60, max_timeframe: 3600 })[0]).toBe(60);
   });
 });
+
+describe("Demo trading locked until the first deposit", () => {
+  it("blocks DEMO trades while locked, allows REAL and unlocked DEMO", () => {
+    expect(preflight("SIGNAL", { ...ctx, isDemo: true, demoLocked: true }, settings)?.code).toBe("DEMO_LOCKED");
+    expect(preflight("AUTO", { ...ctx, isDemo: true, demoLocked: true }, settings)?.code).toBe("DEMO_LOCKED");
+    expect(preflight("SIGNAL", { ...ctx, isDemo: false, demoLocked: true }, settings)).toBeNull();
+    expect(preflight("SIGNAL", { ...ctx, isDemo: true, demoLocked: false }, settings)).toBeNull();
+  });
+});

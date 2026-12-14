@@ -1,6 +1,7 @@
 import { json, requireUser, route } from "@/lib/api";
 import { getPlatformSettings } from "@/lib/services/settings";
 import { env } from "@/lib/env";
+import { isDemoLocked } from "@/lib/services/payments";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export const GET = route(async () => {
     tradingPermission: user.binodexAccount?.tradingPermission ?? "UNKNOWN",
     tradingAvailable: settings.tradingAccessActivated && user.binodexAccount?.tradingPermission !== "DENIED",
     demoMode: env.demoMode,
+    demoLocked: await isDemoLocked(user, settings.demoRequiresDeposit),
     unreadNotifications: unread,
   });
 });

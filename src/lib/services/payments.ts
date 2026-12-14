@@ -109,3 +109,17 @@ export async function verifyAndCreditDeposit(userId: string, paymentId: number):
     .catch(() => undefined);
   return { status: "CREDITED", tokens: decision.tokens, amountUsd: decision.amountUsd };
 }
+
+/** True once the user has at least one completed deposit (Binodex Pay SDK). */
+export async function hasCompletedDeposit(userId: string): Promise<boolean> {
+  return (await prisma.payment.count({ where: { userId, status: "completed" } })) > 0;
+}
+
+/**
+ * DEMO trading is locked until the first completed deposit (admin setting demoRequiresDeposit).
+ * Trader-bloggers are exempt.
+ */
+export async function isDemoLocked(user: { id: string; role: string }, demoRequiresDeposit: boolean): Promise<boolean> {
+  if (!demoRequiresDeposit || user.role === "BLOGGER") return false;
+  return !(await hasCompletedDeposit(user.id));
+}

@@ -30,6 +30,7 @@ const schema = z.object({
   minTokenBalanceForTrade: z.number().int().min(0).max(1_000_000).optional(),
   tokensPerTrade: z.number().int().min(0).max(1_000_000).optional(),
   tradingAccessActivated: z.boolean().optional(),
+  demoRequiresDeposit: z.boolean().optional(),
   notifications: z
     .object({
       missedEnabled: z.boolean(),

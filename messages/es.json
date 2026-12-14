@@ -370,6 +370,11 @@
         "lastSignal": "Última señal: {pair} {dir}, {at}",
         "noSignals": "Aún no hay señales.",
         "lastTrade": "Última operación automática: {status}, {at}"
+      },
+      "demoLocked": {
+        "title": "El trading demo se abre tras un depósito",
+        "text": "Recarga tu depósito — los tokens se añaden automáticamente y la cuenta demo queda disponible. Ya puedes elegir la cuenta real.",
+        "cta": "Recargar depósito"
       }
     },
     "signals": {
@@ -693,7 +698,9 @@
       "notifDeposit": "Recordatorio de depósito",
       "notifDepositEvery": "Repetir el recordatorio como máximo cada, h",
       "notifAmountMin": "Importe de la operación en el resumen desde, $",
-      "notifAmountMax": "hasta, $"
+      "notifAmountMax": "hasta, $",
+      "demoRequiresDeposit": "Trading demo solo tras un depósito",
+      "demoRequiresDepositHint": "Hasta que el usuario haga un depósito, las operaciones y recargas demo no están disponibles. Los trader-bloggers no tienen límite."
     },
     "logs": {
       "audit": "Auditoría",
@@ -875,7 +882,8 @@
     "DAILY_LOSS_LIMIT": "Se alcanzó el límite diario de pérdidas.",
     "MAX_RISK": "Se superó el importe máximo de riesgo.",
     "INSUFFICIENT_TOKENS_ADMIN": "El usuario no tiene tokens suficientes.",
-    "DEVELOPER_ONLY": "Solo la sesión con la contraseña de desarrollador puede hacer esto."
+    "DEVELOPER_ONLY": "Solo la sesión con la contraseña de desarrollador puede hacer esto.",
+    "DEMO_LOCKED": "El trading demo se abre tras tu primer depósito."
   },
   "notify": {
     "missedTitle": "Mientras no estabas",
