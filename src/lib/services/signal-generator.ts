@@ -217,25 +217,27 @@ async function generateOnCross(cfg: AutoSignalSettings, now: number): Promise<Ge
 export async function settleAutoSignals(now = Date.now()): Promise<number> {
   const pending = await prisma.signal.findMany({
     // Only recent signals: quotes for that minute must still be available from the chart endpoint.
-    where: { source: "AUTO", status: "COMPLETED", result: null, entryPrice: { not: null }, assetId: { not: null }, closedAt: { gte: new Date(now - 6 * 3_600_000) } },
+    // Retry only for 30 minutes: if the minute candle is not there by then, it will not appear later.
+    where: { source: "AUTO", status: "COMPLETED", result: null, entryPrice: { not: null }, assetId: { not: null }, closedAt: { gte: new Date(now - 30 * MINUTE) } },
     take: 50,
     orderBy: { closedAt: "asc" },
   });
+  // One quotes request per pair per tick (not one per signal).
+  const candleCache = new Map<number, Promise<Awaited<ReturnType<typeof getCandles>> | null>>();
+  const candlesFor = (assetId: number) => {
+    if (!candleCache.has(assetId)) candleCache.set(assetId, getCandles(assetId, "1m", 60).catch(() => null));
+    return candleCache.get(assetId)!;
+  };
   let settled = 0;
   for (const s of pending) {
     const start = (s.startAt ?? s.publishedAt ?? s.createdAt).getTime();
     const end = start + s.expiry * 1000;
     const candleOpen = Math.floor(end / MINUTE) * MINUTE;
     if (now < candleOpen + MINUTE + 5_000) continue; // that candle has not closed yet
-    let candles;
-    try {
-      const minutesBack = Math.min(500, Math.ceil((now - candleOpen) / MINUTE) + 5);
-      candles = await getCandles(s.assetId!, "1m", minutesBack);
-    } catch {
-      continue;
-    }
+    const candles = await candlesFor(s.assetId!);
+    if (!candles) continue;
     const c = candles.find((k) => (k[0] < 1e12 ? k[0] * 1000 : k[0]) === candleOpen);
-    if (!c || !(c[4] > 0)) continue; // retried on the next tick; after 6 h it is left for a manual result
+    if (!c || !(c[4] > 0)) continue; // retried on the next tick for up to 30 minutes
     const exit = c[4];
     const result = signalOutcome(s.direction, Number(s.entryPrice), exit);
     const upd = await prisma.signal.updateMany({
