@@ -46,7 +46,7 @@ export function Hero() {
     <section onPointerMove={onMove} className="relative isolate -mt-16 overflow-hidden bg-ink-950 pt-16">
       {/* scene */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[38%] h-[620px] w-[920px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/25 blur-[140px]" />
+        <div className="absolute left-1/2 top-[38%] h-[620px] w-[920px] -translate-x-1/2 -translate-y-1/2 glow-blob [--glow:rgba(47,107,255,0.32)]" />
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-ink-950 to-transparent" />
         <div className="grid-bg absolute inset-0 opacity-70" />
         <Particles className="absolute inset-0 h-full w-full" />

@@ -47,7 +47,9 @@ body {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 28px rgba(47, 107, 255, 0.55));
-    animation: shine 6s linear infinite;
+    background-position: 50% 0;
+    /* One highlight sweep on load: an endless animation under a filter repaints the big headline every frame. */
+    animation: shine 2.4s ease-out 1 both;
   }
 
   .text-gradient {
@@ -73,7 +75,8 @@ body {
     background: linear-gradient(180deg, rgba(18, 26, 46, 0.72), rgba(7, 11, 22, 0.72));
     border: 1px solid rgba(127, 166, 255, 0.12);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
-    backdrop-filter: blur(14px);
+    /* No backdrop blur: on many cards over animated layers it made scrolling stutter. */
+    background: linear-gradient(180deg, rgba(18, 26, 46, 0.9), rgba(7, 11, 22, 0.9));
   }
 
   /* Light sweep on primary buttons */
@@ -136,3 +139,9 @@ body {
 .bot-arm-l { animation: bot-tap-l 0.45s ease-in-out infinite; }
 .bot-arm-r { animation: bot-tap-r 0.45s ease-in-out infinite; }
 .bot-candle { transform-box: fill-box; transform-origin: bottom; animation: bot-candle 1.8s ease-in-out infinite; }
+
+/* Floating 3D objects: keep them on their own GPU layer so their SVG filters are not re-run every frame. */
+.animate-float, .animate-float-slow { will-change: transform; }
+
+/* Soft glow blobs drawn with gradients instead of huge blur filters. */
+.glow-blob { background: radial-gradient(closest-side, var(--glow, rgba(47, 107, 255, 0.25)), transparent); }

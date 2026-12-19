@@ -193,7 +193,7 @@ export function StepsSection() {
 
   return (
     <section id="how" className="relative scroll-mt-20 overflow-x-clip py-24">
-      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-signal/15 blur-[140px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[500px] w-[700px] -translate-x-1/2 glow-blob [--glow:rgba(47,107,255,0.2)]" />
       <div className="container">
         <Heading>{t("home.howTitle")}</Heading>
         <div className="mt-16 grid gap-12 lg:grid-cols-[1.15fr_1fr]">
@@ -356,7 +356,7 @@ export function ToolsSection() {
               <p className="mt-4 max-w-md text-lg leading-relaxed text-white/70">{t(`home.tools.${k}.text`)}</p>
             </div>
             <div className="relative grid place-items-center">
-              <div className="absolute h-64 w-64 rounded-full bg-signal/20 blur-[90px]" />
+              <div className="glow-blob absolute h-80 w-80 [--glow:rgba(47,107,255,0.28)]" />
               <div className="relative animate-float-slow">{art}</div>
             </div>
           </motion.div>

@@ -15,7 +15,10 @@ export function Particles({ density = 0.00012, className }: { density?: number; 
     let w = 0;
     let h = 0;
     let raf = 0;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // Tiny dots don't need retina resolution: 1× halves the work on 2× screens.
+    const dpr = 1;
+    let visible = true;
+    let lastFrame = 0;
     type P = { x: number; y: number; r: number; vy: number; vx: number; a: number; tw: number };
     let parts: P[] = [];
 
@@ -25,7 +28,7 @@ export function Particles({ density = 0.00012, className }: { density?: number; 
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(w * h * density);
+      const n = Math.min(160, Math.round(w * h * density));
       parts = Array.from({ length: n }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -37,7 +40,10 @@ export function Particles({ density = 0.00012, className }: { density?: number; 
       }));
     };
 
-    const draw = () => {
+    const draw = (t = 0) => {
+      raf = requestAnimationFrame(draw);
+      if (t - lastFrame < 33) return; // ~30 fps is plenty for slow particles
+      lastFrame = t;
       ctx.clearRect(0, 0, w, h);
       for (const p of parts) {
         p.y += p.vy;
@@ -53,24 +59,31 @@ export function Particles({ density = 0.00012, className }: { density?: number; 
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
-      raf = requestAnimationFrame(draw);
     };
 
     resize();
     if (reduce) {
-      draw();
+      draw(1000);
       cancelAnimationFrame(raf);
     } else raf = requestAnimationFrame(draw);
+    // Stop drawing while the hero is scrolled out of view.
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible && !document.hidden && !reduce) raf = requestAnimationFrame(draw);
+    });
+    io.observe(canvas);
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     const onVis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden && !reduce) raf = requestAnimationFrame(draw);
+      if (!document.hidden && visible && !reduce) raf = requestAnimationFrame(draw);
     };
     document.addEventListener("visibilitychange", onVis);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [density]);
